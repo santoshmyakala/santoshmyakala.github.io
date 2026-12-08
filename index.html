@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santoshkumar Myakala · Portfolio</title>
+<meta name="description" content="Santoshkumar Myakala — Cloud &amp; Platform Architect · DevOps · AI infrastructure. I design and build the platforms engineers ship on: AWS and Azure foundations, Kubernetes with GitOps, secure CI/CD at scale, and increasingly GPU and AI infrastructure.">
+<meta property="og:title" content="Santoshkumar Myakala · Cloud &amp; Platform Architect · DevOps · AI infrastructure">
+<meta property="og:description" content="I design and build the platforms engineers ship on: AWS and Azure foundations, Kubernetes with GitOps, secure CI/CD at scale, and increasingly GPU and AI infrastructure.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(_){}</script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<header class="nav">
+  <a class="brand" href="#top">SM</a>
+  <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a></nav>
+  <div class="nav-actions">
+    <a class="icon" href="https://github.com/santoshmyakala" aria-label="GitHub">GitHub</a>
+    <a class="icon" href="https://www.linkedin.com/in/santoshkumar-myakala-b3456021/" aria-label="LinkedIn">LinkedIn</a>
+    <button class="theme" type="button" aria-label="Toggle dark mode">◐</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <p class="eyebrow">Stockholm, Sweden · Open to AI platform, MLOps and cloud architecture roles</p>
+  <h1>Santoshkumar Myakala</h1>
+  <p class="headline">Cloud &amp; Platform Architect · DevOps · AI infrastructure</p>
+  <p class="tagline">I design and build the platforms engineers ship on: AWS and Azure foundations, Kubernetes with GitOps, secure CI/CD at scale, and increasingly GPU and AI infrastructure.</p>
+  <div class="cta"><a class="btn primary" href="#projects">See the projects</a><a class="btn" href="https://www.linkedin.com/in/santoshkumar-myakala-b3456021/">Connect on LinkedIn</a><a class="btn" href="https://github.com/santoshmyakala">GitHub</a></div>
+  <ul class="stats"><li><b>15+</b><span>years in IT</span></li><li><b>12</b><span>years in DevOps &amp; cloud</span></li><li><b>18</b><span>featured projects</span></li><li><b>18/18</b><span>with CI passing right now</span></li><li><b>21</b><span>public repositories</span></li></ul>
+</section>
+
+<section id="projects">
+  <div class="section-head"><h2>Built, not claimed</h2>
+  <p>Every project below has code, tests and a CI pipeline you can open. The status, languages and diagrams are pulled live from GitHub on every build.</p></div>
+  <div class="chips" role="toolbar" aria-label="Filter projects"><button class="chip on" data-filter="all">All</button><button class="chip" data-filter="ai">AI infrastructure &amp; agentic AI</button><button class="chip" data-filter="platform">Platform services &amp; tooling</button><button class="chip" data-filter="devsecops">DevSecOps &amp; supply chain</button><button class="chip" data-filter="cloud">Cloud &amp; platform architecture</button><button class="chip" data-filter="ml">MLOps &amp; machine learning</button></div>
+  <div class="grid">
+<article class="card" data-cat="ai">
+  <a class="diagram" href="https://github.com/santoshmyakala/ai-guardrails-stack#readme" aria-label="Open ai-guardrails-stack on GitHub"><picture data-light="diagrams/ai-guardrails-stack-light.svg" data-dark="diagrams/ai-guardrails-stack-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/ai-guardrails-stack-dark.svg"><img src="diagrams/ai-guardrails-stack-light.svg" alt="Animated architecture diagram of ai-guardrails-stack" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">AI infrastructure &amp; agentic AI</p>
+    <h3><a href="https://github.com/santoshmyakala/ai-guardrails-stack">The Four Walls Around an AI Agent</a></h3>
+    <p class="repo"><code>ai-guardrails-stack</code></p>
+    <p>Four guardrail layers around a tool-calling LLM agent — input screening, OPA-decided tool calls with bound human approvals and a sandbox, output checks for leaks and grounding, and a tamper-evident audit log.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> 95 pytest + 16 Rego tests against a real sandbox and OPA · red-team gate in CI 87/89 attacks caught, 0/65 false positives</p>
+    <ul class="tags"><li>Python</li><li>FastAPI</li><li>OPA / Rego</li><li>Docker</li><li>Pydantic</li><li>Prometheus</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/ai-guardrails-stack/actions/runs/45357524322" title="Latest run on the default branch">CI passing</a><span>Updated today</span>
+    <a class="gh" href="https://github.com/santoshmyakala/ai-guardrails-stack">Code →</a></footer>
+</article>
+<article class="card" data-cat="ai">
+  <a class="diagram" href="https://github.com/santoshmyakala/ansible-llm-platform#readme" aria-label="Open ansible-llm-platform on GitHub"><picture data-light="diagrams/ansible-llm-platform-light.svg" data-dark="diagrams/ansible-llm-platform-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/ansible-llm-platform-dark.svg"><img src="diagrams/ansible-llm-platform-light.svg" alt="Animated architecture diagram of ansible-llm-platform" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">AI infrastructure &amp; agentic AI</p>
+    <h3><a href="https://github.com/santoshmyakala/ansible-llm-platform">LLMs on Home Turf</a></h3>
+    <p class="repo"><code>ansible-llm-platform</code></p>
+    <p>A self-hosted LLM platform provisioned end to end with Ansible — hardened nodes, llama.cpp and vLLM per node with checksum-verified models, an in-house gateway with hashed team keys, limits and failover, and SLO alerts.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> CI installs every role on a fresh VM with a real model, re-runs it with 0 changes, then verifies answers, 401/429 and failover · 26 gateway tests</p>
+    <ul class="tags"><li>Ansible</li><li>llama.cpp</li><li>vLLM</li><li>Python</li><li>nftables</li><li>Prometheus</li><li>Grafana</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/ansible-llm-platform/actions/runs/44877695777" title="Latest run on the default branch">CI passing</a><span>Updated 3 days ago</span>
+    <a class="gh" href="https://github.com/santoshmyakala/ansible-llm-platform">Code →</a></footer>
+</article>
+<article class="card" data-cat="ai">
+  <a class="diagram" href="https://github.com/santoshmyakala/ai-infrastructure-hpc-gpu#readme" aria-label="Open ai-infrastructure-hpc-gpu on GitHub"><picture data-light="diagrams/ai-infrastructure-hpc-gpu-light.svg" data-dark="diagrams/ai-infrastructure-hpc-gpu-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/ai-infrastructure-hpc-gpu-dark.svg"><img src="diagrams/ai-infrastructure-hpc-gpu-light.svg" alt="Animated architecture diagram of ai-infrastructure-hpc-gpu" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">AI infrastructure &amp; agentic AI</p>
+    <h3><a href="https://github.com/santoshmyakala/ai-infrastructure-hpc-gpu">Two Roads to a GPU Cluster</a></h3>
+    <p class="repo"><code>ai-infrastructure-hpc-gpu</code></p>
+    <p>A GPU training platform on Kubernetes (GPU Operator, MIG, Kueue, PyTorchJob, DCGM alerts) and on Slurm (GRES, InfiniBand topology, Pyxis), on EKS p5 and AKS ND H100 v5, plus an NVIDIA licensing guide.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> Real 2-process PyTorch DDP training in CI · a real slurmctld accepts the config · PyTorchJob validated against the Kubeflow CRD</p>
+    <ul class="tags"><li>NVIDIA GPU Operator</li><li>Slurm</li><li>Kueue</li><li>Kubeflow</li><li>NCCL</li><li>DCGM</li><li>Terraform</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/ai-infrastructure-hpc-gpu/actions/runs/44877676966" title="Latest run on the default branch">CI passing</a><span>Updated 17 days ago</span>
+    <a class="gh" href="https://github.com/santoshmyakala/ai-infrastructure-hpc-gpu">Code →</a></footer>
+</article>
+<article class="card" data-cat="ai">
+  <a class="diagram" href="https://github.com/santoshmyakala/agentic-genai-platform#readme" aria-label="Open agentic-genai-platform on GitHub"><picture data-light="diagrams/agentic-genai-platform-light.svg" data-dark="diagrams/agentic-genai-platform-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/agentic-genai-platform-dark.svg"><img src="diagrams/agentic-genai-platform-light.svg" alt="Animated architecture diagram of agentic-genai-platform" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">AI infrastructure &amp; agentic AI</p>
+    <h3><a href="https://github.com/santoshmyakala/agentic-genai-platform">The Copilot That Asks Before It Acts</a></h3>
+    <p class="repo"><code>agentic-genai-platform</code></p>
+    <p>An ops copilot on the Claude API — runbook retrieval with citations, live tools for GPU health, CI and a model API, human-approved side effects, prompt-injection fencing and secret redaction.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> 31 deterministic tests with a scripted model client · 7-case behavioural eval set · ships via the signed pipeline</p>
+    <ul class="tags"><li>Claude API</li><li>Agents</li><li>Tool use</li><li>RAG</li><li>FastAPI</li><li>Prometheus</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/agentic-genai-platform/actions/runs/44877675170" title="Latest run on the default branch">CI passing</a><span>Updated 17 days ago</span>
+    <a class="gh" href="https://github.com/santoshmyakala/agentic-genai-platform">Code →</a></footer>
+</article>
+<article class="card" data-cat="platform">
+  <a class="diagram" href="https://github.com/santoshmyakala/k8s-guardrails-webhook#readme" aria-label="Open k8s-guardrails-webhook on GitHub"><picture data-light="diagrams/k8s-guardrails-webhook-light.svg" data-dark="diagrams/k8s-guardrails-webhook-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/k8s-guardrails-webhook-dark.svg"><img src="diagrams/k8s-guardrails-webhook-light.svg" alt="Animated architecture diagram of k8s-guardrails-webhook" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">Platform services &amp; tooling</p>
+    <h3><a href="https://github.com/santoshmyakala/k8s-guardrails-webhook">The Bouncer at the Kubernetes Door</a></h3>
+    <p class="repo"><code>k8s-guardrails-webhook</code></p>
+    <p>A validating admission webhook in Go that admits only digest-pinned images from trusted registries, with cost labels, resource limits and non-root pods — fails closed, ratchets on update, audited break-glass.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> 21 unit/HTTP tests + a 9-check end-to-end test against a real API server in kind · signed by digest with cosign</p>
+    <ul class="tags"><li>Go</li><li>Kubernetes</li><li>cert-manager</li><li>kustomize</li><li>Prometheus</li><li>cosign</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/k8s-guardrails-webhook/actions/runs/44877688357" title="Latest run on the default branch">CI passing</a><span>Updated 3 days ago</span>
+    <a class="gh" href="https://github.com/santoshmyakala/k8s-guardrails-webhook">Code →</a></footer>
+</article>
+<article class="card" data-cat="platform">
+  <a class="diagram" href="https://github.com/santoshmyakala/production-orders-service#readme" aria-label="Open production-orders-service on GitHub"><picture data-light="diagrams/production-orders-service-light.svg" data-dark="diagrams/production-orders-service-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/production-orders-service-dark.svg"><img src="diagrams/production-orders-service-light.svg" alt="Animated architecture diagram of production-orders-service" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">Platform services &amp; tooling</p>
+    <h3><a href="https://github.com/santoshmyakala/production-orders-service">Two Orders From One Click</a></h3>
+    <p class="repo"><code>production-orders-service</code></p>
+    <p>A Java 21 / Spring Boot 4 service for plant production orders — idempotent creation, ETag optimistic locking, a transactional outbox, and ERP calls behind timeouts, retries and a circuit breaker.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> 22 tests with Testcontainers PostgreSQL and a real ERP stub · 92% line coverage · manifests pass the guardrails webhook</p>
+    <ul class="tags"><li>Java 21</li><li>Spring Boot 4</li><li>PostgreSQL</li><li>Flyway</li><li>Resilience4j</li><li>Testcontainers</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/production-orders-service/actions/runs/44877690690" title="Latest run on the default branch">CI passing</a><span>Updated 3 days ago</span>
+    <a class="gh" href="https://github.com/santoshmyakala/production-orders-service">Code →</a></footer>
+</article>
+<article class="card" data-cat="platform">
+  
+  <div class="card-body">
+    <p class="cat">Platform services &amp; tooling</p>
+    <h3><a href="https://github.com/santoshmyakala/ci-failure-triage">Retry or Rethink?</a></h3>
+    <p class="repo"><code>ci-failure-triage</code></p>
+    <p>A single-binary Rust CLI and GitHub Action that reads a CI log and says why the job failed and whether a retry is worth it, citing the evidence lines — for GitHub Actions, GitLab CI and Jenkins.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> 20 tests · streams a 500 MB log in ~6 s with constant memory · release binaries with signed build provenance</p>
+    <ul class="tags"><li>Rust</li><li>clap</li><li>regex</li><li>GitHub Actions</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/ci-failure-triage/actions/runs/44869534911" title="Latest run on the default branch">CI passing</a><span>Updated 3 days ago</span>
+    <a class="gh" href="https://github.com/santoshmyakala/ci-failure-triage">Code →</a></footer>
+</article>
+<article class="card" data-cat="devsecops">
+  <a class="diagram" href="https://github.com/santoshmyakala/devsecops-gitops-pipeline#readme" aria-label="Open devsecops-gitops-pipeline on GitHub"><picture data-light="diagrams/devsecops-gitops-pipeline-light.svg" data-dark="diagrams/devsecops-gitops-pipeline-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/devsecops-gitops-pipeline-dark.svg"><img src="diagrams/devsecops-gitops-pipeline-light.svg" alt="Animated architecture diagram of devsecops-gitops-pipeline" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">DevSecOps &amp; supply chain</p>
+    <h3><a href="https://github.com/santoshmyakala/devsecops-gitops-pipeline">Chain of Custody for Containers</a></h3>
+    <p class="repo"><code>devsecops-gitops-pipeline</code></p>
+    <p>A reusable secure-delivery workflow (secret scan, SAST, Trivy, SBOM, image gate, keyless Sigstore signing), signature-gated GitOps promotion with Argo CD, and Kyverno policies admitting only pipeline-signed images.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> End-to-end in kind — the signed image is admitted; unsigned, privileged, root and :latest are denied</p>
+    <ul class="tags"><li>GitHub Actions</li><li>Sigstore</li><li>Syft</li><li>Trivy</li><li>Argo CD</li><li>Kyverno</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/devsecops-gitops-pipeline/actions/runs/44877684304" title="Latest run on the default branch">CI passing</a><span>Updated yesterday</span>
+    <a class="gh" href="https://github.com/santoshmyakala/devsecops-gitops-pipeline">Code →</a></footer>
+</article>
+<article class="card" data-cat="devsecops">
+  <a class="diagram" href="https://github.com/santoshmyakala/devsecops-reference-architectures#readme" aria-label="Open devsecops-reference-architectures on GitHub"><picture data-light="diagrams/devsecops-reference-architectures-light.svg" data-dark="diagrams/devsecops-reference-architectures-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/devsecops-reference-architectures-dark.svg"><img src="diagrams/devsecops-reference-architectures-light.svg" alt="Animated architecture diagram of devsecops-reference-architectures" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">DevSecOps &amp; supply chain</p>
+    <h3><a href="https://github.com/santoshmyakala/devsecops-reference-architectures">Eight Ways to Ship Securely</a></h3>
+    <p class="repo"><code>devsecops-reference-architectures</code></p>
+    <p>Eight DevSecOps architectures across platforms and lifecycle stages — GitHub, GitLab, Azure DevOps with Notation/Ratify, AWS-native, OPA/Conftest, OWASP ZAP DAST, External Secrets and Falco.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> 19 Rego tests · schema-validated pipelines · live ZAP scan with 118 rules passed and 2 findings fixed at source</p>
+    <ul class="tags"><li>GitLab CI</li><li>Azure DevOps</li><li>AWS Signer</li><li>OPA</li><li>ZAP</li><li>Falco</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/devsecops-reference-architectures/actions/runs/44877686692" title="Latest run on the default branch">CI passing</a><span>Updated yesterday</span>
+    <a class="gh" href="https://github.com/santoshmyakala/devsecops-reference-architectures">Code →</a></footer>
+</article>
+<article class="card" data-cat="cloud">
+  <a class="diagram" href="https://github.com/santoshmyakala/aws-saas-production-platform#readme" aria-label="Open aws-saas-production-platform on GitHub"><picture data-light="diagrams/aws-saas-production-platform-light.svg" data-dark="diagrams/aws-saas-production-platform-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/aws-saas-production-platform-dark.svg"><img src="diagrams/aws-saas-production-platform-light.svg" alt="Animated architecture diagram of aws-saas-production-platform" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">Cloud &amp; platform architecture</p>
+    <h3><a href="https://github.com/santoshmyakala/aws-saas-production-platform">Built to Lose a Datacenter</a></h3>
+    <p class="repo"><code>aws-saas-production-platform</code></p>
+    <p>A production AWS platform designed from failure domains — per-AZ NAT and VPC endpoints, N+1 AZ capacity, canary deploys rolled back by SLO alarms, Aurora + RDS Proxy, burn-rate alerting and warm-standby DR.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> 18 plan-time tests prove zonal isolation, AZ-loss capacity, edge lockdown, rollback alarms and DR</p>
+    <ul class="tags"><li>Terraform</li><li>AWS</li><li>ECS Fargate</li><li>Aurora</li><li>CloudFront</li><li>Route 53</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/aws-saas-production-platform/actions/runs/44877679060" title="Latest run on the default branch">CI passing</a><span>Updated 4 days ago</span>
+    <a class="gh" href="https://github.com/santoshmyakala/aws-saas-production-platform">Code →</a></footer>
+</article>
+<article class="card" data-cat="cloud">
+  <a class="diagram" href="https://github.com/santoshmyakala/resilience-patterns-lab#readme" aria-label="Open resilience-patterns-lab on GitHub"><picture data-light="diagrams/resilience-patterns-lab-light.svg" data-dark="diagrams/resilience-patterns-lab-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/resilience-patterns-lab-dark.svg"><img src="diagrams/resilience-patterns-lab-light.svg" alt="Animated architecture diagram of resilience-patterns-lab" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">Cloud &amp; platform architecture</p>
+    <h3><a href="https://github.com/santoshmyakala/resilience-patterns-lab">Charged Once, Even When It Crashes</a></h3>
+    <p class="repo"><code>resilience-patterns-lab</code></p>
+    <p>The code behind the diagram words — exactly-once effects on an at-least-once queue (idempotency keys, transactional outbox, ack after commit), deadlines, retry budgets, circuit breakers and load shedding.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> Weekly game day with an outage, overload and a worker SIGKILL mid-batch — 200/200 captured, none twice</p>
+    <ul class="tags"><li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>SQS</li><li>ElasticMQ</li><li>Prometheus</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/resilience-patterns-lab/actions/runs/44877692519" title="Latest run on the default branch">CI passing</a><span>Updated 17 days ago</span>
+    <a class="gh" href="https://github.com/santoshmyakala/resilience-patterns-lab">Code →</a></footer>
+</article>
+<article class="card" data-cat="cloud">
+  <a class="diagram" href="https://github.com/santoshmyakala/azure-hybrid-manufacturing-platform#readme" aria-label="Open azure-hybrid-manufacturing-platform on GitHub"><picture data-light="diagrams/azure-hybrid-manufacturing-platform-light.svg" data-dark="diagrams/azure-hybrid-manufacturing-platform-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/azure-hybrid-manufacturing-platform-dark.svg"><img src="diagrams/azure-hybrid-manufacturing-platform-light.svg" alt="Animated architecture diagram of azure-hybrid-manufacturing-platform" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">Cloud &amp; platform architecture</p>
+    <h3><a href="https://github.com/santoshmyakala/azure-hybrid-manufacturing-platform">The Factory Line Nothing Crosses</a></h3>
+    <p class="repo"><code>azure-hybrid-manufacturing-platform</code></p>
+    <p>Hybrid cloud for a factory — ExpressRoute with VPN backup into an Azure Firewall Premium hub, OT/IT segmentation as IEC 62443 zones and conduits, private-only PaaS, private AKS, policy, FinOps budgets and DR.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> 12 offline tests prove inspection of every flow, OT conduits, private endpoints, policy and budgets</p>
+    <ul class="tags"><li>Terraform</li><li>Azure</li><li>ExpressRoute</li><li>Azure Firewall</li><li>AKS</li><li>Azure Policy</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/azure-hybrid-manufacturing-platform/actions/runs/44877680633" title="Latest run on the default branch">CI passing</a><span>Updated 3 days ago</span>
+    <a class="gh" href="https://github.com/santoshmyakala/azure-hybrid-manufacturing-platform">Code →</a></footer>
+</article>
+<article class="card" data-cat="cloud">
+  <a class="diagram" href="https://github.com/santoshmyakala/cloud-solution-architectures#readme" aria-label="Open cloud-solution-architectures on GitHub"><picture data-light="diagrams/cloud-solution-architectures-light.svg" data-dark="diagrams/cloud-solution-architectures-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/cloud-solution-architectures-dark.svg"><img src="diagrams/cloud-solution-architectures-light.svg" alt="Animated architecture diagram of cloud-solution-architectures" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">Cloud &amp; platform architecture</p>
+    <h3><a href="https://github.com/santoshmyakala/cloud-solution-architectures">One Blueprint, Two Clouds</a></h3>
+    <p class="repo"><code>cloud-solution-architectures</code></p>
+    <p>Five reference architectures designed for both AWS and Azure — landing zones, hub-and-spoke inspection, serverless intake, a Kubernetes platform and multi-region DR — with ADRs and Well-Architected mapping.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> 6 Terraform stacks with offline terraform test · blocking Trivy IaC gate</p>
+    <ul class="tags"><li>Terraform</li><li>AWS</li><li>Azure</li><li>Network Firewall</li><li>Azure Policy</li><li>Lambda</li><li>Functions</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/cloud-solution-architectures/actions/runs/44029306339" title="Latest run on the default branch">CI passing</a><span>Updated yesterday</span>
+    <a class="gh" href="https://github.com/santoshmyakala/cloud-solution-architectures">Code →</a></footer>
+</article>
+<article class="card" data-cat="cloud">
+  <a class="diagram" href="https://github.com/santoshmyakala/aws-three-tier-platform#readme" aria-label="Open aws-three-tier-platform on GitHub"><picture data-light="diagrams/aws-three-tier-platform-light.svg" data-dark="diagrams/aws-three-tier-platform-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/aws-three-tier-platform-dark.svg"><img src="diagrams/aws-three-tier-platform-light.svg" alt="Animated architecture diagram of aws-three-tier-platform" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">Cloud &amp; platform architecture</p>
+    <h3><a href="https://github.com/santoshmyakala/aws-three-tier-platform">No Door Left Open</a></h3>
+    <p class="repo"><code>aws-three-tier-platform</code></p>
+    <p>A highly available web → app → MongoDB replica set platform across three AZs, with a WireGuard VPN, security groups that only trust the tier in front, and no SSH at all.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> 5 plan-level tests with a mocked AWS provider · IMDSv2 · encrypted volumes</p>
+    <ul class="tags"><li>Terraform</li><li>AWS</li><li>ALB</li><li>Auto Scaling</li><li>MongoDB</li><li>WireGuard</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/aws-three-tier-platform/actions/runs/44877706451" title="Latest run on the default branch">CI passing</a><span>Updated yesterday</span>
+    <a class="gh" href="https://github.com/santoshmyakala/aws-three-tier-platform">Code →</a></footer>
+</article>
+<article class="card" data-cat="cloud">
+  <a class="diagram" href="https://github.com/santoshmyakala/ansible-elk-stack#readme" aria-label="Open ansible-elk-stack on GitHub"><picture data-light="diagrams/ansible-elk-stack-light.svg" data-dark="diagrams/ansible-elk-stack-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/ansible-elk-stack-dark.svg"><img src="diagrams/ansible-elk-stack-light.svg" alt="Animated architecture diagram of ansible-elk-stack" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">Cloud &amp; platform architecture</p>
+    <h3><a href="https://github.com/santoshmyakala/ansible-elk-stack">Code Review of My Younger Self</a></h3>
+    <p class="repo"><code>ansible-elk-stack</code></p>
+    <p>A secured Elastic Stack 9 — authentication on, a least-privilege Logstash writer, Kibana only behind an Nginx TLS proxy, secrets in Ansible Vault. A rebuild of my own 2021 playbook.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> Deployed for real in CI · idempotent (changed=0) · end-to-end verify playbook</p>
+    <ul class="tags"><li>Ansible</li><li>Elasticsearch</li><li>Logstash</li><li>Kibana</li><li>Docker</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/ansible-elk-stack/actions/runs/44937639111" title="Latest run on the default branch">CI passing</a><span>Updated 17 days ago</span>
+    <a class="gh" href="https://github.com/santoshmyakala/ansible-elk-stack">Code →</a></footer>
+</article>
+<article class="card" data-cat="ml">
+  <a class="diagram" href="https://github.com/santoshmyakala/wine-quality-mlops#readme" aria-label="Open wine-quality-mlops on GitHub"><picture data-light="diagrams/wine-quality-mlops-light.svg" data-dark="diagrams/wine-quality-mlops-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/wine-quality-mlops-dark.svg"><img src="diagrams/wine-quality-mlops-light.svg" alt="Animated architecture diagram of wine-quality-mlops" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">MLOps &amp; machine learning</p>
+    <h3><a href="https://github.com/santoshmyakala/wine-quality-mlops">Simple Model, Serious Pipeline</a></h3>
+    <p class="repo"><code>wine-quality-mlops</code></p>
+    <p>A reproducible ML lifecycle — DVC pipeline, MLflow tracking and registry, FastAPI + Prometheus serving, a hardened container and Helm chart, delivered through the signed DevSecOps pipeline.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> Test RMSE 0.598 vs 0.874 for the baseline · signed image promoted to dev</p>
+    <ul class="tags"><li>DVC</li><li>MLflow</li><li>scikit-learn</li><li>FastAPI</li><li>Helm</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/wine-quality-mlops/actions/runs/44877711782" title="Latest run on the default branch">CI passing</a><span>Updated 17 days ago</span>
+    <a class="gh" href="https://github.com/santoshmyakala/wine-quality-mlops">Code →</a></footer>
+</article>
+<article class="card" data-cat="ml">
+  <a class="diagram" href="https://github.com/santoshmyakala/wave-energy-farm-ml#readme" aria-label="Open wave-energy-farm-ml on GitHub"><picture data-light="diagrams/wave-energy-farm-ml-light.svg" data-dark="diagrams/wave-energy-farm-ml-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/wave-energy-farm-ml-dark.svg"><img src="diagrams/wave-energy-farm-ml-light.svg" alt="Animated architecture diagram of wave-energy-farm-ml" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">MLOps &amp; machine learning</p>
+    <h3><a href="https://github.com/santoshmyakala/wave-energy-farm-ml">When Buoys Steal Each Other&#x27;s Waves</a></h3>
+    <p class="repo"><code>wave-energy-farm-ml</code></p>
+    <p>Predicting a 16-buoy wave farm&#x27;s power from its layout — gradient boosting vs an MLP vs a permutation-equivariant set transformer, with a data-leakage audit.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> Set transformer R² 0.992 (Perth) · 27k duplicate rows found · a blocked split exposes leakage</p>
+    <ul class="tags"><li>PyTorch</li><li>scikit-learn</li><li>MLflow</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/wave-energy-farm-ml/actions/runs/44877694564" title="Latest run on the default branch">CI passing</a><span>Updated 17 days ago</span>
+    <a class="gh" href="https://github.com/santoshmyakala/wave-energy-farm-ml">Code →</a></footer>
+</article>
+<article class="card" data-cat="ml">
+  <a class="diagram" href="https://github.com/santoshmyakala/fashion-mnist-neural-networks#readme" aria-label="Open fashion-mnist-neural-networks on GitHub"><picture data-light="diagrams/fashion-mnist-neural-networks-light.svg" data-dark="diagrams/fashion-mnist-neural-networks-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/fashion-mnist-neural-networks-dark.svg"><img src="diagrams/fashion-mnist-neural-networks-light.svg" alt="Animated architecture diagram of fashion-mnist-neural-networks" loading="lazy"></picture></a>
+  <div class="card-body">
+    <p class="cat">MLOps &amp; machine learning</p>
+    <h3><a href="https://github.com/santoshmyakala/fashion-mnist-neural-networks">What Each Layer Buys You</a></h3>
+    <p class="repo"><code>fashion-mnist-neural-networks</code></p>
+    <p>Softmax regression → MLP → CNN in PyTorch under one pipeline, so each architectural step is measured on the same data.</p>
+    <p class="proof"><span aria-hidden="true">✓</span> Test accuracy 84.1% → 90.6% → 93.5%</p>
+    <ul class="tags"><li>PyTorch</li><li>NumPy</li><li>MLflow</li></ul>
+  </div>
+  <footer class="card-foot"><a class="ci ci-ok" href="https://github.com/santoshmyakala/fashion-mnist-neural-networks/actions/runs/44877708349" title="Latest run on the default branch">CI passing</a><span>Updated 17 days ago</span>
+    <a class="gh" href="https://github.com/santoshmyakala/fashion-mnist-neural-networks">Code →</a></footer>
+</article></div>
+</section>
+
+<section id="languages">
+  <div class="section-head"><h2>What the code is written in</h2><p>Bytes of code across my 21 public repositories, from the GitHub API.</p></div>
+  <div class="langbar" role="img" aria-label="Languages by bytes of code"><span style="flex:342903;background:#3572A5" title="Python 39.7%"></span><span style="flex:319833;background:#844FBA" title="HCL 37.1%"></span><span style="flex:66555;background:#b07219" title="Java 7.7%"></span><span style="flex:46432;background:#00ADD8" title="Go 5.4%"></span><span style="flex:23721;background:#dea584" title="Rust 2.7%"></span><span style="flex:21578;background:#89e051" title="Shell 2.5%"></span><span style="flex:18457;background:#7d9199" title="Open Policy Agent 2.1%"></span><span style="flex:15165;background:#a52a22" title="Jinja 1.8%"></span><span style="flex:8537;background:#8b949e" title="Other 1.0%"></span></div><ul class="legend"><li><i style="background:#3572A5"></i>Python <b>39.7%</b></li><li><i style="background:#844FBA"></i>HCL <b>37.1%</b></li><li><i style="background:#b07219"></i>Java <b>7.7%</b></li><li><i style="background:#00ADD8"></i>Go <b>5.4%</b></li><li><i style="background:#dea584"></i>Rust <b>2.7%</b></li><li><i style="background:#89e051"></i>Shell <b>2.5%</b></li><li><i style="background:#7d9199"></i>Open Policy Agent <b>2.1%</b></li><li><i style="background:#a52a22"></i>Jinja <b>1.8%</b></li><li><i style="background:#8b949e"></i>Other <b>1.0%</b></li></ul>
+</section>
+
+<section id="experience">
+  <div class="section-head"><h2>Experience</h2><p>Full history on <a href="https://www.linkedin.com/in/santoshkumar-myakala-b3456021/">LinkedIn</a>.</p></div>
+  <ol class="timeline"><li><div class="when">2024 – present</div><div><h3>DevOps Engineer, Driver System Software Factory</h3><p class="org">Scania Group (TRATON)</p>
+      <ul><li>GitLab CI/CD and developer-platform architecture across cloud, Android, QNX, embedded and VM environments</li><li>Automated HIL/SIL pipelines (build → deploy → flash → validate); standardised DevContainers</li><li>Targeted CI workflows made ~40–50% faster</li><li>CI and platform observability with Datadog, OpenTelemetry, Prometheus/Grafana and Loki, plus Power BI CI reporting</li></ul></div></li><li><div class="when">2023 – 2024</div><div><h3>Infrastructure Specialist</h3><p class="org">Play&#x27;n GO</p>
+      <ul><li>AWS infrastructure with Terraform</li><li>Networking, connectivity and SSL/TLS certificate lifecycle; Bitbucket delivery workflows</li></ul></div></li><li><div class="when">2022 – 2023</div><div><h3>Cloud Engineer (consultant)</h3><p class="org">ECARX Europe / Volvo Cars, via Explipro</p>
+      <ul><li>AWS with Terraform (networking, IAM, compute, Kubernetes); GitOps with Argo CD; Helm charts</li><li>CI/CD traceability; GitLab and JFrog upgrades via GitOps</li><li>OAuth 2.0, MFA, Microsoft Entra ID; DevSecOps</li></ul></div></li><li><div class="when">2017 – 2022</div><div><h3>Senior Product Development Engineer</h3><p class="org">Hexagon Manufacturing Intelligence</p>
+      <ul><li>Enterprise CI/CD for multiple desktop and web products</li><li>Led the Perforce → GitLab migration</li></ul></div></li><li><div class="when">2021 – 2022</div><div><h3>DevOps Engineer (remote)</h3><p class="org">Roller Gaming UK</p>
+      <ul><li>AWS infrastructure automation with Terraform</li></ul></div></li><li><div class="when">2012 – 2017</div><div><h3>Engineer → Senior Engineer</h3><p class="org">ALTEN · AMM Enterprise · Cyient · AXISCADES</p>
+      <ul><li>GitLab CI/Jenkins pipelines, Azure deployments, Terraform, PostgreSQL data pipelines, automation</li></ul></div></li></ol>
+</section>
+
+<section id="skills">
+  <div class="section-head"><h2>Skills</h2></div>
+  <div class="skills"><div class="skill"><h3>Cloud</h3><ul class="tags"><li>AWS</li><li>Microsoft Azure</li><li>Microsoft Entra ID</li><li>Cloud networking</li><li>SSL/TLS</li></ul></div><div class="skill"><h3>Platform &amp; delivery</h3><ul class="tags"><li>Kubernetes</li><li>Helm</li><li>Argo CD / GitOps</li><li>Terraform</li><li>Ansible</li><li>GitLab CI/CD</li><li>GitHub Actions</li><li>Jenkins</li><li>Docker</li><li>DevContainers</li><li>JFrog Artifactory</li></ul></div><div class="skill"><h3>Security</h3><ul class="tags"><li>DevSecOps</li><li>Sigstore / cosign</li><li>SBOM</li><li>Kyverno</li><li>OPA / Rego</li><li>Trivy</li><li>Semgrep</li><li>gitleaks</li><li>IAM</li><li>OAuth 2.0</li></ul></div><div class="skill"><h3>Observability &amp; SRE</h3><ul class="tags"><li>Prometheus</li><li>Grafana</li><li>OpenTelemetry</li><li>Datadog</li><li>Loki</li><li>ELK</li><li>SLOs and alerting</li></ul></div><div class="skill"><h3>AI &amp; MLOps</h3><ul class="tags"><li>MLflow</li><li>DVC</li><li>FastAPI serving</li><li>PyTorch DDP</li><li>NVIDIA GPU Operator</li><li>Slurm</li><li>Kueue</li><li>LLM agents and guardrails</li></ul></div><div class="skill"><h3>Languages</h3><ul class="tags"><li>Python</li><li>Bash</li><li>Go</li><li>Rust</li><li>Java</li><li>C</li><li>C++</li><li>Groovy</li><li>JavaScript</li></ul></div></div>
+</section>
+
+<section id="about" class="about">
+  <div><h2>About</h2><p>15+ years in IT and 12 in DevOps and cloud, across Sweden, Belgium, France, Germany and India.</p><p>At Scania (TRATON) I architect GitLab CI/CD and the developer platform for driver-system software across cloud, Android, QNX, embedded and VMs: automated HIL/SIL pipelines (build → deploy → flash → validate), standardised DevContainers, targeted CI workflows made ~40–50% faster, and CI observability with Datadog, OpenTelemetry, Prometheus/Grafana, Loki and Power BI reporting.</p><p>I work from architecture to production: ADRs, workshops, proofs of concept and technology evaluations, then hands-on delivery. My public projects are built the same way, and every one of them has passing CI.</p></div>
+  <div class="cards2">
+    <div><h3>Certifications</h3><ul><li>Software Architecture &amp; Technology of Large-Scale Systems — NewTechWays (2025)</li><li>Cloud Security Lead — Scania Group (2024)</li><li>Cloud Leader AWS — Scania Group (2024)</li><li>AWS VPC and Networking in Depth — Udemy (2023)</li><li>DevOps Specialization — CloudxLab (2022)</li><li>Developing a Google SRE Culture — Coursera / Google Cloud (2021)</li><li>Google Cloud Platform Fundamentals — Coursera (2021)</li><li>Big Data Engineering with Hadoop &amp; Spark — EICT, IIT Roorkee (2019)</li><li>Big Data &amp; Machine Learning Professional Degree — IBM (2019)</li></ul></div>
+    <div><h3>Education</h3><ul><li>Master of Computer Applications — Andhra University</li><li>B.Tech, Aeronautical Engineering — JNTU</li><li>PG Diploma in Machine Learning — Imarticus Learning</li></ul></div>
+  </div>
+</section>
+
+<section class="contact">
+  <h2>Let's talk</h2>
+  <p>Open to conversations about platform engineering, AI infrastructure and cloud architecture.</p>
+  <div class="cta"><a class="btn primary" href="https://www.linkedin.com/in/santoshkumar-myakala-b3456021/">Message me on LinkedIn</a><a class="btn" href="https://github.com/santoshmyakala">Follow on GitHub</a></div>
+</section>
+</main>
+
+<footer class="foot">
+  <p>Built from GitHub data on 08 Dec 2026, 23:33 UTC and rebuilt every day · on GitHub since 2019 ·
+  <a href="https://github.com/santoshmyakala/santoshmyakala.github.io">source of this site</a></p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
