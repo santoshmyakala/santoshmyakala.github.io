@@ -13,6 +13,7 @@ architecture diagrams themselves.
 from __future__ import annotations
 
 import argparse
+import re
 import base64
 import datetime as dt
 import html
@@ -136,6 +137,12 @@ def lang_bar(langs: dict[str, int], limit: int = 8, cls: str = "langbar") -> str
     return f'<div class="{cls}" role="img" aria-label="Languages by bytes of code">{segs}</div><ul class="legend">{legend}</ul>'
 
 
+def svg_size(svg: str) -> str:
+    """width/height attributes from the SVG viewBox, so the browser reserves space before it loads."""
+    m = re.search(r'viewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)', svg)
+    return f' width="{round(float(m[1]))}" height="{round(float(m[2]))}"' if m else ""
+
+
 def project_card(p: dict, gd: dict, cats: dict, now: dt.datetime, site: Path) -> str:
     repo = p["repo"]
     pic = ""
@@ -149,7 +156,7 @@ def project_card(p: dict, gd: dict, cats: dict, now: dt.datetime, site: Path) ->
         src_dark = f'<source media="(prefers-color-scheme: dark)" srcset="diagrams/{repo}-dark.svg">' if dark else ""
         pic = (f'<a class="diagram" href="{e(gd["url"])}#readme" aria-label="Open {e(repo)} on GitHub">'
                f'<picture data-light="diagrams/{repo}-light.svg" data-dark="diagrams/{repo}-dark.svg">{src_dark}'
-               f'<img src="diagrams/{repo}-light.svg" alt="Animated architecture diagram of {e(repo)}" loading="lazy"></picture></a>')
+               f'<img src="diagrams/{repo}-light.svg" alt="Animated architecture diagram of {e(repo)}"{svg_size(gd["diagrams"]["light"])} loading="lazy"></picture></a>')
     tags = "".join(f"<li>{e(t)}</li>" for t in p["tags"])
     stars = f'<span title="Stars">★ {gd["stars"]}</span>' if gd["stars"] else ""
     return f'''

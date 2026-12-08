@@ -66,3 +66,12 @@ def test_profile_text_is_escaped_and_links_are_https(tmp_path):
     assert "Play&#x27;n GO" in page
     links = re.findall(r'href="(https?://[^"]+)"', page)
     assert links and all(u.startswith("https://") for u in links)
+
+
+
+def test_diagram_images_reserve_their_size(tmp_path):
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build as b
+    assert b.svg_size(SVG) == ' width="10" height="10"'
+    assert b.svg_size('<svg viewBox="0 0 960.4 540.6">') == ' width="960" height="541"'
+    assert b.svg_size("<svg>") == ""
