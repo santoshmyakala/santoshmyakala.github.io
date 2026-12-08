@@ -1,0 +1,93 @@
+# What LinkedIn knows about me. LinkedIn has no public API for profile data, so this file is the
+# source of truth: edit it here whenever the LinkedIn profile changes, and the site rebuilds on push.
+name: Santoshkumar Myakala
+headline: Cloud & Platform Architect · DevOps · AI infrastructure
+location: Stockholm, Sweden
+tagline: >-
+  I design and build the platforms engineers ship on: AWS and Azure foundations, Kubernetes with
+  GitOps, secure CI/CD at scale, and increasingly GPU and AI infrastructure.
+open_to: AI platform, MLOps and cloud architecture roles
+
+links:
+  github: https://github.com/santoshmyakala
+  linkedin: https://www.linkedin.com/in/santoshkumar-myakala-b3456021/
+
+about:
+  - >-
+    15+ years in IT and 12 in DevOps and cloud, across Sweden, Belgium, France, Germany and India.
+  - >-
+    At Scania (TRATON) I architect GitLab CI/CD and the developer platform for driver-system software
+    across cloud, Android, QNX, embedded and VMs: automated HIL/SIL pipelines (build → deploy → flash
+    → validate), standardised DevContainers, targeted CI workflows made ~40–50% faster, and CI
+    observability with Datadog, OpenTelemetry, Prometheus/Grafana, Loki and Power BI reporting.
+  - >-
+    I work from architecture to production: ADRs, workshops, proofs of concept and technology
+    evaluations, then hands-on delivery. My public projects are built the same way, and every one of
+    them has passing CI.
+
+highlights:
+  - {value: "15+", label: years in IT}
+  - {value: "12", label: years in DevOps & cloud}
+
+experience:
+  - period: 2024 – present
+    role: DevOps Engineer, Driver System Software Factory
+    org: Scania Group (TRATON)
+    points:
+      - GitLab CI/CD and developer-platform architecture across cloud, Android, QNX, embedded and VM environments
+      - Automated HIL/SIL pipelines (build → deploy → flash → validate); standardised DevContainers
+      - Targeted CI workflows made ~40–50% faster
+      - CI and platform observability with Datadog, OpenTelemetry, Prometheus/Grafana and Loki, plus Power BI CI reporting
+  - period: 2023 – 2024
+    role: Infrastructure Specialist
+    org: Play'n GO
+    points:
+      - AWS infrastructure with Terraform
+      - Networking, connectivity and SSL/TLS certificate lifecycle; Bitbucket delivery workflows
+  - period: 2022 – 2023
+    role: Cloud Engineer (consultant)
+    org: ECARX Europe / Volvo Cars, via Explipro
+    points:
+      - AWS with Terraform (networking, IAM, compute, Kubernetes); GitOps with Argo CD; Helm charts
+      - CI/CD traceability; GitLab and JFrog upgrades via GitOps
+      - OAuth 2.0, MFA, Microsoft Entra ID; DevSecOps
+  - period: 2017 – 2022
+    role: Senior Product Development Engineer
+    org: Hexagon Manufacturing Intelligence
+    points:
+      - Enterprise CI/CD for multiple desktop and web products
+      - Led the Perforce → GitLab migration
+  - period: 2021 – 2022
+    role: DevOps Engineer (remote)
+    org: Roller Gaming UK
+    points:
+      - AWS infrastructure automation with Terraform
+  - period: 2012 – 2017
+    role: Engineer → Senior Engineer
+    org: ALTEN · AMM Enterprise · Cyient · AXISCADES
+    points:
+      - GitLab CI/Jenkins pipelines, Azure deployments, Terraform, PostgreSQL data pipelines, automation
+
+skills:
+  Cloud: [AWS, Microsoft Azure, Microsoft Entra ID, Cloud networking, SSL/TLS]
+  Platform & delivery: [Kubernetes, Helm, Argo CD / GitOps, Terraform, Ansible, GitLab CI/CD, GitHub Actions, Jenkins, Docker, DevContainers, JFrog Artifactory]
+  Security: [DevSecOps, Sigstore / cosign, SBOM, Kyverno, OPA / Rego, Trivy, Semgrep, gitleaks, IAM, OAuth 2.0]
+  Observability & SRE: [Prometheus, Grafana, OpenTelemetry, Datadog, Loki, ELK, SLOs and alerting]
+  AI & MLOps: [MLflow, DVC, FastAPI serving, PyTorch DDP, NVIDIA GPU Operator, Slurm, Kueue, LLM agents and guardrails]
+  Languages: [Python, Bash, Go, Rust, Java, C, C++, Groovy, JavaScript]
+
+certifications:
+  - Software Architecture & Technology of Large-Scale Systems — NewTechWays (2025)
+  - Cloud Security Lead — Scania Group (2024)
+  - Cloud Leader AWS — Scania Group (2024)
+  - AWS VPC and Networking in Depth — Udemy (2023)
+  - DevOps Specialization — CloudxLab (2022)
+  - Developing a Google SRE Culture — Coursera / Google Cloud (2021)
+  - Google Cloud Platform Fundamentals — Coursera (2021)
+  - Big Data Engineering with Hadoop & Spark — EICT, IIT Roorkee (2019)
+  - Big Data & Machine Learning Professional Degree — IBM (2019)
+
+education:
+  - Master of Computer Applications — Andhra University
+  - B.Tech, Aeronautical Engineering — JNTU
+  - PG Diploma in Machine Learning — Imarticus Learning

@@ -1,0 +1,173 @@
+# Featured projects, in display order. Live data (CI status, languages, stars, last update) is
+# fetched from GitHub at build time; only the curated text lives here.
+#   ci:      workflow file whose latest run on the default branch is shown as the CI status
+#   diagram: path in the repo, without the -light/-dark suffix (omit for no diagram)
+#   proof:   the evidence line: what the tests and CI actually show
+categories:
+  ai: AI infrastructure & agentic AI
+  platform: Platform services & tooling
+  devsecops: DevSecOps & supply chain
+  cloud: Cloud & platform architecture
+  ml: MLOps & machine learning
+
+projects:
+  - repo: ai-guardrails-stack
+    category: ai
+    title: The Four Walls Around an AI Agent
+    summary: Four guardrail layers around a tool-calling LLM agent — input screening, OPA-decided tool calls with bound human approvals and a sandbox, output checks for leaks and grounding, and a tamper-evident audit log.
+    proof: 95 pytest + 16 Rego tests against a real sandbox and OPA · red-team gate in CI 87/89 attacks caught, 0/65 false positives
+    tags: [Python, FastAPI, OPA / Rego, Docker, Pydantic, Prometheus]
+    ci: ci.yml
+    diagram: docs/diagrams/architecture
+
+  - repo: ansible-llm-platform
+    category: ai
+    title: LLMs on Home Turf
+    summary: A self-hosted LLM platform provisioned end to end with Ansible — hardened nodes, llama.cpp and vLLM per node with checksum-verified models, an in-house gateway with hashed team keys, limits and failover, and SLO alerts.
+    proof: CI installs every role on a fresh VM with a real model, re-runs it with 0 changes, then verifies answers, 401/429 and failover · 26 gateway tests
+    tags: [Ansible, llama.cpp, vLLM, Python, nftables, Prometheus, Grafana]
+    ci: ci.yml
+    diagram: docs/diagrams/architecture
+
+  - repo: ai-infrastructure-hpc-gpu
+    category: ai
+    title: Two Roads to a GPU Cluster
+    summary: A GPU training platform on Kubernetes (GPU Operator, MIG, Kueue, PyTorchJob, DCGM alerts) and on Slurm (GRES, InfiniBand topology, Pyxis), on EKS p5 and AKS ND H100 v5, plus an NVIDIA licensing guide.
+    proof: Real 2-process PyTorch DDP training in CI · a real slurmctld accepts the config · PyTorchJob validated against the Kubeflow CRD
+    tags: [NVIDIA GPU Operator, Slurm, Kueue, Kubeflow, NCCL, DCGM, Terraform]
+    ci: ci.yml
+    diagram: docs/diagrams/platform
+
+  - repo: agentic-genai-platform
+    category: ai
+    title: The Copilot That Asks Before It Acts
+    summary: An ops copilot on the Claude API — runbook retrieval with citations, live tools for GPU health, CI and a model API, human-approved side effects, prompt-injection fencing and secret redaction.
+    proof: 31 deterministic tests with a scripted model client · 7-case behavioural eval set · ships via the signed pipeline
+    tags: [Claude API, Agents, Tool use, RAG, FastAPI, Prometheus]
+    ci: ci.yml
+    diagram: docs/diagrams/architecture
+
+  - repo: k8s-guardrails-webhook
+    category: platform
+    title: The Bouncer at the Kubernetes Door
+    summary: A validating admission webhook in Go that admits only digest-pinned images from trusted registries, with cost labels, resource limits and non-root pods — fails closed, ratchets on update, audited break-glass.
+    proof: 21 unit/HTTP tests + a 9-check end-to-end test against a real API server in kind · signed by digest with cosign
+    tags: [Go, Kubernetes, cert-manager, kustomize, Prometheus, cosign]
+    ci: ci.yml
+    diagram: docs/diagrams/admission-flow
+
+  - repo: production-orders-service
+    category: platform
+    title: Two Orders From One Click
+    summary: A Java 21 / Spring Boot 4 service for plant production orders — idempotent creation, ETag optimistic locking, a transactional outbox, and ERP calls behind timeouts, retries and a circuit breaker.
+    proof: 22 tests with Testcontainers PostgreSQL and a real ERP stub · 92% line coverage · manifests pass the guardrails webhook
+    tags: [Java 21, Spring Boot 4, PostgreSQL, Flyway, Resilience4j, Testcontainers]
+    ci: ci.yml
+    diagram: docs/diagrams/architecture
+
+  - repo: ci-failure-triage
+    category: platform
+    title: Retry or Rethink?
+    summary: A single-binary Rust CLI and GitHub Action that reads a CI log and says why the job failed and whether a retry is worth it, citing the evidence lines — for GitHub Actions, GitLab CI and Jenkins.
+    proof: 20 tests · streams a 500 MB log in ~6 s with constant memory · release binaries with signed build provenance
+    tags: [Rust, clap, regex, GitHub Actions]
+    ci: ci.yml
+
+  - repo: devsecops-gitops-pipeline
+    category: devsecops
+    title: Chain of Custody for Containers
+    summary: A reusable secure-delivery workflow (secret scan, SAST, Trivy, SBOM, image gate, keyless Sigstore signing), signature-gated GitOps promotion with Argo CD, and Kyverno policies admitting only pipeline-signed images.
+    proof: End-to-end in kind — the signed image is admitted; unsigned, privileged, root and :latest are denied
+    tags: [GitHub Actions, Sigstore, Syft, Trivy, Argo CD, Kyverno]
+    ci: ci.yml
+    diagram: docs/diagrams/supply-chain
+
+  - repo: devsecops-reference-architectures
+    category: devsecops
+    title: Eight Ways to Ship Securely
+    summary: Eight DevSecOps architectures across platforms and lifecycle stages — GitHub, GitLab, Azure DevOps with Notation/Ratify, AWS-native, OPA/Conftest, OWASP ZAP DAST, External Secrets and Falco.
+    proof: 19 Rego tests · schema-validated pipelines · live ZAP scan with 118 rules passed and 2 findings fixed at source
+    tags: [GitLab CI, Azure DevOps, AWS Signer, OPA, ZAP, Falco]
+    ci: ci.yml
+    diagram: docs/diagrams/lifecycle
+
+  - repo: aws-saas-production-platform
+    category: cloud
+    title: Built to Lose a Datacenter
+    summary: A production AWS platform designed from failure domains — per-AZ NAT and VPC endpoints, N+1 AZ capacity, canary deploys rolled back by SLO alarms, Aurora + RDS Proxy, burn-rate alerting and warm-standby DR.
+    proof: 18 plan-time tests prove zonal isolation, AZ-loss capacity, edge lockdown, rollback alarms and DR
+    tags: [Terraform, AWS, ECS Fargate, Aurora, CloudFront, Route 53]
+    ci: ci.yml
+    diagram: docs/diagrams/failure-domains
+
+  - repo: resilience-patterns-lab
+    category: cloud
+    title: Charged Once, Even When It Crashes
+    summary: The code behind the diagram words — exactly-once effects on an at-least-once queue (idempotency keys, transactional outbox, ack after commit), deadlines, retry budgets, circuit breakers and load shedding.
+    proof: Weekly game day with an outage, overload and a worker SIGKILL mid-batch — 200/200 captured, none twice
+    tags: [Python, FastAPI, PostgreSQL, SQS, ElasticMQ, Prometheus]
+    ci: ci.yml
+    diagram: docs/diagrams/exactly-once
+
+  - repo: azure-hybrid-manufacturing-platform
+    category: cloud
+    title: The Factory Line Nothing Crosses
+    summary: Hybrid cloud for a factory — ExpressRoute with VPN backup into an Azure Firewall Premium hub, OT/IT segmentation as IEC 62443 zones and conduits, private-only PaaS, private AKS, policy, FinOps budgets and DR.
+    proof: 12 offline tests prove inspection of every flow, OT conduits, private endpoints, policy and budgets
+    tags: [Terraform, Azure, ExpressRoute, Azure Firewall, AKS, Azure Policy]
+    ci: ci.yml
+    diagram: docs/diagrams/hybrid-architecture
+
+  - repo: cloud-solution-architectures
+    category: cloud
+    title: One Blueprint, Two Clouds
+    summary: Five reference architectures designed for both AWS and Azure — landing zones, hub-and-spoke inspection, serverless intake, a Kubernetes platform and multi-region DR — with ADRs and Well-Architected mapping.
+    proof: 6 Terraform stacks with offline terraform test · blocking Trivy IaC gate
+    tags: [Terraform, AWS, Azure, Network Firewall, Azure Policy, Lambda, Functions]
+    ci: ci.yml
+    diagram: docs/diagrams/overview
+
+  - repo: aws-three-tier-platform
+    category: cloud
+    title: No Door Left Open
+    summary: A highly available web → app → MongoDB replica set platform across three AZs, with a WireGuard VPN, security groups that only trust the tier in front, and no SSH at all.
+    proof: 5 plan-level tests with a mocked AWS provider · IMDSv2 · encrypted volumes
+    tags: [Terraform, AWS, ALB, Auto Scaling, MongoDB, WireGuard]
+    ci: terraform.yml
+    diagram: docs/diagrams/architecture
+
+  - repo: ansible-elk-stack
+    category: cloud
+    title: Code Review of My Younger Self
+    summary: A secured Elastic Stack 9 — authentication on, a least-privilege Logstash writer, Kibana only behind an Nginx TLS proxy, secrets in Ansible Vault. A rebuild of my own 2021 playbook.
+    proof: Deployed for real in CI · idempotent (changed=0) · end-to-end verify playbook
+    tags: [Ansible, Elasticsearch, Logstash, Kibana, Docker]
+    ci: ci.yml
+    diagram: docs/diagrams/architecture
+
+  - repo: wine-quality-mlops
+    category: ml
+    title: Simple Model, Serious Pipeline
+    summary: A reproducible ML lifecycle — DVC pipeline, MLflow tracking and registry, FastAPI + Prometheus serving, a hardened container and Helm chart, delivered through the signed DevSecOps pipeline.
+    proof: Test RMSE 0.598 vs 0.874 for the baseline · signed image promoted to dev
+    tags: [DVC, MLflow, scikit-learn, FastAPI, Helm]
+    ci: ci.yml
+    diagram: docs/diagrams/architecture
+
+  - repo: wave-energy-farm-ml
+    category: ml
+    title: When Buoys Steal Each Other's Waves
+    summary: Predicting a 16-buoy wave farm's power from its layout — gradient boosting vs an MLP vs a permutation-equivariant set transformer, with a data-leakage audit.
+    proof: Set transformer R² 0.992 (Perth) · 27k duplicate rows found · a blocked split exposes leakage
+    tags: [PyTorch, scikit-learn, MLflow]
+    ci: ci.yml
+    diagram: docs/diagrams/set-transformer
+
+  - repo: fashion-mnist-neural-networks
+    category: ml
+    title: What Each Layer Buys You
+    summary: Softmax regression → MLP → CNN in PyTorch under one pipeline, so each architectural step is measured on the same data.
+    proof: Test accuracy 84.1% → 90.6% → 93.5%
+    tags: [PyTorch, NumPy, MLflow]
+    ci: ci.yml
+    diagram: docs/diagrams/pipeline
