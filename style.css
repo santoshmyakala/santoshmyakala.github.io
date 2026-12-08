@@ -105,7 +105,11 @@ section { padding: 72px 0 8px; }
 .foot { border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; padding: 20px 16px 40px; }
 
 @media (max-width: 760px) {
-  .nav nav { display: none; } .nav { justify-content: space-between; }
+  .nav { flex-wrap: wrap; justify-content: space-between; row-gap: 8px; padding-bottom: 0; }
+  .nav nav { order: 3; flex: 1 0 100%; gap: 18px; overflow-x: auto; white-space: nowrap; padding: 2px 0 10px; scrollbar-width: none; }
+  .nav nav::-webkit-scrollbar { display: none; }
+  .nav nav a { color: var(--text); font-weight: 600; }
+  html { scroll-padding-top: 112px; }
   .timeline > li { grid-template-columns: 1fr; gap: 4px; }
   .about { grid-template-columns: 1fr; }
   .icon { display: none; }
