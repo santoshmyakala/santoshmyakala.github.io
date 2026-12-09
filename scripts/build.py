@@ -241,7 +241,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
 </section>
 
 <section id="projects">
-  <div class="section-head"><h2>Built, not claimed</h2>
+  <div class="section-head"><h2>Shipped &amp; Proven</h2>
   <p>Anyone can list skills; these are proof. Every project below has code, tests and a CI pipeline you can open. The status, languages and diagrams are pulled live from GitHub on every build.</p></div>
   <div class="chips" role="toolbar" aria-label="Filter projects">{chips}</div>
   <div class="grid">{cards}</div>
