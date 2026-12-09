@@ -1,6 +1,8 @@
-// Project filter and the light/dark toggle. The page works without JavaScript; this only adds these two.
+// Theme toggle, project filter and the motion touches. The page is complete without JavaScript;
+// everything here is an enhancement and respects prefers-reduced-motion.
 (function () {
   var root = document.documentElement;
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Diagrams follow the theme: with an explicit choice, point every <picture> at the matching file.
   function syncDiagrams() {
@@ -22,6 +24,7 @@
   });
   syncDiagrams();
 
+  // Project filter.
   var chips = document.querySelectorAll(".chip");
   chips.forEach(function (chip) {
     chip.addEventListener("click", function () {
@@ -29,7 +32,79 @@
       var f = chip.dataset.filter;
       document.querySelectorAll(".card").forEach(function (card) {
         card.hidden = f !== "all" && card.dataset.cat !== f;
+        if (!card.hidden) card.classList.add("in");
       });
     });
   });
+
+  // Reveal sections as they scroll into view.
+  var reveals = document.querySelectorAll(".reveal");
+  if (still || !("IntersectionObserver" in window)) {
+    reveals.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  }
+
+  // Count the hero numbers up once.
+  if (!still) {
+    document.querySelectorAll(".stats b").forEach(function (b) {
+      var m = b.textContent.match(/^(\d+)(.*)$/);
+      if (!m) return;
+      var end = +m[1], rest = m[2], t0 = null, dur = 1400;
+      // "18/18": count only the first number.
+      b.textContent = "0" + rest;
+      function step(ts) {
+        if (t0 === null) t0 = ts;
+        var k = Math.min(1, (ts - t0) / dur), eased = 1 - Math.pow(1 - k, 3);
+        b.textContent = Math.round(end * eased) + rest;
+        if (k < 1) requestAnimationFrame(step);
+      }
+      setTimeout(function () { requestAnimationFrame(step); }, 300);
+    });
+  }
+
+  // Type the roles from the headline, one after another.
+  var roles = document.querySelector(".roles");
+  if (roles && !still && roles.dataset.roles) {
+    var list = roles.dataset.roles.split("|"), i = 0, n = 0, del = false;
+    roles.classList.add("typing");
+    (function tick() {
+      var word = list[i];
+      n += del ? -1 : 1;
+      roles.textContent = word.slice(0, n);
+      var wait = del ? 35 : 75;
+      if (!del && n === word.length) { del = true; wait = 1800; }
+      else if (del && n === 0) { del = false; i = (i + 1) % list.length; wait = 300; }
+      setTimeout(tick, wait);
+    })();
+  }
+
+  // Soft spotlight that follows the pointer on project cards.
+  document.querySelectorAll(".card").forEach(function (card) {
+    card.addEventListener("pointermove", function (ev) {
+      var r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", (ev.clientX - r.left) + "px");
+      card.style.setProperty("--my", (ev.clientY - r.top) + "px");
+    });
+  });
+
+  // Scroll progress bar and the active section in the nav.
+  var bar = document.querySelector(".progress");
+  var links = document.querySelectorAll(".nav nav a");
+  var targets = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute("href")); });
+  var ticking = false;
+  function onScroll() {
+    var h = document.documentElement;
+    var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    if (bar) bar.style.transform = "scaleX(" + p + ")";
+    var y = window.scrollY + 140, active = -1;
+    targets.forEach(function (t, k) { if (t && t.offsetTop <= y) active = k; });
+    links.forEach(function (a, k) { a.classList.toggle("active", k === active); });
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
 })();

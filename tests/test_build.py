@@ -40,7 +40,7 @@ def test_every_project_is_rendered_with_its_proof_and_link(tmp_path):
     for p in yaml.safe_load((ROOT / "content/projects.yml").read_text())["projects"]:
         assert f"https://github.com/santoshmyakala/{p['repo']}" in page
         assert p["title"].replace("'", "&#x27;") in page
-    assert page.count('<article class="card"') == 18
+    assert page.count('<article class="card ') == 18
     assert "18/18" in page
 
 
