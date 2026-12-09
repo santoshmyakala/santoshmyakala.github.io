@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import re
 import base64
+import hashlib
 import datetime as dt
 import html
 import json
@@ -240,6 +241,22 @@ def json_ld(profile: dict) -> str:
     return json.dumps(person, ensure_ascii=False).replace("</", "<\\/")
 
 
+def monogram(name: str) -> str:
+    """Two-letter badge text: initials of the first two words, or the first two letters of one word."""
+    words = name.split()
+    return (words[0][0] + words[1][0]).upper() if len(words) > 1 else name[:2].upper()
+
+
+def company_hue(i: int, n: int) -> int:
+    """Colours spread evenly around the wheel, starting from the site's indigo."""
+    return (245 + i * 360 // max(n, 1)) % 360
+
+
+def asset_version(name: str) -> str:
+    """Short content hash, so browsers fetch the new file as soon as it changes."""
+    return hashlib.sha1((ROOT / "static" / name).read_bytes()).hexdigest()[:10]
+
+
 def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     now = dt.datetime.fromisoformat(data["fetched_at"].replace("Z", "+00:00"))
     cats = cfg["categories"]
@@ -254,7 +271,13 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
         {"value": str(data["user"]["public_repos"]), "label": "public repositories"},
     ]
     stats_html = "".join(f'<li><b>{e(s["value"])}</b><span>{e(s["label"])}</span></li>' for s in stats)
-    companies = "".join(f"<li>{e(c)}</li>" for c in profile.get("companies", []))
+    comps = [c if isinstance(c, dict) else {"name": c} for c in profile.get("companies", [])]
+    company_names = "".join(f"<li>{e(c['name'])}</li>" for c in comps)
+    companies = "".join(
+        f'<li style="--i:{i};--h:{company_hue(i, len(comps))}" title="{e(c["name"])}">'
+        + (f'<span class="mono logo"><img src="{e(c["logo"])}" alt="{e(c["name"])}" width="40" height="40" loading="lazy"></span>' if c.get("logo")
+           else f'<span class="mono" aria-hidden="true">{e(monogram(c["name"]))}</span>')
+        + '</li>' for i, c in enumerate(comps))
     chips = '<button class="chip on" data-filter="all">All</button>' + "".join(
         f'<button class="chip" data-filter="{e(k)}" style="--c:{CAT_COLOURS.get(k, "#64748b")}">{e(v)} <small>{count[k]}</small></button>'
         for k, v in cats.items() if count[k])
@@ -308,7 +331,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v={asset_version('style.css')}">
 <script type="application/ld+json">{json_ld(profile)}</script>
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(_){{}}document.documentElement.classList.add("js")</script>
 </head>
@@ -341,7 +364,8 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     {terminal(shown, data, passing, now)}
   </section>
   <ul class="stats">{stats_html}</ul>
-  {f'<div class="companies"><p>Experience at</p><ul>{companies}</ul></div>' if companies else ''}
+  {f'''<div class="companies"><div class="company-line"><p>Experience at</p><ul>{company_names}</ul></div>
+    <div class="logo-track" aria-hidden="true"><ul>{companies}{companies}</ul><ul>{companies}{companies}</ul></div></div>''' if comps else ''}
 </div>
 
 <div class="marquee" aria-label="Technologies I work with"><ul>{marquee}</ul><ul aria-hidden="true">{marquee}</ul></div>
@@ -407,7 +431,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
   <p class="foot-note">© {now.year} {e(profile["name"])} · Built from GitHub data on {built}, rebuilt daily · on GitHub since {since}</p>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top">{icon("arrow-up", 20)}</a>
-<script src="site.js"></script>
+<script src="site.js?v={asset_version('site.js')}"></script>
 </body>
 </html>
 '''

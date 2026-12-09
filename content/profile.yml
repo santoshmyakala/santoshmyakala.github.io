@@ -30,7 +30,16 @@ about:
 # photo: headshot.jpg
 
 # Companies shown under the hero numbers ("Experience at"); taken from the experience below.
-companies: [Scania Group, Volvo Cars, ECARX, Hexagon, Play'n GO, Roller Gaming, ALTEN, Cyient]
+# Optional logo: a file under static/ (see static/logos/README.md); without one a monogram is shown.
+companies:
+  - {name: Scania Group, logo: logos/scania.svg}
+  - {name: Volvo Cars, logo: logos/volvo.svg}
+  - {name: ECARX}
+  - {name: Hexagon}
+  - {name: Play'n GO}
+  - {name: Roller Gaming}
+  - {name: ALTEN}
+  - {name: Cyient}
 
 # "What I do": each area links to the matching project filter (category keys from projects.yml).
 expertise:
