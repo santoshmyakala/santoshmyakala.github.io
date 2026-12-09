@@ -143,7 +143,7 @@ def svg_size(svg: str) -> str:
     return f' width="{round(float(m[1]))}" height="{round(float(m[2]))}"' if m else ""
 
 
-def project_card(p: dict, gd: dict, cats: dict, now: dt.datetime, site: Path) -> str:
+def project_card(p: dict, gd: dict, cats: dict, now: dt.datetime, site: Path, feature: bool = False) -> str:
     repo = p["repo"]
     pic = ""
     if gd.get("diagrams", {}).get("light"):
@@ -160,14 +160,14 @@ def project_card(p: dict, gd: dict, cats: dict, now: dt.datetime, site: Path) ->
     tags = "".join(f"<li>{e(t)}</li>" for t in p["tags"])
     stars = f'<span title="Stars">★ {gd["stars"]}</span>' if gd["stars"] else ""
     return f'''
-<article class="card reveal" data-cat="{e(p['category'])}" style="--c:{CAT_COLOURS.get(p['category'], '#64748b')}">
+<article class="card{' feature' if feature else ''} reveal" data-cat="{e(p['category'])}" style="--c:{CAT_COLOURS.get(p['category'], '#64748b')}">
   {pic}
   <div class="card-body">
-    <p class="cat">{e(cats[p['category']])}</p>
+    <p class="cat">{e(cats[p['category']])}{'<span class="badge">Featured</span>' if feature else ''}</p>
     <h3>{f'<span class="emoji" aria-hidden="true">{e(p["emoji"])}</span> ' if p.get('emoji') else ''}<a href="{e(gd['url'])}">{e(p['title'])}</a></h3>
     {f'<p class="hook">{e(p["hook"])}</p>' if p.get('hook') else ''}
     <p class="repo"><code>{e(repo)}</code></p>
-    <p>{e(p['summary'])}</p>
+    <p class="sum">{e(p['summary'])}</p>
     <p class="proof"><span aria-hidden="true">✓</span> {e(p['proof'])}</p>
     <ul class="tags">{tags}</ul>
   </div>
@@ -177,8 +177,36 @@ def project_card(p: dict, gd: dict, cats: dict, now: dt.datetime, site: Path) ->
 
 
 CAT_COLOURS = {"ai": "#8b5cf6", "platform": "#0ea5e9", "devsecops": "#10b981", "cloud": "#f59e0b", "ml": "#ec4899"}
-SKILL_ICONS = {"Cloud": "☁️", "Platform & delivery": "🚀", "Security": "🔐", "Observability & SRE": "📈",
-               "AI & MLOps": "🧠", "Languages": "⌨️"}
+
+# Line icons (24×24, stroke = currentColor).
+ICONS = {
+    "layers": '<path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/><path d="m2 18 10 5 10-5" opacity=".5"/>',
+    "cloud": '<path d="M7 18h10a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.1 10.1 4 4 0 0 0 7 18z"/>',
+    "shield": '<path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/>',
+    "cpu": '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+    "rocket": '<path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15 6 12l3-6c2-4 7-5 12-4 1 5 0 10-4 12l-6 3-3-3"/><circle cx="15" cy="9" r="1.6"/>',
+    "lock": '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    "activity": '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+    "code": '<path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/>',
+    "arrow-up": '<path d="M12 19V5M5 12l7-7 7 7"/>',
+    "arrow-right": '<path d="M5 12h14M13 5l7 7-7 7"/>',
+    "pin": '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+}
+BRAND = {  # filled marks
+    "github": '<path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.82 1.19 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/>',
+    "linkedin": '<path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>',
+}
+SKILL_ICONS = {"Cloud": "cloud", "Platform & delivery": "rocket", "Security": "lock", "Observability & SRE": "activity",
+               "AI & MLOps": "cpu", "Languages": "code"}
+
+
+def icon(name: str, size: int = 22) -> str:
+    return (f'<svg class="ic" viewBox="0 0 24 24" width="{size}" height="{size}" fill="none" stroke="currentColor" '
+            f'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
+
+
+def brand(name: str, size: int = 18) -> str:
+    return f'<svg class="ic" viewBox="0 0 24 24" width="{size}" height="{size}" fill="currentColor" aria-hidden="true">{BRAND[name]}</svg>'
 
 
 def terminal(shown: list, data: dict, passing: int, now: dt.datetime) -> str:
@@ -202,12 +230,23 @@ def terminal(shown: list, data: dict, passing: int, now: dt.datetime) -> str:
   </div>'''
 
 
+def json_ld(profile: dict) -> str:
+    person = {"@context": "https://schema.org", "@type": "Person", "name": profile["name"],
+              "jobTitle": profile["headline"].split("·")[0].strip(), "url": f"https://{USER}.github.io/",
+              "address": {"@type": "PostalAddress", "addressLocality": profile["location"].split(",")[0].strip(),
+                          "addressCountry": profile["location"].split(",")[-1].strip()},
+              "sameAs": [profile["links"]["github"], profile["links"]["linkedin"]],
+              "knowsAbout": [t for v in profile["skills"].values() for t in v][:20]}
+    return json.dumps(person, ensure_ascii=False).replace("</", "<\\/")
+
+
 def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     now = dt.datetime.fromisoformat(data["fetched_at"].replace("Z", "+00:00"))
     cats = cfg["categories"]
     shown = [p for p in cfg["projects"] if p["repo"] in data["repos"]]
     passing = sum(1 for p in shown if (data["repos"][p["repo"]].get("ci") or {}).get("conclusion") == "success")
     since = data["user"]["created_at"][:4]
+    count = {k: sum(1 for p in shown if p["category"] == k) for k in cats}
 
     stats = list(profile.get("highlights", [])) + [
         {"value": str(len(shown)), "label": "featured projects"},
@@ -215,14 +254,21 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
         {"value": str(data["user"]["public_repos"]), "label": "public repositories"},
     ]
     stats_html = "".join(f'<li><b>{e(s["value"])}</b><span>{e(s["label"])}</span></li>' for s in stats)
+    companies = "".join(f"<li>{e(c)}</li>" for c in profile.get("companies", []))
     chips = '<button class="chip on" data-filter="all">All</button>' + "".join(
-        f'<button class="chip" data-filter="{e(k)}" style="--c:{CAT_COLOURS.get(k, "#64748b")}">{e(v)}</button>'
-        for k, v in cats.items() if any(p["category"] == k for p in shown))
-    cards = "".join(project_card(p, data["repos"][p["repo"]], cats, now, site) for p in shown)
+        f'<button class="chip" data-filter="{e(k)}" style="--c:{CAT_COLOURS.get(k, "#64748b")}">{e(v)} <small>{count[k]}</small></button>'
+        for k, v in cats.items() if count[k])
+    cards = "".join(project_card(p, data["repos"][p["repo"]], cats, now, site, feature=(i == 0)) for i, p in enumerate(shown))
+    expertise = "".join(f'''<a class="area reveal" href="#projects" data-goto="{e(x["category"])}" style="--c:{CAT_COLOURS.get(x["category"], "#64748b")}">
+      <span class="area-ic">{icon(x.get("icon", "layers"), 24)}</span><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p>
+      <span class="area-link">{count.get(x["category"], 0)} projects {icon("arrow-right", 16)}</span></a>'''
+                        for x in profile.get("expertise", []))
+    process = "".join(f'<li class="reveal"><span class="step">{i:02d}</span><h3>{e(x["title"])}</h3><p>{e(x["text"])}</p></li>'
+                      for i, x in enumerate(profile.get("process", []), 1))
     exp = "".join(f'''<li class="reveal{" now" if i == 0 else ""}"><div class="when">{e(x["period"])}{" <em>Now</em>" if i == 0 else ""}</div>
       <div class="role"><h3>{e(x["role"])}</h3><p class="org">{e(x["org"])}</p>
       <ul>{"".join(f"<li>{e(pt)}</li>" for pt in x["points"])}</ul></div></li>''' for i, x in enumerate(profile["experience"]))
-    skills = "".join(f'<div class="skill reveal"><h3><span aria-hidden="true">{SKILL_ICONS.get(k, "◆")}</span> {e(k)}</h3>'
+    skills = "".join(f'<div class="skill reveal"><h3><span>{icon(SKILL_ICONS.get(k, "layers"), 20)}</span> {e(k)}</h3>'
                      f'<ul class="tags">{"".join(f"<li>{e(s)}</li>" for s in v)}</ul></div>'
                      for k, v in profile["skills"].items())
     tech = [t for v in profile["skills"].values() for t in v]
@@ -235,23 +281,35 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     desc = f'{profile["name"]} — {profile["headline"]}. {profile["tagline"]}'
     first, _, last = profile["name"].rpartition(" ")
     roles = [r.strip() for r in profile["headline"].split("·")]
+    initials = "".join(w[0] for w in profile["name"].split()[:2])
+    photo = profile.get("photo")
+    avatar = (f'<img src="{e(photo)}" alt="{e(profile["name"])}" width="88" height="88">' if photo
+              else f'<span>{e(initials)}</span>')
+    site_url = f"https://{USER}.github.io/"
 
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(profile["name"])} · Portfolio</title>
+<title>{e(profile["name"])} · {e(roles[0])}</title>
 <meta name="description" content="{e(desc)}">
 <meta name="theme-color" content="#0b1020">
+<link rel="canonical" href="{site_url}">
 <meta property="og:title" content="{e(profile["name"])} · {e(profile["headline"])}">
 <meta property="og:description" content="{e(profile["tagline"])}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="{site_url}">
+<meta property="og:image" content="{site_url}og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{json_ld(profile)}</script>
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(_){{}}document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -259,11 +317,12 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
 <div class="progress" aria-hidden="true"></div>
 <header class="nav">
   <a class="brand" href="#top" aria-label="Back to top">SM</a>
-  <nav aria-label="Sections"><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a></nav>
+  <nav aria-label="Sections"><a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a></nav>
   <div class="nav-actions">
-    <a class="icon" href="{e(gh)}">GitHub</a>
-    <a class="icon" href="{e(li)}">LinkedIn</a>
+    <a class="icon-btn" href="{e(gh)}" aria-label="GitHub">{brand("github")}</a>
+    <a class="icon-btn" href="{e(li)}" aria-label="LinkedIn">{brand("linkedin")}</a>
     <button class="theme" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></button>
+    <a class="btn primary sm nav-cta" href="{e(li)}">Let's talk</a>
   </div>
 </header>
 
@@ -271,48 +330,62 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
   <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
   <section class="hero" id="top">
     <div class="hero-text">
-      <p class="pill"><span class="dot"></span>Open to {e(profile["open_to"])}</p>
+      <div class="hero-id">{f'<div class="avatar">{avatar}</div>' if photo else ''}
+        <p class="pill"><span class="dot"></span>Open to {e(profile["open_to"])}</p></div>
       <h1>{e(first)} <span class="grad">{e(last)}</span></h1>
       <p class="headline"><span class="roles" data-roles="{e("|".join(roles))}">{e(profile["headline"])}</span></p>
       <p class="tagline">{e(profile["tagline"])}</p>
-      <div class="cta"><a class="btn primary" href="#projects">See the projects <span aria-hidden="true">→</span></a><a class="btn ghost" href="{e(li)}">Connect on LinkedIn</a></div>
-      <p class="loc">📍 {e(profile["location"])}</p>
+      <div class="cta"><a class="btn primary" href="#projects">See the projects {icon("arrow-right", 18)}</a><a class="btn ghost" href="{e(li)}">{brand("linkedin", 16)} Connect on LinkedIn</a></div>
+      <p class="loc">{icon("pin", 16)} {e(profile["location"])}</p>
     </div>
     {terminal(shown, data, passing, now)}
   </section>
   <ul class="stats">{stats_html}</ul>
+  {f'<div class="companies"><p>Experience at</p><ul>{companies}</ul></div>' if companies else ''}
 </div>
 
 <div class="marquee" aria-label="Technologies I work with"><ul>{marquee}</ul><ul aria-hidden="true">{marquee}</ul></div>
 
 <main>
+<section id="expertise">
+  <div class="section-head reveal"><p class="kicker">01 · Expertise</p><h2>What I do</h2>
+  <p>Four areas I design, build and run, each backed by public projects you can open.</p></div>
+  <div class="areas">{expertise}</div>
+</section>
+
 <section id="projects">
-  <div class="section-head reveal"><p class="kicker">01 · Projects</p><h2>Shipped &amp; Proven</h2>
+  <div class="section-head reveal"><p class="kicker">02 · Projects</p><h2>Shipped &amp; Proven</h2>
   <p>Anyone can list skills; these are proof. Every project below has code, tests and a CI pipeline you can open. The status, languages and diagrams are pulled live from GitHub on every build.</p></div>
   <div class="chips" role="toolbar" aria-label="Filter projects">{chips}</div>
   <div class="grid">{cards}</div>
 </section>
 
+<section id="process" class="band">
+  <div class="section-head reveal"><p class="kicker">03 · Approach</p><h2>How I work</h2>
+  <p>From architecture to production, with every decision written down and every change tested.</p></div>
+  <ol class="process">{process}</ol>
+</section>
+
 <section id="languages">
-  <div class="section-head reveal"><p class="kicker">02 · Code</p><h2>What the code is written in</h2><p>Bytes of code across my {data["user"]["public_repos"]} public repositories, from the GitHub API.</p></div>
+  <div class="section-head reveal"><p class="kicker">04 · Code</p><h2>What the code is written in</h2><p>Bytes of code across my {data["user"]["public_repos"]} public repositories, from the GitHub API.</p></div>
   <div class="reveal">{lang_bar(data["languages"])}</div>
 </section>
 
 <section id="experience">
-  <div class="section-head reveal"><p class="kicker">03 · Experience</p><h2>Where I've built platforms</h2><p>Full history on <a href="{e(li)}">LinkedIn</a>.</p></div>
+  <div class="section-head reveal"><p class="kicker">05 · Experience</p><h2>Where I've built platforms</h2><p>Full history on <a href="{e(li)}">LinkedIn</a>.</p></div>
   <ol class="timeline">{exp}</ol>
 </section>
 
 <section id="skills">
-  <div class="section-head reveal"><p class="kicker">04 · Skills</p><h2>The toolbox</h2></div>
+  <div class="section-head reveal"><p class="kicker">06 · Skills</p><h2>The toolbox</h2></div>
   <div class="skills">{skills}</div>
 </section>
 
 <section id="about" class="about">
-  <div class="reveal"><p class="kicker">05 · About</p><h2>About me</h2>{about}</div>
+  <div class="reveal"><p class="kicker">07 · About</p><h2>About me</h2>{about}</div>
   <div class="cards2">
-    <div class="reveal"><h3>🎓 Certifications</h3><ul>{certs}</ul></div>
-    <div class="reveal"><h3>📚 Education</h3><ul>{edu}</ul></div>
+    <div class="reveal"><h3>Certifications</h3><ul>{certs}</ul></div>
+    <div class="reveal"><h3>Education</h3><ul>{edu}</ul></div>
   </div>
 </section>
 
@@ -320,15 +393,20 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
   <div class="contact-box">
     <h2>Let's build something reliable</h2>
     <p>Open to conversations about platform engineering, AI infrastructure and cloud architecture.</p>
-    <div class="cta"><a class="btn light" href="{e(li)}">Message me on LinkedIn</a><a class="btn outline" href="{e(gh)}">Follow on GitHub</a></div>
+    <div class="cta"><a class="btn light" href="{e(li)}">{brand("linkedin", 16)} Message me on LinkedIn</a><a class="btn outline" href="{e(gh)}">{brand("github", 16)} Follow on GitHub</a></div>
   </div>
 </section>
 </main>
 
 <footer class="foot">
-  <p>Built from GitHub data on {built} and rebuilt every day · on GitHub since {since} ·
-  <a href="{e(gh)}/{USER}.github.io">source of this site</a></p>
+  <div class="foot-grid">
+    <div><a class="brand" href="#top">SM</a><p class="foot-name">{e(profile["name"])}</p><p>{e(profile["headline"])}<br>{e(profile["location"])}</p></div>
+    <div><h4>Sections</h4><ul><li><a href="#expertise">Expertise</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li></ul></div>
+    <div><h4>Elsewhere</h4><ul><li><a href="{e(li)}">LinkedIn</a></li><li><a href="{e(gh)}">GitHub</a></li><li><a href="{e(gh)}/{USER}.github.io">Source of this site</a></li></ul></div>
+  </div>
+  <p class="foot-note">© {now.year} {e(profile["name"])} · Built from GitHub data on {built}, rebuilt daily · on GitHub since {since}</p>
 </footer>
+<a class="totop" href="#top" aria-label="Back to top">{icon("arrow-up", 20)}</a>
 <script src="site.js"></script>
 </body>
 </html>

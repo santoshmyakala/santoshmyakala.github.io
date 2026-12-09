@@ -37,6 +37,14 @@
     });
   });
 
+  // "What I do" cards jump to the projects with that filter applied.
+  document.querySelectorAll(".area[data-goto]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      var chip = document.querySelector('.chip[data-filter="' + a.dataset.goto + '"]');
+      if (chip) chip.click();
+    });
+  });
+
   // Reveal sections as they scroll into view.
   var reveals = document.querySelectorAll(".reveal");
   if (still || !("IntersectionObserver" in window)) {
@@ -93,6 +101,7 @@
 
   // Scroll progress bar and the active section in the nav.
   var bar = document.querySelector(".progress");
+  var totop = document.querySelector(".totop");
   var links = document.querySelectorAll(".nav nav a");
   var targets = Array.prototype.map.call(links, function (a) { return document.querySelector(a.getAttribute("href")); });
   var ticking = false;
@@ -100,6 +109,7 @@
     var h = document.documentElement;
     var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
     if (bar) bar.style.transform = "scaleX(" + p + ")";
+    if (totop) totop.classList.toggle("show", h.scrollTop > 900);
     var y = window.scrollY + 140, active = -1;
     targets.forEach(function (t, k) { if (t && t.offsetTop <= y) active = k; });
     links.forEach(function (a, k) { a.classList.toggle("active", k === active); });

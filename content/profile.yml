@@ -25,6 +25,47 @@ about:
     evaluations, then hands-on delivery. My public projects are built the same way, and every one of
     them has passing CI.
 
+# Optional professional headshot: put a square image (at least 400×400) in static/ and name it here,
+# e.g. photo: headshot.jpg. Leave unset to show the SM monogram instead.
+# photo: headshot.jpg
+
+# Companies shown under the hero numbers ("Experience at"); taken from the experience below.
+companies: [Scania Group, Volvo Cars, ECARX, Hexagon, Play'n GO, Roller Gaming, ALTEN, Cyient]
+
+# "What I do": each area links to the matching project filter (category keys from projects.yml).
+expertise:
+  - title: Platform engineering
+    category: platform
+    icon: layers
+    text: >-
+      Developer platforms and CI/CD that teams build on: GitLab and GitHub pipelines, Kubernetes,
+      GitOps with Argo CD, standardised DevContainers and faster, observable builds.
+  - title: Cloud architecture
+    category: cloud
+    icon: cloud
+    text: >-
+      AWS and Azure foundations with Terraform: networking, identity, multi-zone resilience and
+      landing zones, designed with ADRs and reference architectures.
+  - title: DevSecOps & supply chain
+    category: devsecops
+    icon: shield
+    text: >-
+      Security built into delivery: signed images and SBOMs, policy as code with OPA and Kyverno,
+      scanning gates and admission control.
+  - title: AI & ML infrastructure
+    category: ai
+    icon: cpu
+    text: >-
+      GPU clusters on Kubernetes and Slurm, self-hosted LLMs, guardrailed AI agents and MLOps
+      pipelines from training to serving.
+
+# "How I work", from architecture to production.
+process:
+  - {title: Architect, text: "Requirements, workshops and ADRs that record the trade-offs."}
+  - {title: Prove, text: "Proofs of concept and technology evaluations before committing."}
+  - {title: Ship, text: "Hands-on delivery as code, with tests and CI gates from day one."}
+  - {title: Operate, text: "Observability, SLOs and alerting, so the platform stays reliable."}
+
 highlights:
   - {value: "15+", label: years in IT}
   - {value: "12", label: years in DevOps & cloud}

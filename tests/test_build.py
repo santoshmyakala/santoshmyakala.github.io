@@ -75,3 +75,12 @@ def test_diagram_images_reserve_their_size(tmp_path):
     assert b.svg_size(SVG) == ' width="10" height="10"'
     assert b.svg_size('<svg viewBox="0 0 960.4 540.6">') == ' width="960" height="541"'
     assert b.svg_size("<svg>") == ""
+
+
+def test_share_preview_and_profile_data(tmp_path):
+    page = build(tmp_path, fixture(tmp_path))
+    assert (tmp_path / "_site/og.png").exists()
+    assert 'property="og:image" content="https://santoshmyakala.github.io/og.png"' in page
+    ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S).group(1))
+    assert ld["@type"] == "Person" and ld["name"] == "Santoshkumar Myakala"
+    assert page.count('class="area ') == 4 and 'class="card feature' in page
