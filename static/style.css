@@ -27,7 +27,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 76px; }
-body { margin: 0; background: var(--bg); color: var(--text); overflow-x: hidden;
+body { margin: 0; position: relative; background: var(--bg); color: var(--text); overflow-x: hidden;
   font: 16px/1.65 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -54,6 +54,30 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 :root[data-theme="dark"] .bgfx { opacity: .11; }
 @media (max-width: 760px) { .bgfx svg { width: 240vw; transform: rotate(-70deg); animation: none; } }
 
+.bgfx .gate circle { fill: #fff; stroke: url(#bgfx-g); stroke-width: 6; }
+.bgfx .gate path, .bgfx .gate rect { fill: none; stroke: url(#bgfx-g); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.bgfx .gate { animation: gatepulse 4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes gatepulse { 50% { scale: 1.08; } }
+/* full-page motifs: AI, ML maths, infra, mobility, gaming, code */
+.motifs { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; opacity: .24; }
+.motifs .m { position: absolute; color: var(--c); animation: mfloat var(--t) ease-in-out var(--dl) infinite alternate; will-change: transform; }
+.motifs svg { height: auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.motifs svg text { fill: currentColor; stroke: none; font: 800 13px Inter, sans-serif; text-anchor: middle; dominant-baseline: central; }
+.motifs .mt { font: 600 clamp(13px, 1.3vw, 18px) "JetBrains Mono", monospace; white-space: nowrap; }
+.motifs .eye, .motifs .led { fill: currentColor; animation: blink 3s var(--d, 0s) infinite; }
+.motifs .node { fill: currentColor; animation: blink 2.4s var(--d) infinite; }
+.motifs .wire { stroke-width: 1.2; }
+.motifs .spin { animation: spin 30s linear infinite; }
+.motifs .fan { transform-box: fill-box; transform-origin: center; }
+.motifs .lane { left: 0; width: 72px; animation: drive var(--t) linear var(--dl) infinite; }
+@keyframes mfloat { from { transform: translateY(-10px) rotate(-4deg); } to { transform: translateY(12px) rotate(4deg); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes drive { from { transform: translateX(-120px); } to { transform: translateX(calc(100vw + 40px)); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .motifs { opacity: .28; } :root:not([data-theme="light"]) .bgfx .gate circle { fill: #0b1020; } }
+:root[data-theme="dark"] .motifs { opacity: .28; }
+:root[data-theme="dark"] .bgfx .gate circle { fill: #0b1020; }
+@media (max-width: 760px) { .motifs svg { scale: .7; } .motifs .mt { font-size: 11px; } }
 /* scroll progress */
 .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 30; transform-origin: 0 50%; transform: scaleX(0);
   background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3)); }

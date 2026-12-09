@@ -258,7 +258,7 @@ def asset_version(name: str) -> str:
 
 
 def pipeline_bg() -> str:
-    """Faint animated watermark behind the page: three linked loops (CI, CD, CO) with the delivery stages."""
+    """Faint animated watermark behind the page: three linked loops (CI, CD, CT) with the delivery stages and security gates."""
     import math
     rx, ry, cy = 230.0, 170.0, 300.0
     cs = [300.0, 300.0 + 2 * rx, 300.0 + 4 * rx]
@@ -266,9 +266,9 @@ def pipeline_bg() -> str:
     loop = (f"M{p1},{cy} A{rx},{ry} 0 1 1 {cs[0] - rx},{cy} A{rx},{ry} 0 1 1 {p1},{cy} "
             f"A{rx},{ry} 0 0 0 {p2},{cy} A{rx},{ry} 0 1 1 {cs[2] + rx},{cy} A{rx},{ry} 0 1 1 {p2},{cy} "
             f"A{rx},{ry} 0 0 0 {p1},{cy} Z")
-    stages = [(0, "Plan", -55), (0, "Code", -120), (0, "Build", 180), (0, "Test", 120), (0, "Release", 55),
-              (1, "Deploy", -90), (1, "Operate", 90),
-              (2, "Monitor", -125), (2, "Scale", -55), (2, "Analyze", 125), (2, "Optimize", 55)]
+    stages = [(0, "Plan", -55), (0, "Code", -120), (0, "Build", 180), (0, "Test", 120), (0, "Scan", 55),
+              (1, "Sign", -125), (1, "Release", -55), (1, "Deploy", 55), (1, "Operate", 125),
+              (2, "Monitor", -125), (2, "Drift", -55), (2, "Retrain", 125), (2, "Evaluate", 55)]
     words = []
     for k, w, deg in stages:
         a = math.radians(deg)
@@ -276,9 +276,12 @@ def pipeline_bg() -> str:
         rot = math.degrees(math.atan2(ry * math.cos(a), -rx * math.sin(a)))
         rot = (rot + 90) % 180 - 90
         words.append(f'<text x="{x:.0f}" y="{y:.0f}" transform="rotate({rot:.0f} {x:.0f} {y:.0f})">{w}</text>')
-    hubs = "".join(f'<text class="hub" x="{c:.0f}" y="{cy:.0f}">{n}</text>' for c, n in zip(cs, ("CI", "CD", "CO")))
+    hubs = "".join(f'<text class="hub" x="{c:.0f}" y="{cy:.0f}">{n}</text>' for c, n in zip(cs, ("CI", "CD", "CT")))
     dots = "".join(f'<circle r="9" class="pk"><animateMotion dur="24s" begin="-{i * 8}s" repeatCount="indefinite" path="{loop}"/></circle>'
                    for i in range(3))
+    gates = "".join(f'''<g class="gate" transform="translate({x:.0f} {cy:.0f})"><circle r="46"/>
+      <path d="M0-30l24 9v15c0 16-10 27-24 33-14-6-24-17-24-33v-15z"/><rect x="-9" y="-4" width="18" height="14" rx="2"/>
+      <path d="M-5-4v-5a5 5 0 0 1 10 0v5"/></g>''' for x in (p1, p2))
     return f'''<div class="bgfx" aria-hidden="true">
   <svg viewBox="30 90 1460 420" preserveAspectRatio="xMidYMid meet">
     <defs><linearGradient id="bgfx-g" gradientUnits="userSpaceOnUse" x1="40" x2="1480" y1="0" y2="0">
@@ -286,9 +289,77 @@ def pipeline_bg() -> str:
     <path class="band" d="{loop}"/>
     <path class="flow" d="{loop}"/>
     <g class="words">{"".join(words)}</g>
-    {hubs}{dots}
+    {hubs}{dots}{gates}
   </svg>
 </div>'''
+
+
+MOTIF_SVG = {
+    "bot": '<rect x="14" y="20" width="36" height="28" rx="8"/><circle class="eye" cx="26" cy="34" r="4"/><circle class="eye" cx="38" cy="34" r="4"/><path d="M32 20v-8M28 10h8M10 30v8M54 30v8M26 42h12"/>',
+    "chip": '<rect x="18" y="18" width="28" height="28" rx="4"/><path d="M26 10v8M32 10v8M38 10v8M26 46v8M32 46v8M38 46v8M10 26h8M10 32h8M10 38h8M46 26h8M46 32h8M46 38h8"/><text x="32" y="33">AI</text>',
+    "plane": '<path d="M6 32q0-4 6-4h38q10 0 10 4t-10 4H12q-6 0-6-4zM30 28l-8-14h6l14 14M30 36l-8 14h6l14-14M12 28 8 18h5l7 10"/>',
+    "truck": '<rect x="4" y="18" width="34" height="24" rx="2"/><path d="M38 26h12l8 9v7H38z"/><circle cx="16" cy="46" r="5"/><circle cx="48" cy="46" r="5"/>',
+    "car": '<path d="M6 40v-8l6-2 8-10h22l10 10 8 2v8zM22 30l5-7h12l7 7"/><circle cx="18" cy="42" r="5"/><circle cx="48" cy="42" r="5"/>',
+    "pad": '<path d="M18 22h28c8 0 12 6 13 14l2 10c1 6-6 9-10 4l-6-7H19l-6 7c-4 5-11 2-10-4l2-10c1-8 5-14 13-14zM18 30v10M13 35h10"/><circle cx="43" cy="32" r="2.5"/><circle cx="49" cy="38" r="2.5"/>',
+    "gear": '<circle cx="32" cy="32" r="16"/><circle cx="32" cy="32" r="6"/><path class="teeth" d="M32 8v8M32 48v8M8 32h8M48 32h8M15 15l6 6M43 43l6 6M15 49l6-6M43 21l6-6"/>',
+    "shield": '<path d="M32 6l20 8v14c0 14-9 24-20 30C21 52 12 42 12 28V14z"/><rect x="24" y="28" width="16" height="12" rx="2"/><path d="M27 28v-4a5 5 0 0 1 10 0v4"/>',
+    "cloud": '<path d="M18 46h30a10 10 0 0 0 0-20 14 14 0 0 0-27-3 10 10 0 0 0-3 23z"/>',
+    "cube": '<path d="M32 6l22 12v28L32 58 10 46V18zM10 18l22 12 22-12M32 30v28"/>',
+    "scatter": '<path d="M8 6v50h50M12 50 56 12"/><circle cx="18" cy="40" r="2.5"/><circle cx="26" cy="38" r="2.5"/><circle cx="30" cy="28" r="2.5"/><circle cx="40" cy="26" r="2.5"/><circle cx="46" cy="16" r="2.5"/><circle cx="22" cy="46" r="2.5"/>',
+    "tree": '<rect x="24" y="4" width="16" height="10" rx="3"/><rect x="6" y="28" width="16" height="10" rx="3"/><rect x="42" y="28" width="16" height="10" rx="3"/><rect x="34" y="50" width="12" height="9" rx="3"/><rect x="50" y="50" width="12" height="9" rx="3"/><path d="M32 14 14 28M32 14l18 14M50 38l-10 12M50 38l6 12"/>',
+    "gpu": '<rect x="4" y="16" width="56" height="30" rx="3"/><circle class="fan" cx="20" cy="31" r="9"/><circle class="fan" cx="44" cy="31" r="9"/><path d="M20 22v18M11 31h18M44 22v18M35 31h18M10 46v6M16 46v6M22 46v6M28 46v6M34 46v6"/>',
+    "rack": '<rect x="14" y="4" width="36" height="56" rx="3"/><path d="M14 16h36M14 28h36M14 40h36M14 52h36M30 10h14M30 22h14M30 34h14M30 46h14"/><circle class="led" cx="20" cy="10" r="2"/><circle class="led" style="--d:.5s" cx="20" cy="22" r="2"/><circle class="led" style="--d:1s" cx="20" cy="34" r="2"/><circle class="led" style="--d:1.5s" cx="20" cy="46" r="2"/>',
+    "dc": '<path d="M2 58h60"/><rect x="6" y="22" width="14" height="36"/><rect x="25" y="12" width="14" height="46"/><rect x="44" y="22" width="14" height="36"/><path d="M9 30h8M9 38h8M9 46h8M28 20h8M28 28h8M28 36h8M28 44h8M47 30h8M47 38h8M47 46h8"/><circle class="led" cx="32" cy="52" r="2"/>',
+    "cluster": '<circle cx="32" cy="32" r="8"/><circle cx="10" cy="12" r="5"/><circle cx="54" cy="12" r="5"/><circle cx="10" cy="52" r="5"/><circle cx="54" cy="52" r="5"/><circle cx="32" cy="6" r="4"/><path d="M26 26 14 16M38 26l12-10M26 38 14 48M38 38l12 10M32 24V10"/>',
+    "term": '<rect x="6" y="12" width="52" height="40" rx="5"/><path d="M6 20h52M14 30l6 5-6 5M24 42h12"/>',
+}
+
+
+def _net() -> str:
+    cols = [(10, (16, 32, 48)), (32, (10, 24, 40, 54)), (54, (24, 40))]
+    lines = "".join(f"M{x1} {a}L{x2} {b}" for (x1, ys1), (x2, ys2) in zip(cols, cols[1:]) for a in ys1 for b in ys2)
+    nodes = "".join(f'<circle class="node" style="--d:{i * .25}s" cx="{x}" cy="{y}" r="4"/>'
+                    for i, (x, ys) in enumerate(cols) for y in ys)
+    return f'<path class="wire" d="{lines}"/>{nodes}'
+
+
+MOTIF_SVG["net"] = _net()
+
+MOTIF_TEXT = ["θ ← θ − η∇L(θ)", "σ(z) = 1/(1+e⁻ᶻ)", "Σ wᵢxᵢ + b", "∂L/∂w", "P(y | x)", "softmax(QKᵀ/√d)·V",
+              "</>", "{ }", "git push", "kubectl apply -f", "terraform plan", "if drift: retrain()", "ŷ = f(x)", "argmin L",
+              "srun --gres=gpu:8", "8 × GPU · 640 GB", "helm upgrade --install", "∇·Σ", "tokens/s ↑", "p99 < 200 ms"]
+
+
+def motifs_bg() -> str:
+    """Full-page layer of faint line-art motifs (AI, ML maths, mobility, gaming, code) that drift as you scroll."""
+    import itertools
+    import random
+    rnd = random.Random(42)
+    icons = itertools.cycle(["bot", "gpu", "net", "rack", "chip", "dc", "gear", "shield", "cluster", "scatter", "cloud",
+                             "pad", "cube", "tree", "term", "gpu", "bot", "rack"])
+    texts = itertools.cycle(MOTIF_TEXT)
+    colours = ["#0ea5e9", "#8b5cf6", "#ec4899", "#10b981", "#f59e0b"]
+    bands = [(1, 13), (20, 34), (40, 56), (64, 78), (84, 95)]
+    out, rows, n = [], 30, 0
+    for i in range(rows):
+        top = 1 + i * (98 / rows)
+        for b in ((0, 2, 4) if i % 2 == 0 else (1, 3)):
+            lo, hi = bands[b]
+            left, y = rnd.uniform(lo, hi), top + rnd.uniform(0, 98 / rows * .7)
+            c = colours[n % len(colours)]
+            dur, delay = rnd.uniform(9, 16), -rnd.uniform(0, 10)
+            n += 1
+            if n % 3 == 0:
+                out.append(f'<span class="m mt" style="top:{y:.1f}%;left:{left:.1f}%;--c:{c};--t:{dur:.1f}s;--dl:{delay:.1f}s">{e(next(texts))}</span>')
+            else:
+                k = next(icons)
+                spin = " spin" if k == "gear" else ""
+                out.append(f'<svg class="m{spin}" viewBox="0 0 64 64" style="top:{y:.1f}%;left:{left:.1f}%;width:{rnd.randint(52, 84)}px;--c:{c};--t:{dur:.1f}s;--dl:{delay:.1f}s">{MOTIF_SVG[k]}</svg>')
+    # vehicles crossing the page on lanes
+    for j, (k, top, dur) in enumerate([("plane", 9, 46), ("truck", 31, 58), ("car", 52, 38), ("plane", 70, 52), ("car", 88, 44)]):
+        c = colours[(j + 1) % len(colours)]
+        out.append(f'<svg class="m lane" viewBox="0 0 64 64" style="top:{top}%;--c:{c};--t:{dur}s;--dl:-{j * 9}s">{MOTIF_SVG[k]}</svg>')
+    return f'<div class="motifs" aria-hidden="true">{"".join(out)}</div>'
 
 
 def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
@@ -368,7 +439,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(_){{}}document.documentElement.classList.add("js")</script>
 </head>
 <body>
-{pipeline_bg()}
+{pipeline_bg()}{motifs_bg()}
 <a class="skip" href="#projects">Skip to projects</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="nav">
