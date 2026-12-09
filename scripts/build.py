@@ -541,7 +541,6 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     <div class="hero-text">
       <div class="hero-id">{f'<div class="avatar">{avatar}</div>' if photo else ''}</div>
       <h1>{e(first)} <span class="grad">{e(last)}</span></h1>
-      <p class="pill open-to"><span class="dot"></span>Open to {e(profile["open_to"])}</p>
       <p class="headline"><span class="roles" data-roles="{e("|".join(roles))}">{e(profile["headline"])}</span></p>
       <p class="tagline">{e(profile["tagline"])}</p>
       <div class="cta"><a class="btn primary" href="#projects">See the projects {icon("arrow-right", 18)}</a><a class="btn ghost" href="{e(li)}">{brand("linkedin", 16)} Connect on LinkedIn</a></div>
@@ -592,7 +591,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
 </section>
 
 <section id="about" class="about">
-  <div class="reveal"><p class="kicker">07 · About</p><h2>About me</h2>{about}</div>
+  <div class="reveal"><p class="kicker">07 · About</p><h2>About me</h2><p class="pill"><span class="dot"></span>Open to {e(profile["open_to"])}</p>{about}</div>
   <div class="cards2">
     <div class="reveal"><h3>Certifications</h3><ul>{certs}</ul></div>
     <div class="reveal"><h3>Education</h3><ul>{edu}</ul></div>

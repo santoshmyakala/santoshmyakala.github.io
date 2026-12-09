@@ -153,7 +153,6 @@ section { padding: 88px 0 8px; }
 .hero-text:has(.avatar) > * { grid-column: 1 / -1; }
 .hero-text:has(.avatar) .hero-id { display: contents; }
 .hero-text:has(.avatar) .avatar { grid-column: 1; grid-row: 1; width: var(--av); height: var(--av); }
-.hero .open-to { justify-self: start; margin: 20px 0 4px; border-radius: 16px; line-height: 1.5; }
 .hero-text:has(.avatar) h1 { grid-column: 2; grid-row: 1; font-size: clamp(2.2rem, 4.4vw, 3.6rem); }
 .pill { display: inline-flex; align-items: center; gap: 10px; font-size: .88rem; font-weight: 600; margin: 0 0 22px; padding: 7px 14px 7px 12px;
   border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-line); backdrop-filter: blur(8px); }
@@ -296,7 +295,7 @@ section { padding: 88px 0 8px; }
 .skill h3 span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; font-size: 1.1rem;
   background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, transparent), color-mix(in srgb, var(--accent3) 18%, transparent)); }
 .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; }
-.about p { color: var(--muted); font-size: 1.04rem; } .about h2 + p { color: var(--text); font-size: 1.15rem; font-weight: 500; }
+.about p { color: var(--muted); font-size: 1.04rem; } .about h2 + p, .about h2 + .pill + p { color: var(--text); font-size: 1.15rem; font-weight: 500; } .about p.pill { color: var(--text); font-size: .9rem; font-weight: 600; margin: 4px 0 22px; border-radius: 16px; line-height: 1.5; }
 .cards2 { display: grid; gap: 18px; align-content: start; }
 .cards2 > div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; box-shadow: var(--shadow); }
 .cards2 h3 { font-size: 1.05rem; } .cards2 ul { margin: 0; padding-left: 18px; font-size: .93rem; } .cards2 li { margin: 4px 0; } .cards2 li::marker { color: var(--accent); }
