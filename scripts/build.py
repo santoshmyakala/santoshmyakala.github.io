@@ -343,6 +343,13 @@ def _laptop() -> str:
 
 
 MOTIF_SVG["laptop"] = _laptop()
+MOTIF_SVG["rocket"] = ('<path d="M32 4c8 8 12 18 12 30v12H20V34c0-12 4-22 12-30zM20 36l-8 10v6l8-4M44 36l8 10v6l-8-4"/>'
+                       '<circle cx="32" cy="24" r="5"/><path class="flame" d="M25 48q7 18 7 18t7-18"/>')
+MOTIF_SVG["missile"] = ('<path d="M10 32l6-5h34l12 5-12 5H16zM18 27l-6-9h7l9 9M18 37l-6 9h7l9-9M50 27v10"/>'
+                        '<path class="flame" d="M10 29q-10 3 0 6"/>')
+MOTIF_SVG["astro"] = ('<circle cx="32" cy="17" r="11"/><rect x="25" y="12" width="14" height="9" rx="4"/>'
+                      '<rect x="22" y="29" width="20" height="19" rx="5"/><rect x="15" y="31" width="7" height="14" rx="2"/>'
+                      '<path d="M42 34l9-7M22 36l-8 8M27 48v10M37 48v10M15 44q-10 10-3 18"/><circle cx="32" cy="37" r="2.5"/>')
 MOTIF_VB = {"laptop": "0 0 96 64"}
 CODE_TEXT = ["def train(model, data):", "func main() {", "fn main() -> Result<()> {", "public class OrderService {",
              'resource "aws_vpc" "main" {', "apiVersion: apps/v1", "for x, y in loader:", "loss.backward()",
@@ -397,6 +404,19 @@ def motifs_bg() -> str:
             out.append(f'<i class="road {d}" style="top:{top}%;margin-top:{w * 52 // 64}px;--c:{c}"></i>')
         cls = f"lane {d}" + (" fly" if k == "plane" else "")
         out.append(svg(k, cls, f"top:{top}%;width:{w}px;--c:{c};--t:{dur:.0f}s;--dl:-{rnd.uniform(0, dur):.0f}s"))
+    # space: rockets launching, missiles streaking across, astronauts tumbling through
+    for j, top in enumerate((6, 22, 38, 54, 70, 86)):
+        c = colours[j % len(colours)]
+        out.append(svg("rocket", "launch", f"top:{top}%;left:{8 + (j * 37) % 80}%;width:110px;--c:{c};"
+                                            f"--t:{rnd.uniform(14, 20):.0f}s;--dl:-{rnd.uniform(0, 14):.0f}s"))
+    for j, top in enumerate((14, 47, 79)):
+        d = "ltr" if j % 2 == 0 else "rtl"
+        out.append(svg("missile", f"lane {d}", f"top:{top}%;width:130px;--c:{colours[(j + 3) % 5]};"
+                                               f"--t:{rnd.uniform(9, 13):.0f}s;--dl:-{rnd.uniform(0, 9):.0f}s"))
+    for j, top in enumerate((10, 33, 62, 90)):
+        d = "ltr" if j % 2 == 0 else "rtl"
+        out.append(svg("astro", f"walk {d}", f"top:{top}%;width:{rnd.randint(120, 150)}px;--c:{colours[(j + 1) % 5]};"
+                                             f"--t:{rnd.uniform(55, 80):.0f}s;--dl:-{rnd.uniform(0, 50):.0f}s"))
     return f'<div class="motifs" aria-hidden="true">{"".join(out)}</div>'
 
 def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:

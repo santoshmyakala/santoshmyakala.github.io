@@ -88,6 +88,15 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes across { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
 @keyframes fly { 0% { transform: translate(-100%, 40px) rotate(-6deg); } 50% { transform: translate(50vw, -20px) rotate(-4deg); } 100% { transform: translate(100vw, -70px) rotate(-6deg); } }
+.motifs .flame { fill: currentColor; fill-opacity: .35; transform-box: fill-box; transform-origin: 50% 0; animation: flame .18s ease-in-out infinite alternate; }
+.motifs .lane .flame { transform-origin: 100% 50%; }
+.motifs .launch { animation: launch var(--t) cubic-bezier(.45, 0, .7, 1) var(--dl) infinite; }
+.motifs .walk { left: 0; animation: spacewalk var(--t) linear var(--dl) infinite; }
+.motifs .walk.rtl { animation-direction: reverse; }
+@keyframes flame { from { scale: 1 .7; } to { scale: 1.15 1.25; } }
+@keyframes launch { 0% { transform: translate(0, 55vh) rotate(18deg); opacity: 0; } 8% { opacity: 1; }
+  90% { opacity: 1; } 100% { transform: translate(28vw, -75vh) rotate(24deg); opacity: 0; } }
+@keyframes spacewalk { from { transform: translate(-100%, 30px) rotate(0deg); } 50% { transform: translate(50vw, -40px) rotate(180deg); } to { transform: translate(100vw, 30px) rotate(360deg); } }
 @keyframes road { to { background-position-x: 48px; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .motifs { opacity: .28; } :root:not([data-theme="light"]) .bgfx .gate circle { fill: #0b1020; } }
 :root[data-theme="dark"] .motifs { opacity: .28; }
