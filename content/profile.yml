@@ -32,7 +32,7 @@ about:
 
 # Optional professional headshot: put a square image (at least 400×400) in static/ and name it here,
 # e.g. photo: headshot.jpg. Leave unset to show the SM monogram instead.
-# photo: headshot.jpg
+photo: headshot.jpg
 
 # Companies shown under the hero numbers ("Experience at"); taken from the experience below.
 # Optional logo: a file under static/ (see static/logos/README.md); logo_bg sets the card colour for logos on a dark

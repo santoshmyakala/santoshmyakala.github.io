@@ -491,7 +491,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     roles = [r.strip() for r in profile["headline"].split("·")]
     initials = "".join(w[0] for w in profile["name"].split()[:2])
     photo = profile.get("photo")
-    avatar = (f'<img src="{e(photo)}" alt="{e(profile["name"])}" width="88" height="88">' if photo
+    avatar = (f'<img src="{e(photo)}" alt="{e(profile["name"])}" width="320" height="320" fetchpriority="high">' if photo
               else f'<span>{e(initials)}</span>')
     site_url = f"https://{USER}.github.io/"
 
