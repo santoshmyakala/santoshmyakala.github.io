@@ -42,17 +42,21 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
               radial-gradient(55vw 55vh at 100% 100%, color-mix(in srgb, var(--accent3) 8%, transparent), transparent 70%),
               radial-gradient(40vw 40vh at 100% 30%, color-mix(in srgb, var(--accent2) 6%, transparent), transparent 70%); }
 .bgfx { position: fixed; inset: 0; z-index: -1; display: grid; place-items: center; pointer-events: none; opacity: .075; }
-.bgfx svg { width: min(1500px, 135vw); height: auto; transform: rotate(-8deg); animation: bgdrift 40s ease-in-out infinite alternate; }
+.bgfx svg { width: min(1500px, 135vw); height: auto; transform: rotate(-8deg); animation: bgdrift 26s ease-in-out infinite alternate; }
 .bgfx .band { fill: none; stroke: url(#bgfx-g); stroke-width: 64; stroke-linejoin: round; }
 .bgfx .flow { fill: none; stroke: #fff; stroke-width: 4; stroke-dasharray: 26 34; stroke-linecap: round; animation: bgflow 6s linear infinite; opacity: .9; }
 .bgfx .words text { fill: #fff; stroke: url(#bgfx-g); stroke-width: 14px; stroke-linejoin: round; paint-order: stroke; font: 700 26px Inter, sans-serif; text-anchor: middle; dominant-baseline: central; letter-spacing: .02em; }
 .bgfx .hub { font: 800 110px Inter, sans-serif; text-anchor: middle; dominant-baseline: central; fill: url(#bgfx-g); }
 .bgfx .pk { fill: #fff; filter: drop-shadow(0 0 6px #fff); }
 @keyframes bgflow { to { stroke-dashoffset: -600; } }
-@keyframes bgdrift { from { transform: rotate(-8deg) scale(1); } to { transform: rotate(-4deg) scale(1.06); } }
+@keyframes bgdrift { from { transform: translate(-12vw, -8vh) rotate(-13deg) scale(.94); } to { transform: translate(12vw, 8vh) rotate(-1deg) scale(1.1); } }
+@keyframes bgdrift-m { from { transform: translate(-25vw, -14vh) rotate(-78deg); } to { transform: translate(25vw, 14vh) rotate(-60deg); } }
+.bgfx .hub { transform-box: fill-box; transform-origin: center; animation: hubpulse 6s ease-in-out infinite; }
+.bgfx .hub:nth-of-type(2) { animation-delay: -2s; } .bgfx .hub:nth-of-type(3) { animation-delay: -4s; }
+@keyframes hubpulse { 50% { scale: 1.12; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bgfx { opacity: .11; } }
 :root[data-theme="dark"] .bgfx { opacity: .11; }
-@media (max-width: 760px) { .bgfx svg { width: 240vw; transform: rotate(-70deg); animation: none; } }
+@media (max-width: 760px) { .bgfx svg { width: 240vw; transform: rotate(-70deg); animation-name: bgdrift-m; animation-duration: 30s; } }
 
 .bgfx .gate circle { fill: #fff; stroke: url(#bgfx-g); stroke-width: 6; }
 .bgfx .gate path, .bgfx .gate rect { fill: none; stroke: url(#bgfx-g); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
@@ -60,24 +64,35 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
 @keyframes gatepulse { 50% { scale: 1.08; } }
 /* full-page motifs: AI, ML maths, infra, mobility, gaming, code */
 .motifs { position: absolute; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; opacity: .24; }
-.motifs .m { position: absolute; color: var(--c); animation: mfloat var(--t) ease-in-out var(--dl) infinite alternate; will-change: transform; }
+.motifs .m { position: absolute; color: var(--c); will-change: transform; }
+.motifs .float { animation: mfloat var(--t) ease-in-out var(--dl) infinite alternate; }
 .motifs svg { height: auto; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .motifs svg text { fill: currentColor; stroke: none; font: 800 13px Inter, sans-serif; text-anchor: middle; dominant-baseline: central; }
-.motifs .mt { font: 600 clamp(13px, 1.3vw, 18px) "JetBrains Mono", monospace; white-space: nowrap; }
-.motifs .eye, .motifs .led { fill: currentColor; animation: blink 3s var(--d, 0s) infinite; }
-.motifs .node { fill: currentColor; animation: blink 2.4s var(--d) infinite; }
+.motifs .mt { left: 0; font: 600 clamp(16px, 1.8vw, 26px) "JetBrains Mono", monospace; white-space: nowrap; animation: across var(--t) linear var(--dl) infinite; }
+.motifs .rtl { animation-direction: reverse; }
+.motifs svg.rtl { scale: -1 1; }
+.motifs .eye, .motifs .led { fill: currentColor; animation: mblink 3s var(--d, 0s) infinite; }
+.motifs .node { fill: currentColor; animation: mblink 2.4s var(--d) infinite; }
 .motifs .wire { stroke-width: 1.2; }
+.motifs .type { stroke-width: 3.2; stroke-dasharray: 1; stroke-dashoffset: 1; animation: mtype 5s var(--d) infinite; }
 .motifs .spin { animation: spin 30s linear infinite; }
-.motifs .fan { transform-box: fill-box; transform-origin: center; }
-.motifs .lane { left: 0; width: 72px; animation: drive var(--t) linear var(--dl) infinite; }
-@keyframes mfloat { from { transform: translateY(-10px) rotate(-4deg); } to { transform: translateY(12px) rotate(4deg); } }
-@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+.motifs .lane { left: 0; animation: across var(--t) linear var(--dl) infinite; }
+.motifs .lane.fly { animation-name: fly; }
+.motifs .lane.rtl { animation-direction: reverse; }
+.motifs .road { position: absolute; left: 0; right: 0; height: 14px; opacity: .55; border-block: 2px solid var(--c);
+  background: linear-gradient(90deg, var(--c) 0 24px, transparent 24px 48px) 0 50% / 48px 2px repeat-x; animation: road 1.1s linear infinite; }
+.motifs .road.rtl { animation-direction: reverse; }
+@keyframes mfloat { from { transform: translate(-18px, -16px) rotate(-7deg); } to { transform: translate(18px, 16px) rotate(7deg); } }
+@keyframes mblink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes mtype { 0% { stroke-dashoffset: 1; } 30%, 85% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
 @keyframes spin { to { transform: rotate(360deg); } }
-@keyframes drive { from { transform: translateX(-120px); } to { transform: translateX(calc(100vw + 40px)); } }
+@keyframes across { from { transform: translateX(-100%); } to { transform: translateX(100vw); } }
+@keyframes fly { 0% { transform: translate(-100%, 40px) rotate(-6deg); } 50% { transform: translate(50vw, -20px) rotate(-4deg); } 100% { transform: translate(100vw, -70px) rotate(-6deg); } }
+@keyframes road { to { background-position-x: 48px; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .motifs { opacity: .28; } :root:not([data-theme="light"]) .bgfx .gate circle { fill: #0b1020; } }
 :root[data-theme="dark"] .motifs { opacity: .28; }
 :root[data-theme="dark"] .bgfx .gate circle { fill: #0b1020; }
-@media (max-width: 760px) { .motifs svg { scale: .7; } .motifs .mt { font-size: 11px; } }
+@media (max-width: 760px) { .motifs svg { scale: .7; } .motifs svg.rtl { scale: -.7 .7; } .motifs .mt { font-size: 13px; } }
 /* scroll progress */
 .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 30; transform-origin: 0 50%; transform: scaleX(0);
   background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3)); }

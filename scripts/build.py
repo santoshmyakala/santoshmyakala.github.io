@@ -335,37 +335,69 @@ MOTIF_TEXT = ["θ ← θ − η∇L(θ)", "σ(z) = 1/(1+e⁻ᶻ)", "Σ wᵢxᵢ 
               "aws eks update-kubeconfig", "az aks get-credentials", "gcloud config set project", "S3 · Lambda · ECS", "AKS · Azure Firewall"]
 
 
+def _laptop() -> str:
+    widths = [30, 44, 24, 38, 18, 34]
+    lines = "".join(f'<path class="type" pathLength="1" style="--d:{i * .6}s" d="M{20 + (4 if 0 < i < 5 else 0)} {14 + i * 6}h{w}"/>'
+                    for i, w in enumerate(widths))
+    return f'<rect x="12" y="6" width="72" height="44" rx="3"/><path d="M4 56h88l-6-6H10z"/>{lines}'
+
+
+MOTIF_SVG["laptop"] = _laptop()
+MOTIF_VB = {"laptop": "0 0 96 64"}
+CODE_TEXT = ["def train(model, data):", "func main() {", "fn main() -> Result<()> {", "public class OrderService {",
+             'resource "aws_vpc" "main" {', "apiVersion: apps/v1", "for x, y in loader:", "loss.backward()",
+             "kubectl rollout status", "SELECT * FROM events;", "docker build -t app .", "go test ./..."]
+
+
 def motifs_bg() -> str:
-    """Full-page layer of faint line-art motifs (AI, ML maths, mobility, gaming, code) that drift as you scroll."""
+    """Full-page layer of faint, moving line-art: AI, ML maths, cloud, infra, code and traffic on roads."""
     import itertools
     import random
     rnd = random.Random(42)
-    icons = itertools.cycle(["bot", "aws", "gpu", "net", "azure", "rack", "chip", "gcp", "dc", "gear", "shield", "aws",
-                             "cluster", "scatter", "azure", "pad", "cube", "gcp", "tree", "term", "gpu", "bot", "rack"])
-    texts = itertools.cycle(MOTIF_TEXT)
+    icons = itertools.cycle(["bot", "aws", "gpu", "laptop", "net", "azure", "rack", "chip", "gcp", "dc", "gear", "shield",
+                             "laptop", "cluster", "scatter", "pad", "cube", "tree", "term", "aws", "gpu", "azure", "bot",
+                             "laptop", "gcp", "rack"])
     colours = ["#0ea5e9", "#8b5cf6", "#ec4899", "#10b981", "#f59e0b"]
-    bands = [(1, 13), (20, 34), (40, 56), (64, 78), (84, 95)]
-    out, rows, n = [], 30, 0
+    bands = [(0, 10), (18, 30), (40, 54), (62, 74), (82, 92)]
+    out, rows, n = [], 24, 0
+
+    def svg(k, cls, style):
+        vb = MOTIF_VB.get(k, "0 0 64 64")
+        return f'<svg class="m {cls}" viewBox="{vb}" style="{style}">{MOTIF_SVG[k]}</svg>'
+
+    # floating icons spread over the whole page
     for i in range(rows):
-        top = 1 + i * (98 / rows)
+        top = .5 + i * (98 / rows)
         for b in ((0, 2, 4) if i % 2 == 0 else (1, 3)):
             lo, hi = bands[b]
-            left, y = rnd.uniform(lo, hi), top + rnd.uniform(0, 98 / rows * .7)
+            k = next(icons)
             c = colours[n % len(colours)]
-            dur, delay = rnd.uniform(9, 16), -rnd.uniform(0, 10)
             n += 1
-            if n % 3 == 0:
-                out.append(f'<span class="m mt" style="top:{y:.1f}%;left:{left:.1f}%;--c:{c};--t:{dur:.1f}s;--dl:{delay:.1f}s">{e(next(texts))}</span>')
-            else:
-                k = next(icons)
-                spin = " spin" if k == "gear" else ""
-                out.append(f'<svg class="m{spin}" viewBox="0 0 64 64" style="top:{y:.1f}%;left:{left:.1f}%;width:{rnd.randint(52, 84)}px;--c:{c};--t:{dur:.1f}s;--dl:{delay:.1f}s">{MOTIF_SVG[k]}</svg>')
-    # vehicles crossing the page on lanes
-    for j, (k, top, dur) in enumerate([("plane", 9, 46), ("truck", 31, 58), ("car", 52, 38), ("plane", 70, 52), ("car", 88, 44)]):
-        c = colours[(j + 1) % len(colours)]
-        out.append(f'<svg class="m lane" viewBox="0 0 64 64" style="top:{top}%;--c:{c};--t:{dur}s;--dl:-{j * 9}s">{MOTIF_SVG[k]}</svg>')
+            w = rnd.randint(96, 140) if k != "laptop" else rnd.randint(150, 190)
+            out.append(svg(k, "float spin" if k == "gear" else "float",
+                           f"top:{top + rnd.uniform(0, 2):.1f}%;left:{rnd.uniform(lo, hi):.1f}%;width:{w}px;--c:{c};"
+                           f"--t:{rnd.uniform(7, 12):.1f}s;--dl:-{rnd.uniform(0, 8):.1f}s"))
+    # maths and code sliding across the page, alternating direction
+    texts = MOTIF_TEXT + CODE_TEXT
+    rnd.shuffle(texts)
+    for i, t in enumerate(texts):
+        c = colours[i % len(colours)]
+        d = "ltr" if i % 2 == 0 else "rtl"
+        out.append(f'<span class="m mt {d}" style="top:{1 + i * 97 / len(texts):.1f}%;--c:{c};'
+                   f'--t:{rnd.uniform(45, 80):.0f}s;--dl:-{rnd.uniform(0, 60):.0f}s">{e(t)}</span>')
+    # traffic: cars and trucks on roads, planes flying across
+    lanes = [("plane", 3, "ltr"), ("car", 11, "rtl"), ("truck", 19, "ltr"), ("plane", 27, "rtl"), ("car", 35, "ltr"),
+             ("truck", 43, "rtl"), ("plane", 51, "ltr"), ("car", 59, "ltr"), ("truck", 67, "rtl"), ("plane", 75, "rtl"),
+             ("car", 83, "rtl"), ("truck", 91, "ltr")]
+    for j, (k, top, d) in enumerate(lanes):
+        c = colours[(j + 2) % len(colours)]
+        w = 150 if k == "plane" else 120
+        dur = rnd.uniform(22, 34) if k == "car" else rnd.uniform(32, 46)
+        if k != "plane":
+            out.append(f'<i class="road {d}" style="top:{top}%;margin-top:{w * 52 // 64}px;--c:{c}"></i>')
+        cls = f"lane {d}" + (" fly" if k == "plane" else "")
+        out.append(svg(k, cls, f"top:{top}%;width:{w}px;--c:{c};--t:{dur:.0f}s;--dl:-{rnd.uniform(0, dur):.0f}s"))
     return f'<div class="motifs" aria-hidden="true">{"".join(out)}</div>'
-
 
 def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     now = dt.datetime.fromisoformat(data["fetched_at"].replace("Z", "+00:00"))
