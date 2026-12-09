@@ -432,10 +432,10 @@ section { padding: 88px 0 8px; }
   .card.feature { grid-template-columns: 1fr; grid-template-rows: auto; }
   .card.feature .diagram { grid-row: auto; min-height: 0; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--line); }
   .process li::after { display: none; }
-  .nav-cta { display: none; }
 }
 @media (max-width: 760px) {
-  .icon-btn { display: none; }
+  .nav-actions { gap: 6px; }
+  .nav-actions .nav-cta { margin-left: 0; padding: 8px 13px; font-size: .86rem; white-space: nowrap; }
   .foot-grid { grid-template-columns: 1fr 1fr; } .foot-grid > :first-child { grid-column: 1 / -1; }
   .company-line { gap: 12px; } .company-line ul { gap: 8px 20px; } .company-line li { font-size: .95rem; } .logo-row { gap: 10px; padding-right: 10px; } .logo-row li { width: 128px; height: 62px; padding: 0 12px; } .logo-row img { max-width: 96px; max-height: 36px; }
   .card.feature .card-body { padding: 22px 22px 8px; } .card.feature h3 { font-size: 1.35rem; }
@@ -461,6 +461,7 @@ section { padding: 88px 0 8px; }
   .nav { flex-wrap: wrap; justify-content: space-between; row-gap: 6px; padding-bottom: 0; }
   .nav nav { order: 3; flex: 1 0 100%; gap: 4px; overflow-x: auto; white-space: nowrap; padding: 2px 0 10px; margin: 0 -8px; scrollbar-width: none; }
   .nav nav::-webkit-scrollbar { display: none; }
+  @media (max-width: 350px) { .icon-btn { width: 32px; height: 32px; } .nav-actions .nav-cta { padding: 7px 10px; } }
   .nav nav a { color: var(--text); font-weight: 600; }
   html { scroll-padding-top: 116px; }
   section { padding-top: 64px; }
