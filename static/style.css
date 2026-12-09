@@ -41,22 +41,22 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-even
   background: radial-gradient(60vw 50vh at 0% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
               radial-gradient(55vw 55vh at 100% 100%, color-mix(in srgb, var(--accent3) 8%, transparent), transparent 70%),
               radial-gradient(40vw 40vh at 100% 30%, color-mix(in srgb, var(--accent2) 6%, transparent), transparent 70%); }
-.bgfx { position: fixed; inset: 0; z-index: -1; display: grid; place-items: center; pointer-events: none; opacity: .075; }
-.bgfx svg { width: min(1500px, 135vw); height: auto; transform: rotate(-8deg); animation: bgdrift 26s ease-in-out infinite alternate; }
+.bgfx { position: fixed; inset: 0; z-index: -1; display: grid; place-items: center; pointer-events: none; opacity: .12; }
+.bgfx svg { width: min(640px, 55vw); height: auto; transform: rotate(-8deg); animation: bgdrift 40s ease-in-out infinite alternate; }
 .bgfx .band { fill: none; stroke: url(#bgfx-g); stroke-width: 64; stroke-linejoin: round; }
 .bgfx .flow { fill: none; stroke: #fff; stroke-width: 4; stroke-dasharray: 26 34; stroke-linecap: round; animation: bgflow 6s linear infinite; opacity: .9; }
 .bgfx .words text { fill: #fff; stroke: url(#bgfx-g); stroke-width: 14px; stroke-linejoin: round; paint-order: stroke; font: 700 26px Inter, sans-serif; text-anchor: middle; dominant-baseline: central; letter-spacing: .02em; }
 .bgfx .hub { font: 800 110px Inter, sans-serif; text-anchor: middle; dominant-baseline: central; fill: url(#bgfx-g); }
 .bgfx .pk { fill: #fff; filter: drop-shadow(0 0 6px #fff); }
 @keyframes bgflow { to { stroke-dashoffset: -600; } }
-@keyframes bgdrift { from { transform: translate(-12vw, -8vh) rotate(-13deg) scale(.94); } to { transform: translate(12vw, 8vh) rotate(-1deg) scale(1.1); } }
-@keyframes bgdrift-m { from { transform: translate(-25vw, -14vh) rotate(-78deg); } to { transform: translate(25vw, 14vh) rotate(-60deg); } }
+@keyframes bgdrift { 0% { transform: translate(-28vw, -26vh) rotate(-12deg); } 50% { transform: translate(24vw, 4vh) rotate(-2deg) scale(1.08); } 100% { transform: translate(-6vw, 28vh) rotate(-9deg); } }
+@keyframes bgdrift-m { from { transform: translate(-14vw, -24vh) rotate(-78deg); } to { transform: translate(14vw, 24vh) rotate(-62deg); } }
 .bgfx .hub { transform-box: fill-box; transform-origin: center; animation: hubpulse 6s ease-in-out infinite; }
 .bgfx .hub:nth-of-type(2) { animation-delay: -2s; } .bgfx .hub:nth-of-type(3) { animation-delay: -4s; }
 @keyframes hubpulse { 50% { scale: 1.12; } }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bgfx { opacity: .11; } }
-:root[data-theme="dark"] .bgfx { opacity: .11; }
-@media (max-width: 760px) { .bgfx svg { width: 240vw; transform: rotate(-70deg); animation-name: bgdrift-m; animation-duration: 30s; } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bgfx { opacity: .16; } }
+:root[data-theme="dark"] .bgfx { opacity: .16; }
+@media (max-width: 760px) { .bgfx svg { width: 110vw; transform: rotate(-70deg); animation-name: bgdrift-m; animation-duration: 30s; } }
 
 .bgfx .gate circle { fill: #fff; stroke: url(#bgfx-g); stroke-width: 6; }
 .bgfx .gate path, .bgfx .gate rect { fill: none; stroke: url(#bgfx-g); stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
