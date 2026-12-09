@@ -30,16 +30,16 @@ about:
 # photo: headshot.jpg
 
 # Companies shown under the hero numbers ("Experience at"); taken from the experience below.
-# Optional logo: a file under static/ (see static/logos/README.md); without one a monogram is shown.
+# Optional logo: a file under static/ (see static/logos/README.md). The animated row shows only companies with a logo.
 companies:
   - {name: Scania Group, logo: logos/scania.svg}
   - {name: Volvo Cars, logo: logos/volvo.svg}
   - {name: ECARX}
-  - {name: Hexagon}
-  - {name: Play'n GO}
+  - {name: Hexagon, logo: logos/hexagon.svg}
+  - {name: Play'n GO, logo: logos/playngo.png}
   - {name: Roller Gaming}
-  - {name: ALTEN}
-  - {name: Cyient}
+  - {name: ALTEN, logo: logos/alten.svg}
+  - {name: Cyient, logo: logos/cyient.svg}
 
 # "What I do": each area links to the matching project filter (category keys from projects.yml).
 expertise:

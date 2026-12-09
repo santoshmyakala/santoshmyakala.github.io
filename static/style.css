@@ -263,31 +263,25 @@ section { padding: 88px 0 8px; }
 .company-line li { font-weight: 700; font-size: 1.02rem; letter-spacing: -.01em; color: color-mix(in srgb, var(--text) 62%, transparent); transition: color .2s; }
 .company-line li:hover { color: var(--text); }
 
-/* animated logo row under the names */
-.logo-track { display: flex; overflow: hidden; margin-top: 18px; padding: 8px 0 12px;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.logo-track ul { list-style: none; margin: 0; padding: 0 22px 0 0; display: flex; gap: 22px; flex-shrink: 0; animation: glide 34s linear infinite; }
-.logo-track:hover ul { animation-play-state: paused; }
-@keyframes glide { to { transform: translateX(-100%); } }
-.logo-track li { --tone: hsl(var(--h) 75% 55%); position: relative; flex-shrink: 0; }
-.logo-track .mono { position: relative; overflow: hidden; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px;
-  font: 800 1.2rem/1 Inter, sans-serif; letter-spacing: -.01em; color: hsl(var(--h) 72% 38%);
-  background: #fff; box-shadow: inset 0 0 0 1px rgba(15,23,42,.08), 0 10px 22px -10px rgba(15,23,42,.35);
-  animation: bob 4s ease-in-out infinite; animation-delay: calc(var(--i) * -.5s); transition: transform .3s; }
-/* monogram tiles: the initials in a colour gradient, with a thin coloured bar along the bottom */
-.logo-track .mono:not(.logo) { background-image: linear-gradient(#fff, #fff), linear-gradient(90deg, hsl(var(--h) 80% 58%), hsl(calc(var(--h) + 50) 75% 50%));
-  background-size: 100% calc(100% - 4px), 100% 100%; background-repeat: no-repeat; }
-.logo-track .mono.logo img { width: 68%; height: 68%; object-fit: contain; }
-.logo-track li:hover .mono { animation-play-state: paused; transform: scale(1.12); }
-@keyframes bob { 50% { transform: translateY(-5px) rotate(-3deg); } }
-/* a light sweep that passes over each tile in turn */
-.logo-track .mono::after { content: ""; position: absolute; top: 0; bottom: 0; left: -80%; width: 50%; pointer-events: none;
-  background: linear-gradient(100deg, transparent, rgba(148,163,184,.28), transparent); transform: skewX(-18deg);
-  animation: sweep 6s ease-in-out infinite; animation-delay: calc(var(--i) * .5s + 1s); }
-@keyframes sweep { 0% { left: -80%; } 22%, 100% { left: 150%; } }
-@media (prefers-reduced-motion: reduce) {
-  .logo-track { mask-image: none; -webkit-mask-image: none; } .logo-track ul { flex-wrap: wrap; flex-shrink: 1; }
-  .logo-track ul + ul { display: none; }
+/* animated logo row under the names: each real logo once, on a white card */
+.logo-row { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
+.logo-row li { position: relative; overflow: hidden; display: grid; place-items: center; width: 160px; height: 76px; padding: 0 18px;
+  border-radius: 16px; background: #fff; border: 1px solid rgba(15,23,42,.08); box-shadow: 0 10px 24px -14px rgba(15,23,42,.4);
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+.logo-row img { display: block; width: auto; height: auto; max-width: 112px; max-height: 46px; object-fit: contain; filter: grayscale(.15); transition: filter .3s, transform .3s; }
+.logo-row li:hover { transform: translateY(-6px) scale(1.04); box-shadow: 0 20px 34px -16px rgba(79,70,229,.55); }
+.logo-row li:hover img { filter: none; transform: scale(1.06); }
+/* a light sweep that passes over each card in turn */
+.logo-row li::after { content: ""; position: absolute; top: 0; bottom: 0; left: -80%; width: 45%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(99,102,241,.16), transparent); transform: skewX(-18deg);
+  animation: sweep 7s ease-in-out infinite; animation-delay: calc(var(--i) * .6s + 1.2s); }
+@keyframes sweep { 0% { left: -80%; } 20%, 100% { left: 150%; } }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+@keyframes fly { from { opacity: 0; transform: translateY(18px) scale(.94); } }
+@media (prefers-reduced-motion: no-preference) {
+  .logo-row li { animation: fly .7s cubic-bezier(.2,.8,.2,1) both, bob 5s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 90ms + .3s), calc(var(--i) * -.8s); }
+  .logo-row li:hover { animation-play-state: paused; }
 }
 
 .areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px; }
@@ -370,7 +364,7 @@ section { padding: 88px 0 8px; }
 @media (max-width: 760px) {
   .icon-btn { display: none; }
   .foot-grid { grid-template-columns: 1fr 1fr; } .foot-grid > :first-child { grid-column: 1 / -1; }
-  .company-line { gap: 12px; } .company-line ul { gap: 8px 20px; } .company-line li { font-size: .95rem; } .logo-track .mono { width: 52px; height: 52px; font-size: 1rem; border-radius: 15px; }
+  .company-line { gap: 12px; } .company-line ul { gap: 8px 20px; } .company-line li { font-size: .95rem; } .logo-row { gap: 10px; } .logo-row li { width: auto; height: 60px; padding: 0 10px; flex: 1 1 calc(33.333% - 10px); } .logo-row img { max-width: 86%; max-height: 34px; }
   .card.feature .card-body { padding: 22px 22px 8px; } .card.feature h3 { font-size: 1.35rem; }
   .card.feature .card-foot { padding: 12px 22px; }
   .band::before { inset: 24px calc(50% - 50vw) -24px; }

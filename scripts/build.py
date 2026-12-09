@@ -273,11 +273,9 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     stats_html = "".join(f'<li><b>{e(s["value"])}</b><span>{e(s["label"])}</span></li>' for s in stats)
     comps = [c if isinstance(c, dict) else {"name": c} for c in profile.get("companies", [])]
     company_names = "".join(f"<li>{e(c['name'])}</li>" for c in comps)
-    companies = "".join(
-        f'<li style="--i:{i};--h:{company_hue(i, len(comps))}" title="{e(c["name"])}">'
-        + (f'<span class="mono logo"><img src="{e(c["logo"])}" alt="{e(c["name"])}" width="40" height="40" loading="lazy"></span>' if c.get("logo")
-           else f'<span class="mono" aria-hidden="true">{e(monogram(c["name"]))}</span>')
-        + '</li>' for i, c in enumerate(comps))
+    with_logo = [c for c in comps if c.get("logo")]
+    companies = "".join(f'<li style="--i:{i}"><img src="{e(c["logo"])}" alt="{e(c["name"])}" loading="lazy"></li>'
+                        for i, c in enumerate(with_logo))
     chips = '<button class="chip on" data-filter="all">All</button>' + "".join(
         f'<button class="chip" data-filter="{e(k)}" style="--c:{CAT_COLOURS.get(k, "#64748b")}">{e(v)} <small>{count[k]}</small></button>'
         for k, v in cats.items() if count[k])
@@ -365,7 +363,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
   </section>
   <ul class="stats">{stats_html}</ul>
   {f'''<div class="companies"><div class="company-line"><p>Experience at</p><ul>{company_names}</ul></div>
-    <div class="logo-track" aria-hidden="true"><ul>{companies}{companies}</ul><ul>{companies}{companies}</ul></div></div>''' if comps else ''}
+    {f'<ul class="logo-row">{companies}</ul>' if companies else ''}</div>''' if comps else ''}
 </div>
 
 <div class="marquee" aria-label="Technologies I work with"><ul>{marquee}</ul><ul aria-hidden="true">{marquee}</ul></div>
