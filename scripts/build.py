@@ -324,10 +324,15 @@ def _net() -> str:
 
 
 MOTIF_SVG["net"] = _net()
+_CLOUD = '<path d="M14 48h36a11 11 0 0 0 1-22 16 16 0 0 0-30-4 12 12 0 0 0-7 26z"/>'
+MOTIF_SVG["aws"] = _CLOUD + '<text x="33" y="38">AWS</text>'
+MOTIF_SVG["azure"] = _CLOUD + '<text x="33" y="38" style="font-size:12px">Azure</text>'
+MOTIF_SVG["gcp"] = _CLOUD + '<text x="33" y="34" style="font-size:9.5px">Google</text><text x="33" y="43" style="font-size:9.5px">Cloud</text>'
 
 MOTIF_TEXT = ["θ ← θ − η∇L(θ)", "σ(z) = 1/(1+e⁻ᶻ)", "Σ wᵢxᵢ + b", "∂L/∂w", "P(y | x)", "softmax(QKᵀ/√d)·V",
               "</>", "{ }", "git push", "kubectl apply -f", "terraform plan", "if drift: retrain()", "ŷ = f(x)", "argmin L",
-              "srun --gres=gpu:8", "8 × GPU · 640 GB", "helm upgrade --install", "∇·Σ", "tokens/s ↑", "p99 < 200 ms"]
+              "srun --gres=gpu:8", "8 × GPU · 640 GB", "helm upgrade --install", "∇·Σ", "tokens/s ↑", "p99 < 200 ms",
+              "aws eks update-kubeconfig", "az aks get-credentials", "gcloud config set project", "S3 · Lambda · ECS", "AKS · Azure Firewall"]
 
 
 def motifs_bg() -> str:
@@ -335,8 +340,8 @@ def motifs_bg() -> str:
     import itertools
     import random
     rnd = random.Random(42)
-    icons = itertools.cycle(["bot", "gpu", "net", "rack", "chip", "dc", "gear", "shield", "cluster", "scatter", "cloud",
-                             "pad", "cube", "tree", "term", "gpu", "bot", "rack"])
+    icons = itertools.cycle(["bot", "aws", "gpu", "net", "azure", "rack", "chip", "gcp", "dc", "gear", "shield", "aws",
+                             "cluster", "scatter", "azure", "pad", "cube", "gcp", "tree", "term", "gpu", "bot", "rack"])
     texts = itertools.cycle(MOTIF_TEXT)
     colours = ["#0ea5e9", "#8b5cf6", "#ec4899", "#10b981", "#f59e0b"]
     bands = [(1, 13), (20, 34), (40, 56), (64, 78), (84, 95)]
