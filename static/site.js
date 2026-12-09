@@ -118,3 +118,22 @@
   window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
 })();
+
+// Contact form: send with fetch so the visitor stays on the page; without JS it posts normally.
+document.querySelectorAll('form.cform').forEach(function (form) {
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var btn = form.querySelector('button[type=submit]'), status = form.querySelector('.cstatus');
+    btn.disabled = true; status.className = 'cstatus'; status.textContent = 'Sending…';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function () {
+        form.classList.add('sent'); status.className = 'cstatus ok';
+        status.textContent = "Thanks, your message is on its way. I'll get back to you by email.";
+      })
+      .catch(function () {
+        btn.disabled = false; status.className = 'cstatus err';
+        status.textContent = "Sorry, that didn't send. Please try again, or message me on LinkedIn.";
+      });
+  });
+});

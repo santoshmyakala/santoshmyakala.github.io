@@ -419,6 +419,31 @@ def motifs_bg() -> str:
                                              f"--t:{rnd.uniform(55, 80):.0f}s;--dl:-{rnd.uniform(0, 50):.0f}s"))
     return f'<div class="motifs" aria-hidden="true">{"".join(out)}</div>'
 
+def contact_form(profile: dict) -> str:
+    """Message form posted to a form service (Formspree) that emails the owner; hidden until configured."""
+    action = (profile.get("contact_form") or "").strip()
+    if not action:
+        return ""
+    reasons = ["A job opportunity", "Consulting or contract work", "Speaking or collaboration",
+               "A question about a project", "Something else"]
+    opts = "".join(f"<option>{e(r)}</option>" for r in reasons)
+    return f'''<form class="cform reveal" action="{e(action)}" method="POST">
+    <div class="cform-head"><h3>Send me a message</h3><p>Tell me a little about why you're getting in touch and I'll reply by email.</p></div>
+    <div class="cgrid">
+      <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+      <label><span>Phone <small>(optional)</small></span><input name="phone" type="tel" autocomplete="tel" maxlength="40"></label>
+      <label>Reason<select name="reason" required><option value="" disabled selected>Choose one</option>{opts}</select></label>
+      <label class="wide">Message<textarea name="message" rows="5" required minlength="20" maxlength="4000" placeholder="A few lines about the role, project or question"></textarea></label>
+    </div>
+    <input type="hidden" name="_subject" value="Portfolio contact from santoshmyakala.github.io">
+    <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="cform-foot"><p class="cnote">Your details are only used to reply to you.</p>
+      <button class="btn primary" type="submit">Send message {icon("arrow-right", 16)}</button></div>
+    <p class="cstatus" role="status" aria-live="polite"></p>
+  </form>'''
+
+
 def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     now = dt.datetime.fromisoformat(data["fetched_at"].replace("Z", "+00:00"))
     cats = cfg["categories"]
@@ -506,7 +531,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     <a class="icon-btn" href="{e(gh)}" aria-label="GitHub">{brand("github")}</a>
     <a class="icon-btn" href="{e(li)}" aria-label="LinkedIn">{brand("linkedin")}</a>
     <button class="theme" type="button" aria-label="Toggle dark mode"><svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg><svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg></button>
-    <a class="btn primary sm nav-cta" href="{e(li)}">Let's talk</a>
+    <a class="btn primary sm nav-cta" href="{"#contact" if profile.get("contact_form") else e(li)}">Let's talk</a>
   </div>
 </header>
 
@@ -574,12 +599,13 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
   </div>
 </section>
 
-<section class="contact reveal">
+<section class="contact reveal" id="contact">
   <div class="contact-box">
     <h2>Let's build something reliable</h2>
     <p>Open to conversations about platform engineering, AI infrastructure and cloud architecture.</p>
     <div class="cta"><a class="btn light" href="{e(li)}">{brand("linkedin", 16)} Message me on LinkedIn</a><a class="btn outline" href="{e(gh)}">{brand("github", 16)} Follow on GitHub</a></div>
   </div>
+  {contact_form(profile)}
 </section>
 </main>
 

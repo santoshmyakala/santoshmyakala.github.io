@@ -84,3 +84,14 @@ def test_share_preview_and_profile_data(tmp_path):
     ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page, re.S).group(1))
     assert ld["@type"] == "Person" and ld["name"] == "Santoshkumar Myakala"
     assert page.count('class="area ') == 4 and 'class="card feature' in page
+
+
+def test_contact_form_is_hidden_until_configured_and_never_leaks_an_address():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build as b
+    assert b.contact_form({"contact_form": ""}) == ""
+    html = b.contact_form({"contact_form": "https://formspree.io/f/example"})
+    assert 'action="https://formspree.io/f/example"' in html
+    for field in ('name="name"', 'name="email"', 'name="phone"', 'name="reason"', 'name="message"', 'name="_gotcha"'):
+        assert field in html
+    assert "@" not in html.replace('name="email"', "")

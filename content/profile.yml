@@ -12,6 +12,11 @@ links:
   github: https://github.com/santoshmyakala
   linkedin: https://www.linkedin.com/in/santoshkumar-myakala-b3456021/
 
+# Contact form. GitHub Pages cannot send email, so submissions go to a form service that forwards them
+# to your inbox without your address ever appearing on the site. Create a free form at formspree.io and
+# paste its endpoint here (looks like https://formspree.io/f/abcdwxyz). Leave empty to hide the form.
+contact_form: ""
+
 about:
   - >-
     15+ years in IT and 12 in DevOps and cloud, across Sweden, Belgium, France, Germany and India.
