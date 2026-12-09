@@ -36,6 +36,24 @@ h1, h2, h3 { line-height: 1.15; margin: 0 0 .4em; letter-spacing: -.02em; }
 h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 8px; z-index: 20; background: var(--card); padding: 8px; }
 
+/* page background: soft colour wash plus a faint animated pipeline watermark */
+body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: radial-gradient(60vw 50vh at 0% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+              radial-gradient(55vw 55vh at 100% 100%, color-mix(in srgb, var(--accent3) 8%, transparent), transparent 70%),
+              radial-gradient(40vw 40vh at 100% 30%, color-mix(in srgb, var(--accent2) 6%, transparent), transparent 70%); }
+.bgfx { position: fixed; inset: 0; z-index: -1; display: grid; place-items: center; pointer-events: none; opacity: .075; }
+.bgfx svg { width: min(1500px, 135vw); height: auto; transform: rotate(-8deg); animation: bgdrift 40s ease-in-out infinite alternate; }
+.bgfx .band { fill: none; stroke: url(#bgfx-g); stroke-width: 64; stroke-linejoin: round; }
+.bgfx .flow { fill: none; stroke: #fff; stroke-width: 4; stroke-dasharray: 26 34; stroke-linecap: round; animation: bgflow 6s linear infinite; opacity: .9; }
+.bgfx .words text { fill: #fff; stroke: url(#bgfx-g); stroke-width: 14px; stroke-linejoin: round; paint-order: stroke; font: 700 26px Inter, sans-serif; text-anchor: middle; dominant-baseline: central; letter-spacing: .02em; }
+.bgfx .hub { font: 800 110px Inter, sans-serif; text-anchor: middle; dominant-baseline: central; fill: url(#bgfx-g); }
+.bgfx .pk { fill: #fff; filter: drop-shadow(0 0 6px #fff); }
+@keyframes bgflow { to { stroke-dashoffset: -600; } }
+@keyframes bgdrift { from { transform: rotate(-8deg) scale(1); } to { transform: rotate(-4deg) scale(1.06); } }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bgfx { opacity: .11; } }
+:root[data-theme="dark"] .bgfx { opacity: .11; }
+@media (max-width: 760px) { .bgfx svg { width: 240vw; transform: rotate(-70deg); animation: none; } }
+
 /* scroll progress */
 .progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 30; transform-origin: 0 50%; transform: scaleX(0);
   background: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3)); }
@@ -413,6 +431,7 @@ section { padding: 88px 0 8px; }
   .icon { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .bgfx .pk { display: none; }
   .logo-track { mask-image: none; -webkit-mask-image: none; } .logo-track .logo-row { flex-wrap: wrap; flex-shrink: 1; }
   .logo-track .logo-row + .logo-row { display: none; }
   html { scroll-behavior: auto; }

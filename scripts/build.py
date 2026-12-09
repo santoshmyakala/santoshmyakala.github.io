@@ -257,6 +257,40 @@ def asset_version(name: str) -> str:
     return hashlib.sha1((ROOT / "static" / name).read_bytes()).hexdigest()[:10]
 
 
+def pipeline_bg() -> str:
+    """Faint animated watermark behind the page: three linked loops (CI, CD, CO) with the delivery stages."""
+    import math
+    rx, ry, cy = 230.0, 170.0, 300.0
+    cs = [300.0, 300.0 + 2 * rx, 300.0 + 4 * rx]
+    p1, p2 = cs[0] + rx, cs[1] + rx
+    loop = (f"M{p1},{cy} A{rx},{ry} 0 1 1 {cs[0] - rx},{cy} A{rx},{ry} 0 1 1 {p1},{cy} "
+            f"A{rx},{ry} 0 0 0 {p2},{cy} A{rx},{ry} 0 1 1 {cs[2] + rx},{cy} A{rx},{ry} 0 1 1 {p2},{cy} "
+            f"A{rx},{ry} 0 0 0 {p1},{cy} Z")
+    stages = [(0, "Plan", -55), (0, "Code", -120), (0, "Build", 180), (0, "Test", 120), (0, "Release", 55),
+              (1, "Deploy", -90), (1, "Operate", 90),
+              (2, "Monitor", -125), (2, "Scale", -55), (2, "Analyze", 125), (2, "Optimize", 55)]
+    words = []
+    for k, w, deg in stages:
+        a = math.radians(deg)
+        x, y = cs[k] + rx * math.cos(a), cy + ry * math.sin(a)
+        rot = math.degrees(math.atan2(ry * math.cos(a), -rx * math.sin(a)))
+        rot = (rot + 90) % 180 - 90
+        words.append(f'<text x="{x:.0f}" y="{y:.0f}" transform="rotate({rot:.0f} {x:.0f} {y:.0f})">{w}</text>')
+    hubs = "".join(f'<text class="hub" x="{c:.0f}" y="{cy:.0f}">{n}</text>' for c, n in zip(cs, ("CI", "CD", "CO")))
+    dots = "".join(f'<circle r="9" class="pk"><animateMotion dur="24s" begin="-{i * 8}s" repeatCount="indefinite" path="{loop}"/></circle>'
+                   for i in range(3))
+    return f'''<div class="bgfx" aria-hidden="true">
+  <svg viewBox="30 90 1460 420" preserveAspectRatio="xMidYMid meet">
+    <defs><linearGradient id="bgfx-g" gradientUnits="userSpaceOnUse" x1="40" x2="1480" y1="0" y2="0">
+      <stop offset="0" stop-color="#0ea5e9"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+    <path class="band" d="{loop}"/>
+    <path class="flow" d="{loop}"/>
+    <g class="words">{"".join(words)}</g>
+    {hubs}{dots}
+  </svg>
+</div>'''
+
+
 def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     now = dt.datetime.fromisoformat(data["fetched_at"].replace("Z", "+00:00"))
     cats = cfg["categories"]
@@ -334,6 +368,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(_){{}}document.documentElement.classList.add("js")</script>
 </head>
 <body>
+{pipeline_bg()}
 <a class="skip" href="#projects">Skip to projects</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="nav">
