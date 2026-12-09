@@ -36,14 +36,15 @@
 
 <section id="projects">
   <div class="section-head"><h2>Built, not claimed</h2>
-  <p>Every project below has code, tests and a CI pipeline you can open. The status, languages and diagrams are pulled live from GitHub on every build.</p></div>
+  <p>Anyone can list skills; these are proof. Every project below has code, tests and a CI pipeline you can open. The status, languages and diagrams are pulled live from GitHub on every build.</p></div>
   <div class="chips" role="toolbar" aria-label="Filter projects"><button class="chip on" data-filter="all">All</button><button class="chip" data-filter="ai">AI infrastructure &amp; agentic AI</button><button class="chip" data-filter="platform">Platform services &amp; tooling</button><button class="chip" data-filter="devsecops">DevSecOps &amp; supply chain</button><button class="chip" data-filter="cloud">Cloud &amp; platform architecture</button><button class="chip" data-filter="ml">MLOps &amp; machine learning</button></div>
   <div class="grid">
 <article class="card" data-cat="ai">
   <a class="diagram" href="https://github.com/santoshmyakala/ai-guardrails-stack#readme" aria-label="Open ai-guardrails-stack on GitHub"><picture data-light="diagrams/ai-guardrails-stack-light.svg" data-dark="diagrams/ai-guardrails-stack-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/ai-guardrails-stack-dark.svg"><img src="diagrams/ai-guardrails-stack-light.svg" alt="Animated architecture diagram of ai-guardrails-stack" width="1212" height="654" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">AI infrastructure &amp; agentic AI</p>
-    <h3><a href="https://github.com/santoshmyakala/ai-guardrails-stack">The Four Walls Around an AI Agent</a></h3>
+    <h3><span class="emoji" aria-hidden="true">🛡️</span> <a href="https://github.com/santoshmyakala/ai-guardrails-stack">The Four Walls Around an AI Agent</a></h3>
+    <p class="hook">Four layers of protection around an AI agent: input checks, policy, sandbox and audit.</p>
     <p class="repo"><code>ai-guardrails-stack</code></p>
     <p>Four guardrail layers around a tool-calling LLM agent — input screening, OPA-decided tool calls with bound human approvals and a sandbox, output checks for leaks and grounding, and a tamper-evident audit log.</p>
     <p class="proof"><span aria-hidden="true">✓</span> 95 pytest + 16 Rego tests against a real sandbox and OPA · red-team gate in CI 87/89 attacks caught, 0/65 false positives</p>
@@ -56,7 +57,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/ansible-llm-platform#readme" aria-label="Open ansible-llm-platform on GitHub"><picture data-light="diagrams/ansible-llm-platform-light.svg" data-dark="diagrams/ansible-llm-platform-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/ansible-llm-platform-dark.svg"><img src="diagrams/ansible-llm-platform-light.svg" alt="Animated architecture diagram of ansible-llm-platform" width="1132" height="732" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">AI infrastructure &amp; agentic AI</p>
-    <h3><a href="https://github.com/santoshmyakala/ansible-llm-platform">LLMs on Home Turf</a></h3>
+    <h3><span class="emoji" aria-hidden="true">🤖</span> <a href="https://github.com/santoshmyakala/ansible-llm-platform">LLMs on Home Turf</a></h3>
+    <p class="hook">Running language models on your own servers instead of a cloud API.</p>
     <p class="repo"><code>ansible-llm-platform</code></p>
     <p>A self-hosted LLM platform provisioned end to end with Ansible — hardened nodes, llama.cpp and vLLM per node with checksum-verified models, an in-house gateway with hashed team keys, limits and failover, and SLO alerts.</p>
     <p class="proof"><span aria-hidden="true">✓</span> CI installs every role on a fresh VM with a real model, re-runs it with 0 changes, then verifies answers, 401/429 and failover · 26 gateway tests</p>
@@ -69,7 +71,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/ai-infrastructure-hpc-gpu#readme" aria-label="Open ai-infrastructure-hpc-gpu on GitHub"><picture data-light="diagrams/ai-infrastructure-hpc-gpu-light.svg" data-dark="diagrams/ai-infrastructure-hpc-gpu-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/ai-infrastructure-hpc-gpu-dark.svg"><img src="diagrams/ai-infrastructure-hpc-gpu-light.svg" alt="Animated architecture diagram of ai-infrastructure-hpc-gpu" width="1182" height="702" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">AI infrastructure &amp; agentic AI</p>
-    <h3><a href="https://github.com/santoshmyakala/ai-infrastructure-hpc-gpu">Two Roads to a GPU Cluster</a></h3>
+    <h3><span class="emoji" aria-hidden="true">🎛️</span> <a href="https://github.com/santoshmyakala/ai-infrastructure-hpc-gpu">Two Roads to a GPU Cluster</a></h3>
+    <p class="hook">Two ways to run GPU workloads: Kubernetes or a Slurm cluster.</p>
     <p class="repo"><code>ai-infrastructure-hpc-gpu</code></p>
     <p>A GPU training platform on Kubernetes (GPU Operator, MIG, Kueue, PyTorchJob, DCGM alerts) and on Slurm (GRES, InfiniBand topology, Pyxis), on EKS p5 and AKS ND H100 v5, plus an NVIDIA licensing guide.</p>
     <p class="proof"><span aria-hidden="true">✓</span> Real 2-process PyTorch DDP training in CI · a real slurmctld accepts the config · PyTorchJob validated against the Kubeflow CRD</p>
@@ -82,7 +85,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/agentic-genai-platform#readme" aria-label="Open agentic-genai-platform on GitHub"><picture data-light="diagrams/agentic-genai-platform-light.svg" data-dark="diagrams/agentic-genai-platform-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/agentic-genai-platform-dark.svg"><img src="diagrams/agentic-genai-platform-light.svg" alt="Animated architecture diagram of agentic-genai-platform" width="1404" height="718" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">AI infrastructure &amp; agentic AI</p>
-    <h3><a href="https://github.com/santoshmyakala/agentic-genai-platform">The Copilot That Asks Before It Acts</a></h3>
+    <h3><span class="emoji" aria-hidden="true">🧠</span> <a href="https://github.com/santoshmyakala/agentic-genai-platform">The Copilot That Asks Before It Acts</a></h3>
+    <p class="hook">An AI agent that needs human approval before risky actions.</p>
     <p class="repo"><code>agentic-genai-platform</code></p>
     <p>An ops copilot on the Claude API — runbook retrieval with citations, live tools for GPU health, CI and a model API, human-approved side effects, prompt-injection fencing and secret redaction.</p>
     <p class="proof"><span aria-hidden="true">✓</span> 31 deterministic tests with a scripted model client · 7-case behavioural eval set · ships via the signed pipeline</p>
@@ -95,7 +99,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/k8s-guardrails-webhook#readme" aria-label="Open k8s-guardrails-webhook on GitHub"><picture data-light="diagrams/k8s-guardrails-webhook-light.svg" data-dark="diagrams/k8s-guardrails-webhook-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/k8s-guardrails-webhook-dark.svg"><img src="diagrams/k8s-guardrails-webhook-light.svg" alt="Animated architecture diagram of k8s-guardrails-webhook" width="1241" height="693" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">Platform services &amp; tooling</p>
-    <h3><a href="https://github.com/santoshmyakala/k8s-guardrails-webhook">The Bouncer at the Kubernetes Door</a></h3>
+    <h3><span class="emoji" aria-hidden="true">☸️</span> <a href="https://github.com/santoshmyakala/k8s-guardrails-webhook">The Bouncer at the Kubernetes Door</a></h3>
+    <p class="hook">A gatekeeper that rejects unsafe deployments before they enter the cluster.</p>
     <p class="repo"><code>k8s-guardrails-webhook</code></p>
     <p>A validating admission webhook in Go that admits only digest-pinned images from trusted registries, with cost labels, resource limits and non-root pods — fails closed, ratchets on update, audited break-glass.</p>
     <p class="proof"><span aria-hidden="true">✓</span> 21 unit/HTTP tests + a 9-check end-to-end test against a real API server in kind · signed by digest with cosign</p>
@@ -108,7 +113,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/production-orders-service#readme" aria-label="Open production-orders-service on GitHub"><picture data-light="diagrams/production-orders-service-light.svg" data-dark="diagrams/production-orders-service-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/production-orders-service-dark.svg"><img src="diagrams/production-orders-service-light.svg" alt="Animated architecture diagram of production-orders-service" width="1138" height="596" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">Platform services &amp; tooling</p>
-    <h3><a href="https://github.com/santoshmyakala/production-orders-service">Two Orders From One Click</a></h3>
+    <h3><span class="emoji" aria-hidden="true">🏭</span> <a href="https://github.com/santoshmyakala/production-orders-service">Two Orders From One Click</a></h3>
+    <p class="hook">Stopping duplicate orders when the same request arrives twice.</p>
     <p class="repo"><code>production-orders-service</code></p>
     <p>A Java 21 / Spring Boot 4 service for plant production orders — idempotent creation, ETag optimistic locking, a transactional outbox, and ERP calls behind timeouts, retries and a circuit breaker.</p>
     <p class="proof"><span aria-hidden="true">✓</span> 22 tests with Testcontainers PostgreSQL and a real ERP stub · 92% line coverage · manifests pass the guardrails webhook</p>
@@ -121,7 +127,8 @@
   
   <div class="card-body">
     <p class="cat">Platform services &amp; tooling</p>
-    <h3><a href="https://github.com/santoshmyakala/ci-failure-triage">Retry or Rethink?</a></h3>
+    <h3><span class="emoji" aria-hidden="true">🦀</span> <a href="https://github.com/santoshmyakala/ci-failure-triage">Retry or Rethink?</a></h3>
+    <p class="hook">A Rust tool that tells a flaky build from a real bug.</p>
     <p class="repo"><code>ci-failure-triage</code></p>
     <p>A single-binary Rust CLI and GitHub Action that reads a CI log and says why the job failed and whether a retry is worth it, citing the evidence lines — for GitHub Actions, GitLab CI and Jenkins.</p>
     <p class="proof"><span aria-hidden="true">✓</span> 20 tests · streams a 500 MB log in ~6 s with constant memory · release binaries with signed build provenance</p>
@@ -134,7 +141,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/devsecops-gitops-pipeline#readme" aria-label="Open devsecops-gitops-pipeline on GitHub"><picture data-light="diagrams/devsecops-gitops-pipeline-light.svg" data-dark="diagrams/devsecops-gitops-pipeline-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/devsecops-gitops-pipeline-dark.svg"><img src="diagrams/devsecops-gitops-pipeline-light.svg" alt="Animated architecture diagram of devsecops-gitops-pipeline" width="1291" height="939" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">DevSecOps &amp; supply chain</p>
-    <h3><a href="https://github.com/santoshmyakala/devsecops-gitops-pipeline">Chain of Custody for Containers</a></h3>
+    <h3><span class="emoji" aria-hidden="true">🔏</span> <a href="https://github.com/santoshmyakala/devsecops-gitops-pipeline">Chain of Custody for Containers</a></h3>
+    <p class="hook">Signing and tracking every container image from build to production.</p>
     <p class="repo"><code>devsecops-gitops-pipeline</code></p>
     <p>A reusable secure-delivery workflow (secret scan, SAST, Trivy, SBOM, image gate, keyless Sigstore signing), signature-gated GitOps promotion with Argo CD, and Kyverno policies admitting only pipeline-signed images.</p>
     <p class="proof"><span aria-hidden="true">✓</span> End-to-end in kind — the signed image is admitted; unsigned, privileged, root and :latest are denied</p>
@@ -147,7 +155,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/devsecops-reference-architectures#readme" aria-label="Open devsecops-reference-architectures on GitHub"><picture data-light="diagrams/devsecops-reference-architectures-light.svg" data-dark="diagrams/devsecops-reference-architectures-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/devsecops-reference-architectures-dark.svg"><img src="diagrams/devsecops-reference-architectures-light.svg" alt="Animated architecture diagram of devsecops-reference-architectures" width="1136" height="717" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">DevSecOps &amp; supply chain</p>
-    <h3><a href="https://github.com/santoshmyakala/devsecops-reference-architectures">Eight Ways to Ship Securely</a></h3>
+    <h3><span class="emoji" aria-hidden="true">🔐</span> <a href="https://github.com/santoshmyakala/devsecops-reference-architectures">Eight Ways to Ship Securely</a></h3>
+    <p class="hook">Eight reference designs for delivering software securely.</p>
     <p class="repo"><code>devsecops-reference-architectures</code></p>
     <p>Eight DevSecOps architectures across platforms and lifecycle stages — GitHub, GitLab, Azure DevOps with Notation/Ratify, AWS-native, OPA/Conftest, OWASP ZAP DAST, External Secrets and Falco.</p>
     <p class="proof"><span aria-hidden="true">✓</span> 19 Rego tests · schema-validated pipelines · live ZAP scan with 118 rules passed and 2 findings fixed at source</p>
@@ -160,7 +169,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/aws-saas-production-platform#readme" aria-label="Open aws-saas-production-platform on GitHub"><picture data-light="diagrams/aws-saas-production-platform-light.svg" data-dark="diagrams/aws-saas-production-platform-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/aws-saas-production-platform-dark.svg"><img src="diagrams/aws-saas-production-platform-light.svg" alt="Animated architecture diagram of aws-saas-production-platform" width="1150" height="1011" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">Cloud &amp; platform architecture</p>
-    <h3><a href="https://github.com/santoshmyakala/aws-saas-production-platform">Built to Lose a Datacenter</a></h3>
+    <h3><span class="emoji" aria-hidden="true">☁️</span> <a href="https://github.com/santoshmyakala/aws-saas-production-platform">Built to Lose a Datacenter</a></h3>
+    <p class="hook">Designed to keep running when a whole AWS availability zone fails.</p>
     <p class="repo"><code>aws-saas-production-platform</code></p>
     <p>A production AWS platform designed from failure domains — per-AZ NAT and VPC endpoints, N+1 AZ capacity, canary deploys rolled back by SLO alarms, Aurora + RDS Proxy, burn-rate alerting and warm-standby DR.</p>
     <p class="proof"><span aria-hidden="true">✓</span> 18 plan-time tests prove zonal isolation, AZ-loss capacity, edge lockdown, rollback alarms and DR</p>
@@ -173,7 +183,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/resilience-patterns-lab#readme" aria-label="Open resilience-patterns-lab on GitHub"><picture data-light="diagrams/resilience-patterns-lab-light.svg" data-dark="diagrams/resilience-patterns-lab-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/resilience-patterns-lab-dark.svg"><img src="diagrams/resilience-patterns-lab-light.svg" alt="Animated architecture diagram of resilience-patterns-lab" width="1458" height="716" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">Cloud &amp; platform architecture</p>
-    <h3><a href="https://github.com/santoshmyakala/resilience-patterns-lab">Charged Once, Even When It Crashes</a></h3>
+    <h3><span class="emoji" aria-hidden="true">🔁</span> <a href="https://github.com/santoshmyakala/resilience-patterns-lab">Charged Once, Even When It Crashes</a></h3>
+    <p class="hook">Retries that never charge a customer twice.</p>
     <p class="repo"><code>resilience-patterns-lab</code></p>
     <p>The code behind the diagram words — exactly-once effects on an at-least-once queue (idempotency keys, transactional outbox, ack after commit), deadlines, retry budgets, circuit breakers and load shedding.</p>
     <p class="proof"><span aria-hidden="true">✓</span> Weekly game day with an outage, overload and a worker SIGKILL mid-batch — 200/200 captured, none twice</p>
@@ -186,7 +197,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/azure-hybrid-manufacturing-platform#readme" aria-label="Open azure-hybrid-manufacturing-platform on GitHub"><picture data-light="diagrams/azure-hybrid-manufacturing-platform-light.svg" data-dark="diagrams/azure-hybrid-manufacturing-platform-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/azure-hybrid-manufacturing-platform-dark.svg"><img src="diagrams/azure-hybrid-manufacturing-platform-light.svg" alt="Animated architecture diagram of azure-hybrid-manufacturing-platform" width="1534" height="718" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">Cloud &amp; platform architecture</p>
-    <h3><a href="https://github.com/santoshmyakala/azure-hybrid-manufacturing-platform">The Factory Line Nothing Crosses</a></h3>
+    <h3><span class="emoji" aria-hidden="true">🔌</span> <a href="https://github.com/santoshmyakala/azure-hybrid-manufacturing-platform">The Factory Line Nothing Crosses</a></h3>
+    <p class="hook">Keeping factory machines separated from the internet.</p>
     <p class="repo"><code>azure-hybrid-manufacturing-platform</code></p>
     <p>Hybrid cloud for a factory — ExpressRoute with VPN backup into an Azure Firewall Premium hub, OT/IT segmentation as IEC 62443 zones and conduits, private-only PaaS, private AKS, policy, FinOps budgets and DR.</p>
     <p class="proof"><span aria-hidden="true">✓</span> 12 offline tests prove inspection of every flow, OT conduits, private endpoints, policy and budgets</p>
@@ -199,7 +211,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/cloud-solution-architectures#readme" aria-label="Open cloud-solution-architectures on GitHub"><picture data-light="diagrams/cloud-solution-architectures-light.svg" data-dark="diagrams/cloud-solution-architectures-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/cloud-solution-architectures-dark.svg"><img src="diagrams/cloud-solution-architectures-light.svg" alt="Animated architecture diagram of cloud-solution-architectures" width="942" height="489" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">Cloud &amp; platform architecture</p>
-    <h3><a href="https://github.com/santoshmyakala/cloud-solution-architectures">One Blueprint, Two Clouds</a></h3>
+    <h3><span class="emoji" aria-hidden="true">⚖️</span> <a href="https://github.com/santoshmyakala/cloud-solution-architectures">One Blueprint, Two Clouds</a></h3>
+    <p class="hook">The same designs built on both AWS and Azure.</p>
     <p class="repo"><code>cloud-solution-architectures</code></p>
     <p>Five reference architectures designed for both AWS and Azure — landing zones, hub-and-spoke inspection, serverless intake, a Kubernetes platform and multi-region DR — with ADRs and Well-Architected mapping.</p>
     <p class="proof"><span aria-hidden="true">✓</span> 6 Terraform stacks with offline terraform test · blocking Trivy IaC gate</p>
@@ -212,7 +225,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/aws-three-tier-platform#readme" aria-label="Open aws-three-tier-platform on GitHub"><picture data-light="diagrams/aws-three-tier-platform-light.svg" data-dark="diagrams/aws-three-tier-platform-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/aws-three-tier-platform-dark.svg"><img src="diagrams/aws-three-tier-platform-light.svg" alt="Animated architecture diagram of aws-three-tier-platform" width="1116" height="759" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">Cloud &amp; platform architecture</p>
-    <h3><a href="https://github.com/santoshmyakala/aws-three-tier-platform">No Door Left Open</a></h3>
+    <h3><span class="emoji" aria-hidden="true">🏗️</span> <a href="https://github.com/santoshmyakala/aws-three-tier-platform">No Door Left Open</a></h3>
+    <p class="hook">A Terraform setup where only what is needed is exposed.</p>
     <p class="repo"><code>aws-three-tier-platform</code></p>
     <p>A highly available web → app → MongoDB replica set platform across three AZs, with a WireGuard VPN, security groups that only trust the tier in front, and no SSH at all.</p>
     <p class="proof"><span aria-hidden="true">✓</span> 5 plan-level tests with a mocked AWS provider · IMDSv2 · encrypted volumes</p>
@@ -225,7 +239,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/ansible-elk-stack#readme" aria-label="Open ansible-elk-stack on GitHub"><picture data-light="diagrams/ansible-elk-stack-light.svg" data-dark="diagrams/ansible-elk-stack-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/ansible-elk-stack-dark.svg"><img src="diagrams/ansible-elk-stack-light.svg" alt="Animated architecture diagram of ansible-elk-stack" width="1105" height="740" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">Cloud &amp; platform architecture</p>
-    <h3><a href="https://github.com/santoshmyakala/ansible-elk-stack">Code Review of My Younger Self</a></h3>
+    <h3><span class="emoji" aria-hidden="true">📜</span> <a href="https://github.com/santoshmyakala/ansible-elk-stack">Code Review of My Younger Self</a></h3>
+    <p class="hook">Revisiting and improving an older logging project.</p>
     <p class="repo"><code>ansible-elk-stack</code></p>
     <p>A secured Elastic Stack 9 — authentication on, a least-privilege Logstash writer, Kibana only behind an Nginx TLS proxy, secrets in Ansible Vault. A rebuild of my own 2021 playbook.</p>
     <p class="proof"><span aria-hidden="true">✓</span> Deployed for real in CI · idempotent (changed=0) · end-to-end verify playbook</p>
@@ -238,7 +253,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/wine-quality-mlops#readme" aria-label="Open wine-quality-mlops on GitHub"><picture data-light="diagrams/wine-quality-mlops-light.svg" data-dark="diagrams/wine-quality-mlops-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/wine-quality-mlops-dark.svg"><img src="diagrams/wine-quality-mlops-light.svg" alt="Animated architecture diagram of wine-quality-mlops" width="1136" height="682" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">MLOps &amp; machine learning</p>
-    <h3><a href="https://github.com/santoshmyakala/wine-quality-mlops">Simple Model, Serious Pipeline</a></h3>
+    <h3><span class="emoji" aria-hidden="true">📦</span> <a href="https://github.com/santoshmyakala/wine-quality-mlops">Simple Model, Serious Pipeline</a></h3>
+    <p class="hook">A small model wrapped in a production-grade MLOps pipeline.</p>
     <p class="repo"><code>wine-quality-mlops</code></p>
     <p>A reproducible ML lifecycle — DVC pipeline, MLflow tracking and registry, FastAPI + Prometheus serving, a hardened container and Helm chart, delivered through the signed DevSecOps pipeline.</p>
     <p class="proof"><span aria-hidden="true">✓</span> Test RMSE 0.598 vs 0.874 for the baseline · signed image promoted to dev</p>
@@ -251,7 +267,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/wave-energy-farm-ml#readme" aria-label="Open wave-energy-farm-ml on GitHub"><picture data-light="diagrams/wave-energy-farm-ml-light.svg" data-dark="diagrams/wave-energy-farm-ml-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/wave-energy-farm-ml-dark.svg"><img src="diagrams/wave-energy-farm-ml-light.svg" alt="Animated architecture diagram of wave-energy-farm-ml" width="1074" height="642" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">MLOps &amp; machine learning</p>
-    <h3><a href="https://github.com/santoshmyakala/wave-energy-farm-ml">When Buoys Steal Each Other&#x27;s Waves</a></h3>
+    <h3><span class="emoji" aria-hidden="true">🌊</span> <a href="https://github.com/santoshmyakala/wave-energy-farm-ml">When Buoys Steal Each Other&#x27;s Waves</a></h3>
+    <p class="hook">Predicting farm power when wave-energy buoys affect each other.</p>
     <p class="repo"><code>wave-energy-farm-ml</code></p>
     <p>Predicting a 16-buoy wave farm&#x27;s power from its layout — gradient boosting vs an MLP vs a permutation-equivariant set transformer, with a data-leakage audit.</p>
     <p class="proof"><span aria-hidden="true">✓</span> Set transformer R² 0.992 (Perth) · 27k duplicate rows found · a blocked split exposes leakage</p>
@@ -264,7 +281,8 @@
   <a class="diagram" href="https://github.com/santoshmyakala/fashion-mnist-neural-networks#readme" aria-label="Open fashion-mnist-neural-networks on GitHub"><picture data-light="diagrams/fashion-mnist-neural-networks-light.svg" data-dark="diagrams/fashion-mnist-neural-networks-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="diagrams/fashion-mnist-neural-networks-dark.svg"><img src="diagrams/fashion-mnist-neural-networks-light.svg" alt="Animated architecture diagram of fashion-mnist-neural-networks" width="1102" height="452" loading="lazy"></picture></a>
   <div class="card-body">
     <p class="cat">MLOps &amp; machine learning</p>
-    <h3><a href="https://github.com/santoshmyakala/fashion-mnist-neural-networks">What Each Layer Buys You</a></h3>
+    <h3><span class="emoji" aria-hidden="true">👕</span> <a href="https://github.com/santoshmyakala/fashion-mnist-neural-networks">What Each Layer Buys You</a></h3>
+    <p class="hook">What each extra neural-network layer actually improves.</p>
     <p class="repo"><code>fashion-mnist-neural-networks</code></p>
     <p>Softmax regression → MLP → CNN in PyTorch under one pipeline, so each architectural step is measured on the same data.</p>
     <p class="proof"><span aria-hidden="true">✓</span> Test accuracy 84.1% → 90.6% → 93.5%</p>

@@ -71,6 +71,8 @@ section { padding: 72px 0 8px; }
 .cat { color: var(--accent); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
 .card h3 { font-size: 1.3rem; margin-bottom: 2px; } .card h3 a { color: var(--text); }
 .repo { color: var(--muted); }
+.hook { margin: 2px 0 6px; color: var(--accent, var(--text)); font-style: italic; font-size: .95rem; }
+.card h3 .emoji { margin-right: 2px; }
 .proof { background: var(--bg2); border-left: 3px solid var(--ok); padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: .92rem; }
 .proof span { color: var(--ok); font-weight: 700; }
 .tags { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px; }
