@@ -164,7 +164,8 @@ def project_card(p: dict, gd: dict, cats: dict, now: dt.datetime, site: Path) ->
   {pic}
   <div class="card-body">
     <p class="cat">{e(cats[p['category']])}</p>
-    <h3><a href="{e(gd['url'])}">{e(p['title'])}</a></h3>
+    <h3>{f'<span class="emoji" aria-hidden="true">{e(p["emoji"])}</span> ' if p.get('emoji') else ''}<a href="{e(gd['url'])}">{e(p['title'])}</a></h3>
+    {f'<p class="hook">{e(p["hook"])}</p>' if p.get('hook') else ''}
     <p class="repo"><code>{e(repo)}</code></p>
     <p>{e(p['summary'])}</p>
     <p class="proof"><span aria-hidden="true">✓</span> {e(p['proof'])}</p>
@@ -241,7 +242,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
 
 <section id="projects">
   <div class="section-head"><h2>Built, not claimed</h2>
-  <p>Every project below has code, tests and a CI pipeline you can open. The status, languages and diagrams are pulled live from GitHub on every build.</p></div>
+  <p>Anyone can list skills; these are proof. Every project below has code, tests and a CI pipeline you can open. The status, languages and diagrams are pulled live from GitHub on every build.</p></div>
   <div class="chips" role="toolbar" aria-label="Filter projects">{chips}</div>
   <div class="grid">{cards}</div>
 </section>
