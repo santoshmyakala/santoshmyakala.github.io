@@ -1,4 +1,5 @@
-Company logos for the animated "Experience at" row. Only companies with a logo appear in it.
+Logos for the animated row under "Experience at": employers, clients and OEMs worked with.
+The row shows only companies with a logo (content/profile.yml → companies).
 
 | File | Source |
 |---|---|
@@ -6,6 +7,8 @@ Company logos for the animated "Experience at" row. Only companies with a logo a
 | hexagon.svg, cyient.svg | English Wikipedia infobox logos (fair-use files) |
 | alten.svg | English Wikipedia (public-domain text logo) |
 | playngo.png | Play'n GO's GitHub organisation avatar (github.com/playngo), cropped |
+| ecarx, airbus, axiscades, bombardier, man, volkswagen, international, rollergaming (.png) | supplied by the site owner; trimmed, and white marks cut out of gradient backgrounds |
 
-The logos remain trademarks of their owners and are shown only to name past employers.
-To add one, put an SVG or PNG here and set `logo: logos/<file>` on that company in content/profile.yml.
+The logos remain trademarks of their owners and are shown only to name companies worked for or with.
+To add one, put an SVG or PNG here and add it to companies in content/profile.yml
+(`logo_bg` sets the card colour for a logo on a dark background; `line: false` keeps the name out of the text line).

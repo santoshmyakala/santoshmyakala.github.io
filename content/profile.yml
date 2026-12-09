@@ -30,16 +30,23 @@ about:
 # photo: headshot.jpg
 
 # Companies shown under the hero numbers ("Experience at"); taken from the experience below.
-# Optional logo: a file under static/ (see static/logos/README.md). The animated row shows only companies with a logo.
+# Optional logo: a file under static/ (see static/logos/README.md); logo_bg sets the card colour for logos on a dark
+# background. The animated row shows only companies with a logo; line: false keeps a name out of the text line.
 companies:
   - {name: Scania Group, logo: logos/scania.svg}
+  - {name: MAN, logo: logos/man.png, line: false}
+  - {name: Volkswagen, logo: logos/volkswagen.png, logo_bg: "#2b2b29", line: false}
+  - {name: International, logo: logos/international.png, logo_bg: "#1b2a38", line: false}
   - {name: Volvo Cars, logo: logos/volvo.svg}
-  - {name: ECARX}
+  - {name: ECARX, logo: logos/ecarx.png, logo_bg: "#0c1216"}
   - {name: Hexagon, logo: logos/hexagon.svg}
   - {name: Play'n GO, logo: logos/playngo.png}
-  - {name: Roller Gaming}
+  - {name: Roller Gaming, logo: logos/rollergaming.png, logo_bg: "#000000"}
   - {name: ALTEN, logo: logos/alten.svg}
   - {name: Cyient, logo: logos/cyient.svg}
+  - {name: AXISCADES, logo: logos/axiscades.png, logo_bg: "#000000"}
+  - {name: Airbus, logo: logos/airbus.png, logo_bg: "#1f2d4b", line: false}
+  - {name: Bombardier, logo: logos/bombardier.png, line: false}
 
 # "What I do": each area links to the matching project filter (category keys from projects.yml).
 expertise:

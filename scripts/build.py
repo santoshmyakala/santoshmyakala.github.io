@@ -272,9 +272,9 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     ]
     stats_html = "".join(f'<li><b>{e(s["value"])}</b><span>{e(s["label"])}</span></li>' for s in stats)
     comps = [c if isinstance(c, dict) else {"name": c} for c in profile.get("companies", [])]
-    company_names = "".join(f"<li>{e(c['name'])}</li>" for c in comps)
+    company_names = "".join(f"<li>{e(c['name'])}</li>" for c in comps if c.get("line", True))
     with_logo = [c for c in comps if c.get("logo")]
-    companies = "".join(f'<li style="--i:{i}"><img src="{e(c["logo"])}" alt="{e(c["name"])}" loading="lazy"></li>'
+    companies = "".join(f'<li style="--i:{i}{";--bg:" + e(c["logo_bg"]) if c.get("logo_bg") else ""}"{" class=dark" if c.get("logo_bg") else ""}><img src="{e(c["logo"])}" alt="{e(c["name"])}" decoding="async"></li>'
                         for i, c in enumerate(with_logo))
     chips = '<button class="chip on" data-filter="all">All</button>' + "".join(
         f'<button class="chip" data-filter="{e(k)}" style="--c:{CAT_COLOURS.get(k, "#64748b")}">{e(v)} <small>{count[k]}</small></button>'
@@ -363,7 +363,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
   </section>
   <ul class="stats">{stats_html}</ul>
   {f'''<div class="companies"><div class="company-line"><p>Experience at</p><ul>{company_names}</ul></div>
-    {f'<ul class="logo-row">{companies}</ul>' if companies else ''}</div>''' if comps else ''}
+    {f'<p class="logo-cap">Employers, clients &amp; OEMs I\'ve worked with</p><div class="logo-track"><ul class="logo-row">{companies}</ul><ul class="logo-row" aria-hidden="true">{companies}</ul></div>' if companies else ''}</div>''' if comps else ''}
 </div>
 
 <div class="marquee" aria-label="Technologies I work with"><ul>{marquee}</ul><ul aria-hidden="true">{marquee}</ul></div>
