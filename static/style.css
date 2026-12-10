@@ -301,7 +301,7 @@ section { padding: 88px 0 8px; }
 .cards2 h3 { font-size: 1.05rem; } .cards2 ul { margin: 0; padding-left: 18px; font-size: .93rem; } .cards2 li { margin: 4px 0; } .cards2 li::marker { color: var(--accent); }
 
 /* where I've delivered */
-.places { margin-top: 56px; padding: 28px; border-radius: 24px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.places { margin-top: 8px; padding: 28px; border-radius: 24px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .places-head h3 { margin: 0 0 6px; font-size: 1.35rem; } .places-head p { margin: 0 0 14px; color: var(--muted); }
 .map svg { display: block; width: 100%; height: auto; overflow: visible; }
 .map .land { fill: none; stroke: var(--muted); stroke-opacity: .32; stroke-width: 6.5; stroke-linecap: round; }
@@ -482,6 +482,12 @@ section { padding: 88px 0 8px; }
   .nav nav a { padding: 6px 9px; }
 }
 @media (max-width: 960px) {
+  .nav { flex-wrap: wrap; justify-content: space-between; row-gap: 6px; padding-bottom: 0; }
+  .nav nav { order: 3; flex: 1 0 100%; gap: 4px; overflow-x: auto; white-space: nowrap; padding: 2px 0 10px; margin: 0 -8px; scrollbar-width: none; }
+  .nav nav::-webkit-scrollbar { display: none; }
+  html { scroll-padding-top: 116px; }
+}
+@media (max-width: 960px) {
   .card.feature { grid-template-columns: 1fr; grid-template-rows: auto; }
   .card.feature .diagram { grid-row: auto; min-height: 0; aspect-ratio: 16 / 10; border-right: 0; border-bottom: 1px solid var(--line); }
   .process li::after { display: none; }
@@ -513,9 +519,6 @@ section { padding: 88px 0 8px; }
   .term { transform: none; }
 }
 @media (max-width: 760px) {
-  .nav { flex-wrap: wrap; justify-content: space-between; row-gap: 6px; padding-bottom: 0; }
-  .nav nav { order: 3; flex: 1 0 100%; gap: 4px; overflow-x: auto; white-space: nowrap; padding: 2px 0 10px; margin: 0 -8px; scrollbar-width: none; }
-  .nav nav::-webkit-scrollbar { display: none; }
   @media (max-width: 350px) { .icon-btn { width: 32px; height: 32px; } .nav-actions .nav-cta { padding: 7px 10px; } }
   .nav nav a { color: var(--text); font-weight: 600; }
   html { scroll-padding-top: 116px; }

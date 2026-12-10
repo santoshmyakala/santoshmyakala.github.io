@@ -489,8 +489,7 @@ def places(profile: dict) -> str:
     team_cards = "".join(f'<li class="team"><b>{e(t["name"].split(" · ")[0])}</b><span>{e(t["name"].split(" · ")[1]) if " · " in t["name"] else "Remote teams"}</span></li>' for t in teams)
     n_cities = sum(len(v) for v in countries.values()) + sum(1 for c in worked if "·" in c[1]["name"])
     return f"""<div class="places reveal">
-    <div class="places-head"><h3>Where I've delivered</h3>
-      <p>On site in {len(countries)} countries and {n_cities} cities, and working day to day with teams in {e(_join([t["name"].split(" · ")[0] for t in teams]))}.</p></div>
+    <div class="places-head"><p>On site in {len(countries)} countries and {n_cities} cities, and working day to day with teams in {e(_join([t["name"].split(" · ")[0] for t in teams]))}.</p></div>
     <div class="map"><svg viewBox="0 0 {MAP["w"]} {MAP["h"]}" role="img" aria-label="World map of the cities I have worked in">
       <path class="land" d="{dots}"/>{"".join(arcs)}{"".join(pins)}<g class="labels">{"".join(labels)}</g></svg></div>
     <ul class="place-list">{cards}{team_cards}</ul>
@@ -580,7 +579,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
 <div class="progress" aria-hidden="true"></div>
 <header class="nav">
   <a class="brand" href="#top" aria-label="Back to top">SM</a>
-  <nav aria-label="Sections"><a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a></nav>
+  <nav aria-label="Sections"><a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#locations">Locations</a></nav>
   <div class="nav-actions">
     <a class="icon-btn" href="{e(gh)}" aria-label="GitHub">{brand("github")}</a>
     <a class="icon-btn" href="{e(li)}" aria-label="LinkedIn">{brand("linkedin")}</a>
@@ -637,7 +636,6 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
 <section id="experience">
   <div class="section-head reveal"><p class="kicker">05 · Experience</p><h2>Where I've built platforms</h2><p>Full history on <a href="{e(li)}">LinkedIn</a>.</p></div>
   <ol class="timeline">{exp}</ol>
-  {places(profile)}
 </section>
 
 <section id="skills">
@@ -653,6 +651,11 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
   </div>
 </section>
 
+<section id="locations">
+  <div class="section-head reveal"><p class="kicker">08 · Locations</p><h2>Where I've delivered</h2></div>
+  {places(profile)}
+</section>
+
 <section class="contact reveal" id="contact">
   <div class="contact-box">
     <h2>Let's build something reliable</h2>
@@ -666,7 +669,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
 <footer class="foot">
   <div class="foot-grid">
     <div><a class="brand" href="#top">SM</a><p class="foot-name">{e(profile["name"])}</p><p>{e(profile["headline"])}<br>{e(profile["location"])}</p></div>
-    <div><h4>Sections</h4><ul><li><a href="#expertise">Expertise</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li></ul></div>
+    <div><h4>Sections</h4><ul><li><a href="#expertise">Expertise</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li><li><a href="#locations">Locations</a></li></ul></div>
     <div><h4>Elsewhere</h4><ul><li><a href="{e(li)}">LinkedIn</a></li><li><a href="{e(gh)}">GitHub</a></li><li><a href="{e(gh)}/{USER}.github.io">Source of this site</a></li></ul></div>
   </div>
   <p class="foot-note">© {now.year} {e(profile["name"])} · Built from GitHub data on {built}, rebuilt daily · on GitHub since {since}</p>
