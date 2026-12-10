@@ -300,6 +300,29 @@ section { padding: 88px 0 8px; }
 .cards2 > div { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px; box-shadow: var(--shadow); }
 .cards2 h3 { font-size: 1.05rem; } .cards2 ul { margin: 0; padding-left: 18px; font-size: .93rem; } .cards2 li { margin: 4px 0; } .cards2 li::marker { color: var(--accent); }
 
+/* where I've delivered */
+.places { margin-top: 56px; padding: 28px; border-radius: 24px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.places-head h3 { margin: 0 0 6px; font-size: 1.35rem; } .places-head p { margin: 0 0 14px; color: var(--muted); }
+.map svg { display: block; width: 100%; height: auto; overflow: visible; }
+.map .land { fill: none; stroke: var(--muted); stroke-opacity: .32; stroke-width: 6.5; stroke-linecap: round; }
+.map .pin circle { fill: var(--accent); stroke: var(--bg); stroke-width: 2.5; }
+.map .pin.team circle { fill: var(--bg); stroke: var(--accent3); stroke-width: 3; }
+.map .pin .ping { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ping 2.6s ease-out var(--d, 0s) infinite; }
+.map .pin.team .ping { stroke: var(--accent3); }
+.map .arc { fill: none; stroke: var(--accent3); stroke-width: 2.5; stroke-dasharray: 8 10; stroke-linecap: round; opacity: .8; animation: arcflow 2.4s linear var(--d, 0s) infinite; }
+.map .labels text { font: 700 15px Inter, sans-serif; fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+@keyframes ping { 0% { scale: 1; opacity: .9; } 100% { scale: 3.2; opacity: 0; } }
+@keyframes arcflow { to { stroke-dashoffset: -36; } }
+.place-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.place-list li { display: grid; gap: 2px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); border-left: 4px solid var(--accent); }
+.place-list li.team { border-left: 4px dashed var(--accent3); }
+.place-list b { font-size: .95rem; } .place-list span { font-size: .85rem; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 14px 0 0; font-size: .85rem; color: var(--muted); }
+.legend .lg { width: 12px; height: 12px; border-radius: 50%; display: inline-block; } .legend .lg.on { background: var(--accent); }
+.legend .lg.tm { border: 2.5px solid var(--accent3); box-sizing: border-box; margin-left: 10px; }
+@media (max-width: 760px) { .places { padding: 18px 14px; } .map .labels { display: none; }
+  .map .pin circle { r: 13px; stroke-width: 4; } .map .pin .ping { r: 14px; stroke-width: 4; } .map .arc { stroke-width: 5; }
+  .place-list { grid-template-columns: 1fr 1fr; gap: 8px; } .place-list li { padding: 10px 12px; } }
 /* contact */
 .contact { padding-bottom: 72px; }
 .contact-box { position: relative; overflow: hidden; text-align: center; border-radius: 28px; padding: 64px 24px; color: #fff;

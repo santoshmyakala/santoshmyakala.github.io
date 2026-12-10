@@ -95,3 +95,17 @@ def test_contact_form_is_hidden_until_configured_and_never_leaks_an_address():
     for field in ('name="name"', 'name="email"', 'name="phone"', 'name="reason"', 'name="message"', 'name="_gotcha"'):
         assert field in html
     assert "@" not in html.replace('name="email"', "")
+
+
+def test_world_map_shows_every_location_from_the_profile():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build as b
+    profile = yaml.safe_load((ROOT / "content/profile.yml").read_text())
+    html = b.places(profile)
+    for g in profile["locations"]["worked"]:
+        assert g["country"] in html
+        for c in g["cities"]:
+            assert b.e(c["name"]) in html
+    for t in profile["locations"]["teams"]:
+        assert b.e(t["name"].split(" · ")[0]) in html
+    assert html.count('class="arc"') == len(profile["locations"]["teams"])

@@ -444,6 +444,60 @@ def contact_form(profile: dict) -> str:
   </form>'''
 
 
+MAP = {"lon0": -110.0, "lat1": 68.0, "scale": 6.0, "w": 1260, "h": 624}
+
+
+def _xy(lat: float, lon: float) -> tuple[float, float]:
+    return (lon - MAP["lon0"]) * MAP["scale"], (MAP["lat1"] - lat) * MAP["scale"]
+
+
+def _join(items: list) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def places(profile: dict) -> str:
+    """Dotted world map with pins where I worked on site and arcs to the teams I worked with remotely."""
+    loc = profile.get("locations")
+    if not loc:
+        return ""
+    dots = (ROOT / "content/worldmap.txt").read_text().strip()
+    worked = [(c["country"], city) for g in loc.get("worked", []) for c in [g] for city in g["cities"]]
+    teams = loc.get("teams", [])
+    hub = _xy(59.3, 17.9)
+    pins, arcs, labels = [], [], []
+    # labels to the left/right/up/down so the European cluster stays readable
+    nudge = {"Stockholm · Södertälje": (14, -10, "start"), "Gothenburg": (-14, -12, "end"), "Hamburg": (14, 5, "start"),
+             "Munich": (14, 10, "start"), "Toulouse": (-14, 6, "end"), "Pune": (-14, 0, "end"),
+             "Hyderabad": (14, -6, "start"), "Bangalore": (14, 12, "start"),
+             "UK": (-14, 2, "end"), "Italy": (12, 16, "start")}
+    for i, (_, c) in enumerate(worked):
+        x, y = _xy(c["lat"], c["lon"])
+        pins.append(f'<g class="pin" style="--d:{i * .35:.2f}s" transform="translate({x:.0f} {y:.0f})"><circle class="ping" r="7"/><circle r="6"/></g>')
+        dx, dy, anchor = nudge.get(c["name"], (14, 0, "start"))
+        labels.append(f'<text x="{x + dx:.0f}" y="{y + dy:.0f}" text-anchor="{anchor}">{e(c["name"])}</text>')
+    for i, t in enumerate(teams):
+        x, y = _xy(t["lat"], t["lon"])
+        mx, my = (hub[0] + x) / 2, min(hub[1], y) - max(30, ((hub[0] - x) ** 2 + (hub[1] - y) ** 2) ** .5 * .3)
+        arcs.append(f'<path class="arc" style="--d:{i * .8}s" d="M{hub[0]:.0f} {hub[1]:.0f}Q{mx:.0f} {my:.0f} {x:.0f} {y:.0f}"/>')
+        pins.append(f'<g class="pin team" transform="translate({x:.0f} {y:.0f})"><circle class="ping" r="7"/><circle r="6"/></g>')
+        dx, dy, anchor = nudge.get(t["name"], (14, 5, "start"))
+        labels.append(f'<text x="{x + dx:.0f}" y="{y + dy:.0f}" text-anchor="{anchor}">{e(t["name"])}</text>')
+    countries = {}
+    for country, c in worked:
+        countries.setdefault(country, []).append(c["name"])
+    cards = "".join(f'<li><b>{e(k)}</b><span>{e(" · ".join(v))}</span></li>' for k, v in countries.items())
+    team_cards = "".join(f'<li class="team"><b>{e(t["name"].split(" · ")[0])}</b><span>{e(t["name"].split(" · ")[1]) if " · " in t["name"] else "Remote teams"}</span></li>' for t in teams)
+    n_cities = sum(len(v) for v in countries.values()) + sum(1 for c in worked if "·" in c[1]["name"])
+    return f"""<div class="places reveal">
+    <div class="places-head"><h3>Where I've delivered</h3>
+      <p>On site in {len(countries)} countries and {n_cities} cities, and working day to day with teams in {e(_join([t["name"].split(" · ")[0] for t in teams]))}.</p></div>
+    <div class="map"><svg viewBox="0 0 {MAP["w"]} {MAP["h"]}" role="img" aria-label="World map of the cities I have worked in">
+      <path class="land" d="{dots}"/>{"".join(arcs)}{"".join(pins)}<g class="labels">{"".join(labels)}</g></svg></div>
+    <ul class="place-list">{cards}{team_cards}</ul>
+    <p class="legend"><span class="lg on"></span>Worked on site <span class="lg tm"></span>Worked with teams there</p>
+  </div>"""
+
+
 def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     now = dt.datetime.fromisoformat(data["fetched_at"].replace("Z", "+00:00"))
     cats = cfg["categories"]
@@ -583,6 +637,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
 <section id="experience">
   <div class="section-head reveal"><p class="kicker">05 · Experience</p><h2>Where I've built platforms</h2><p>Full history on <a href="{e(li)}">LinkedIn</a>.</p></div>
   <ol class="timeline">{exp}</ol>
+  {places(profile)}
 </section>
 
 <section id="skills">

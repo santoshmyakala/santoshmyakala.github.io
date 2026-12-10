@@ -130,6 +130,31 @@ experience:
     points:
       - GitLab CI/Jenkins pipelines, Azure deployments, Terraform, PostgreSQL data pipelines, automation
 
+# Where I have worked on site, and where the teams I worked with were. Coordinates are city centres.
+locations:
+  worked:
+    - country: Sweden
+      cities:
+        - {name: Stockholm · Södertälje, lat: 59.3, lon: 17.9}
+        - {name: Gothenburg, lat: 57.71, lon: 11.97}
+    - country: Germany
+      cities:
+        - {name: Hamburg, lat: 53.55, lon: 9.99}
+        - {name: Munich, lat: 48.14, lon: 11.58}
+    - country: France
+      cities:
+        - {name: Toulouse, lat: 43.6, lon: 1.44}
+    - country: India
+      cities:
+        - {name: Bangalore, lat: 12.97, lon: 77.59}
+        - {name: Pune, lat: 18.52, lon: 73.86}
+        - {name: Hyderabad, lat: 17.39, lon: 78.49}
+  teams:
+    - {name: "USA · Lisle, Illinois", lat: 41.8, lon: -88.07}
+    - {name: Brazil, lat: -15.8, lon: -47.9}
+    - {name: UK, lat: 53.0, lon: -1.8}
+    - {name: Italy, lat: 42.8, lon: 12.6}
+
 skills:
   Cloud: [AWS, Microsoft Azure, Microsoft Entra ID, Cloud networking, SSL/TLS]
   Platform & delivery: [Kubernetes, Helm, Argo CD / GitOps, Terraform, Ansible, GitLab CI/CD, GitHub Actions, Jenkins, Docker, DevContainers, JFrog Artifactory]
