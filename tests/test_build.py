@@ -106,6 +106,9 @@ def test_world_map_shows_every_location_from_the_profile():
         assert g["country"] in html
         for c in g["cities"]:
             assert b.e(c["name"]) in html
-    for t in profile["locations"]["teams"]:
-        assert b.e(t["name"].split(" · ")[0]) in html
+    for g in profile["locations"]["teams"]:
+        assert b.e(g["country"]) in html
+        for c in g["cities"]:
+            assert b.e(c["name"]) in html
+    # one arc per team country, drawn on whichever map shows it
     assert html.count('class="arc"') == len(profile["locations"]["teams"])

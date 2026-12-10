@@ -149,11 +149,41 @@ locations:
         - {name: Bangalore, lat: 12.97, lon: 77.59}
         - {name: Pune, lat: 18.52, lon: 73.86}
         - {name: Hyderabad, lat: 17.39, lon: 78.49}
+  # Teams I worked with day to day. A place named like its country is shown at country level.
   teams:
-    - {name: "USA · Lisle, Illinois", lat: 41.8, lon: -88.07}
-    - {name: Brazil, lat: -15.8, lon: -47.9}
-    - {name: UK, lat: 53.0, lon: -1.8}
-    - {name: Italy, lat: 42.8, lon: 12.6}
+    - country: USA
+      cities:
+        - {name: "Lisle, Illinois", lat: 41.8, lon: -88.07}
+        - {name: California, lat: 37.0, lon: -119.6}
+        - {name: Las Vegas, lat: 36.17, lon: -115.14}
+        - {name: Washington, lat: 47.4, lon: -120.5}
+    - country: Canada
+      cities:
+        - {name: Toronto, lat: 43.65, lon: -79.38}
+    - country: Brazil
+      cities: [{name: Brazil, lat: -15.8, lon: -47.9}]
+    - country: UK
+      cities:
+        - {name: London, lat: 51.51, lon: -0.13}
+        - {name: Birmingham, lat: 52.49, lon: -1.89}
+    - country: Ireland
+      cities: [{name: Dublin, lat: 53.35, lon: -6.26}]
+    - country: Belgium
+      cities: [{name: Belgium, lat: 50.6, lon: 4.6}]
+    - country: Spain
+      cities: [{name: Madrid, lat: 40.42, lon: -3.7}]
+    - country: Italy
+      cities: [{name: Italy, lat: 42.8, lon: 12.6}]
+    - country: Romania
+      cities: [{name: Romania, lat: 45.9, lon: 24.9}]
+    - country: Bulgaria
+      cities: [{name: Bulgaria, lat: 42.7, lon: 25.3}]
+    - country: China
+      cities: [{name: China, lat: 35.0, lon: 105.0}]
+    - country: Singapore
+      cities: [{name: Singapore, lat: 1.35, lon: 103.82}]
+    - country: Japan
+      cities: [{name: Japan, lat: 36.2, lon: 138.3}]
 
 skills:
   Cloud: [AWS, Microsoft Azure, Microsoft Entra ID, Cloud networking, SSL/TLS]

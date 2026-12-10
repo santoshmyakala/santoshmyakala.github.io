@@ -444,56 +444,93 @@ def contact_form(profile: dict) -> str:
   </form>'''
 
 
-MAP = {"lon0": -110.0, "lat1": 68.0, "scale": 6.0, "w": 1260, "h": 624}
+# Framings must match scripts/make_worldmap.py.
+MAPS = {
+    "world": {"lon0": -130.0, "lat1": 68.0, "sx": 4.5, "sy": 4.5, "w": 1260, "h": 486, "dots": "worldmap.txt"},
+    "europe": {"lon0": -11.0, "lat1": 62.0, "sx": 20.0, "sy": 30.0, "w": 840, "h": 750, "dots": "europemap.txt"},
+}
+EUROPE = (-11.0, 31.0, 37.0, 62.0)  # lon0, lon1, lat0, lat1
+HUB = (59.3, 17.9)  # Stockholm, where the arcs start
+# label offsets (dx, dy, anchor) so neighbouring pins stay readable
+NUDGE = {
+    "world": {"Pune": (-12, 4, "end"), "Hyderabad": (12, -4, "start"), "Bangalore": (12, 12, "start"),
+              "California": (0, 24, "middle"), "Las Vegas": (12, 5, "start"), "Washington": (12, -2, "start"),
+              "Lisle, Illinois": (-4, 24, "start"), "Toronto": (12, -4, "start"), "Japan": (-12, 5, "end")},
+    "europe": {"Gothenburg": (-16, 6, "end"), "Toulouse": (-16, 7, "end"), "Birmingham": (-16, 4, "end"),
+               "Dublin": (0, -20, "middle"), "Madrid": (-16, 7, "end"), "Bulgaria": (16, 10, "start")},
+}
 
 
-def _xy(lat: float, lon: float) -> tuple[float, float]:
-    return (lon - MAP["lon0"]) * MAP["scale"], (MAP["lat1"] - lat) * MAP["scale"]
+def _xy(m: dict, lat: float, lon: float) -> tuple[float, float]:
+    return (lon - m["lon0"]) * m["sx"], (m["lat1"] - lat) * m["sy"]
+
+
+def _in_europe(c: dict) -> bool:
+    return EUROPE[0] <= c["lon"] <= EUROPE[1] and EUROPE[2] <= c["lat"] <= EUROPE[3]
 
 
 def _join(items: list) -> str:
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
+def _map(kind: str, worked: list, teams: list, label) -> str:
+    """One dotted map: pins for on-site cities and team places, arcs from Stockholm to each team country."""
+    m = MAPS[kind]
+    dots = (ROOT / "content" / m["dots"]).read_text().strip()
+    hx, hy = _xy(m, *HUB)
+    pins, arcs, labels = [], [], []
+    for i, c in enumerate(worked):
+        x, y = _xy(m, c["lat"], c["lon"])
+        pins.append(f'<g class="pin" style="--d:{i * .35:.2f}s" transform="translate({x:.0f} {y:.0f})"><circle class="ping" r="7"/><circle r="6"/></g>')
+        if label(c):
+            dx, dy, anchor = NUDGE[kind].get(c["name"], (14, 6, "start"))
+            labels.append(f'<text x="{x + dx:.0f}" y="{y + dy:.0f}" text-anchor="{anchor}">{e(c["name"])}</text>')
+    for i, (first, c) in enumerate(teams):
+        x, y = _xy(m, c["lat"], c["lon"])
+        if first:
+            lift = max(30.0, ((hx - x) ** 2 + (hy - y) ** 2) ** .5 * .3)
+            arcs.append(f'<path class="arc" style="--d:{i * .4:.1f}s" d="M{hx:.0f} {hy:.0f}Q{(hx + x) / 2:.0f} {min(hy, y) - lift:.0f} {x:.0f} {y:.0f}"/>')
+        pins.append(f'<g class="pin team" transform="translate({x:.0f} {y:.0f})"><circle class="ping" r="7"/><circle r="6"/></g>')
+        if label(c):
+            dx, dy, anchor = NUDGE[kind].get(c["name"], (14, 6, "start"))
+            labels.append(f'<text x="{x + dx:.0f}" y="{y + dy:.0f}" text-anchor="{anchor}">{e(c["name"])}</text>')
+    extra = ""
+    if kind == "world":
+        x0, y0 = _xy(m, EUROPE[3], EUROPE[0])
+        x1, y1 = _xy(m, EUROPE[2], EUROPE[1])
+        extra = (f'<rect class="zoom" x="{x0:.0f}" y="{y0:.0f}" width="{x1 - x0:.0f}" height="{y1 - y0:.0f}" rx="10"/>'
+                 f'<text class="zoom-t" x="{x1 - 6:.0f}" y="{y1 + 18:.0f}" text-anchor="end">Europe close-up ↓</text>')
+    aria = "World map of where I have worked and the teams I worked with" if kind == "world" else "Close-up map of Europe"
+    return (f'<div class="map {kind}"><svg viewBox="0 0 {m["w"]} {m["h"]}" role="img" aria-label="{aria}">'
+            f'<path class="land" d="{dots}"/>{extra}{"".join(arcs)}{"".join(pins)}<g class="labels">{"".join(labels)}</g></svg></div>')
+
+
 def places(profile: dict) -> str:
-    """Dotted world map with pins where I worked on site and arcs to the teams I worked with remotely."""
+    """World map plus a Europe close-up: pins where I worked on site, arcs to the teams I worked with."""
     loc = profile.get("locations")
     if not loc:
         return ""
-    dots = (ROOT / "content/worldmap.txt").read_text().strip()
-    worked = [(c["country"], city) for g in loc.get("worked", []) for c in [g] for city in g["cities"]]
-    teams = loc.get("teams", [])
-    hub = _xy(59.3, 17.9)
-    pins, arcs, labels = [], [], []
-    # labels to the left/right/up/down so the European cluster stays readable
-    nudge = {"Stockholm · Södertälje": (14, -10, "start"), "Gothenburg": (-14, -12, "end"), "Hamburg": (14, 5, "start"),
-             "Munich": (14, 10, "start"), "Toulouse": (-14, 6, "end"), "Pune": (-14, 0, "end"),
-             "Hyderabad": (14, -6, "start"), "Bangalore": (14, 12, "start"),
-             "UK": (-14, 2, "end"), "Italy": (12, 16, "start")}
-    for i, (_, c) in enumerate(worked):
-        x, y = _xy(c["lat"], c["lon"])
-        pins.append(f'<g class="pin" style="--d:{i * .35:.2f}s" transform="translate({x:.0f} {y:.0f})"><circle class="ping" r="7"/><circle r="6"/></g>')
-        dx, dy, anchor = nudge.get(c["name"], (14, 0, "start"))
-        labels.append(f'<text x="{x + dx:.0f}" y="{y + dy:.0f}" text-anchor="{anchor}">{e(c["name"])}</text>')
-    for i, t in enumerate(teams):
-        x, y = _xy(t["lat"], t["lon"])
-        mx, my = (hub[0] + x) / 2, min(hub[1], y) - max(30, ((hub[0] - x) ** 2 + (hub[1] - y) ** 2) ** .5 * .3)
-        arcs.append(f'<path class="arc" style="--d:{i * .8}s" d="M{hub[0]:.0f} {hub[1]:.0f}Q{mx:.0f} {my:.0f} {x:.0f} {y:.0f}"/>')
-        pins.append(f'<g class="pin team" transform="translate({x:.0f} {y:.0f})"><circle class="ping" r="7"/><circle r="6"/></g>')
-        dx, dy, anchor = nudge.get(t["name"], (14, 5, "start"))
-        labels.append(f'<text x="{x + dx:.0f}" y="{y + dy:.0f}" text-anchor="{anchor}">{e(t["name"])}</text>')
-    countries = {}
-    for country, c in worked:
-        countries.setdefault(country, []).append(c["name"])
-    cards = "".join(f'<li><b>{e(k)}</b><span>{e(" · ".join(v))}</span></li>' for k, v in countries.items())
-    team_cards = "".join(f'<li class="team"><b>{e(t["name"].split(" · ")[0])}</b><span>{e(t["name"].split(" · ")[1]) if " · " in t["name"] else "Remote teams"}</span></li>' for t in teams)
-    n_cities = sum(len(v) for v in countries.values()) + sum(1 for c in worked if "·" in c[1]["name"])
+    worked = [c for g in loc.get("worked", []) for c in g["cities"]]
+    teams = [(i == 0, c) for g in loc.get("teams", []) for i, c in enumerate(g["cities"])]
+    world = _map("world", worked, [(f and not _in_europe(c), c) for f, c in teams], lambda c: not _in_europe(c))
+    europe = _map("europe", [c for c in worked if _in_europe(c)],
+                  [(f, c) for f, c in teams if _in_europe(c)], lambda c: True)
+
+    def card(g: dict, team: bool) -> str:
+        names = [c["name"] for c in g["cities"] if c["name"] != g["country"]]
+        detail = " · ".join(names) if names else "Remote teams"
+        return f'<li{" class=team" if team else ""}><b>{e(g["country"])}</b><span>{e(detail)}</span></li>'
+
+    cards = "".join(card(g, False) for g in loc.get("worked", [])) + "".join(card(g, True) for g in loc.get("teams", []))
+    n_countries = len(loc.get("worked", []))
+    n_cities = sum(len(c["name"].split(" · ")) for c in worked)
+    team_countries = [g["country"] for g in loc.get("teams", [])]
     return f"""<div class="places reveal">
-    <div class="places-head"><p>On site in {len(countries)} countries and {n_cities} cities, and working day to day with teams in {e(_join([t["name"].split(" · ")[0] for t in teams]))}.</p></div>
-    <div class="map"><svg viewBox="0 0 {MAP["w"]} {MAP["h"]}" role="img" aria-label="World map of the cities I have worked in">
-      <path class="land" d="{dots}"/>{"".join(arcs)}{"".join(pins)}<g class="labels">{"".join(labels)}</g></svg></div>
-    <ul class="place-list">{cards}{team_cards}</ul>
-    <p class="legend"><span class="lg on"></span>Worked on site <span class="lg tm"></span>Worked with teams there</p>
+    <div class="places-head"><p>On site in {n_countries} countries and {n_cities} cities, and working day to day with teams in
+      {len(team_countries)} more: {e(_join(team_countries))}.</p></div>
+    {world}
+    <div class="places-grid">{europe}<div><ul class="place-list">{cards}</ul>
+      <p class="legend"><span class="lg on"></span>Worked on site <span class="lg tm"></span>Worked with teams there</p></div></div>
   </div>"""
 
 
