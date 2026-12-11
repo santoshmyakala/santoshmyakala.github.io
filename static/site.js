@@ -30,6 +30,9 @@
     chip.addEventListener("click", function () {
       chips.forEach(function (c) { c.classList.toggle("on", c === chip); });
       var f = chip.dataset.filter;
+      var section = document.getElementById("projects");
+      if (section) section.classList.toggle("filtered", f !== "overview");
+      if (f === "overview") return;
       document.querySelectorAll(".card").forEach(function (card) {
         card.hidden = f !== "all" && card.dataset.cat !== f;
         if (!card.hidden) card.classList.add("in");
@@ -38,10 +41,14 @@
   });
 
   // "What I do" cards jump to the projects with that filter applied.
-  document.querySelectorAll(".area[data-goto]").forEach(function (a) {
+  document.querySelectorAll("[data-goto]").forEach(function (a) {
     a.addEventListener("click", function () {
       var chip = document.querySelector('.chip[data-filter="' + a.dataset.goto + '"]');
       if (chip) chip.click();
+      if (a.classList.contains("arch-go")) {
+        var bar = document.querySelector("#projects .chips"), nav = document.querySelector(".nav");
+        if (bar) window.scrollTo({ top: bar.getBoundingClientRect().top + window.scrollY - (nav ? nav.offsetHeight : 0) - 12, behavior: "smooth" });
+      }
     });
   });
 

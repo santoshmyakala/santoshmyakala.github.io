@@ -1,0 +1,72 @@
+# My reference architectures, shown by default in the Projects section ("My approach").
+# These describe how I design things in general; the projects behind each filter are the proof.
+# Keep tools to ones I actually use (see skills in profile.yml).
+
+- id: cicd
+  kicker: CI/CD architecture
+  title: One secure pipeline, three clouds
+  text: >-
+    Every change passes the same gates whatever the target: build once, scan, sign, and let GitOps
+    promote the exact same artifact to AWS, Azure or Google Cloud.
+  security: [Branch protection and reviews, OIDC to the cloud with no stored keys, Secret / SAST / dependency scans, Image scan and SBOM gate, Signed artifacts with provenance, Admission allows only signed images, Runtime alerts with Falco]
+  ai: [CI log triage that explains failures and whether a retry is worth it, Ops copilot that proposes fixes and waits for human approval, "Guardrails on every agent tool call: input checks, policy, sandbox, audit"]
+  goto: devsecops
+  goto_label: See the DevSecOps projects
+  stages:
+    - {name: Commit, text: "Trunk-based work with PR checks and protected branches", tools: [GitHub, GitLab]}
+    - {name: Build & test, text: "Reusable pipeline templates, cached builds, unit and integration tests", tools: [GitHub Actions, GitLab CI, Jenkins, Docker]}
+    - {name: Secure, text: "Secret, code, dependency and image scanning with an SBOM for every build", tools: [gitleaks, Semgrep, Trivy, SBOM]}
+    - {name: Sign & store, text: "Keyless signing and provenance on one immutable artifact", tools: [Sigstore / cosign, JFrog Artifactory]}
+    - {name: Deploy with GitOps, text: "Desired state in Git; admission only lets signed images run", tools: [Argo CD, Helm, Kyverno, OPA / Rego]}
+    - {name: Observe, text: "Deploy markers, SLOs and alerts feed the next change", tools: [Prometheus, Grafana, OpenTelemetry, Datadog]}
+  clouds_label: Same pipeline, per cloud
+  clouds:
+    AWS: [ECR, EKS, OIDC to IAM roles]
+    Azure: [ACR, AKS, Entra ID workload identity]
+    Google Cloud: [Artifact Registry, GKE, Workload Identity Federation]
+
+- id: platform
+  kicker: Platform architecture
+  title: An internal developer platform with golden paths
+  text: >-
+    Teams get a paved road from template to production. The platform team owns the guardrails and the
+    defaults, so delivery teams don't need tickets to ship.
+  security: [SSO and RBAC per team, Namespace isolation and network policy, Kyverno / OPA admission rules, Secrets kept out of Git, TLS everywhere with cert-manager, Audit logs for every change]
+  ai: [GPU scheduling with quotas through Kueue, Self-hosted LLM serving with vLLM and llama.cpp, Runbook agents with approval for risky actions, A guardrail layer in front of every agent]
+  goto: platform
+  goto_label: See the platform projects
+  stages:
+    - {name: Developers, text: "Start from a template or DevContainer with the right defaults", tools: [DevContainers, Git]}
+    - {name: Golden paths, text: "Service templates, reusable CI/CD and shared Helm charts", tools: [GitLab CI/CD, GitHub Actions, Helm]}
+    - {name: Platform as code, text: "Clusters, namespaces and policies declared in Git", tools: [Terraform, Argo CD / GitOps, kustomize]}
+    - {name: Kubernetes runtime, text: "Multi-tenant namespaces, quotas, network policy and admission control", tools: [Kubernetes, Kyverno, cert-manager]}
+    - {name: Shared services, text: "Logs, metrics, traces and dashboards for every team by default", tools: [Prometheus, Grafana, Loki, OpenTelemetry]}
+    - {name: Workloads, text: "Services, data jobs and GPU / LLM workloads on the same road", tools: [NVIDIA GPU Operator, Kueue, MLflow]}
+  clouds_label: Runs on
+  clouds:
+    AWS: [EKS]
+    Azure: [AKS]
+    Google Cloud: [GKE]
+
+- id: infra
+  kicker: Infrastructure architecture
+  title: Landing zones as code
+  text: >-
+    The same Terraform structure on every cloud: organisation, identity, a hub-and-spoke network and
+    guardrails first, workloads second.
+  security: [Least-privilege IAM and single sign-on, Policy as code with Azure Policy and OPA, Central firewall inspection, Private endpoints with no public data paths, Encryption at rest and TLS in transit, IaC scanned with Trivy before apply]
+  ai: [GPU node pools on Kubernetes and Slurm for HPC, NVIDIA GPU Operator with DCGM telemetry, Private LLM endpoints inside the network, "AI drafts and explains plans; humans approve the apply"]
+  goto: cloud
+  goto_label: See the cloud architecture projects
+  stages:
+    - {name: Modules & policy, text: "Versioned Terraform modules with policy checks before apply", tools: [Terraform, OPA / Rego, Trivy]}
+    - {name: Pipeline, text: "Plan on every PR, approved apply, no long-lived cloud keys", tools: [GitLab CI/CD, GitHub Actions]}
+    - {name: Organisation & identity, text: "Separate environments, single sign-on and least-privilege roles", tools: [IAM, Microsoft Entra ID]}
+    - {name: Hub-and-spoke network, text: "Central inspection, private endpoints and no public data paths", tools: [Cloud networking, SSL/TLS]}
+    - {name: Workload platforms, text: "Kubernetes, serverless and managed databases across zones", tools: [Kubernetes, Ansible]}
+    - {name: Operate, text: "Backups, disaster recovery, budgets and alerting from day one", tools: [Prometheus, Grafana, ELK]}
+  clouds_label: Same layout, per cloud
+  clouds:
+    AWS: [Organizations, Transit Gateway, Network Firewall, IAM Identity Center]
+    Azure: [Management groups, Hub VNet, Azure Firewall, Azure Policy]
+    Google Cloud: [Folders & projects, Shared VPC, Cloud Firewall, Organization Policy]

@@ -534,6 +534,39 @@ def places(profile: dict) -> str:
   </div>"""
 
 
+CLOUD_ICON = ('<svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4" '
+              'stroke-linejoin="round" d="M14 48h36a11 11 0 0 0 1-22 16 16 0 0 0-30-4 12 12 0 0 0-7 26z"/></svg>')
+
+
+def approach() -> str:
+    """The default 'My approach' view: CI/CD, platform and infrastructure reference architectures."""
+    f = ROOT / "content/approach.yml"
+    if not f.exists():
+        return ""
+    colours = {"cicd": CAT_COLOURS["devsecops"], "platform": CAT_COLOURS["platform"], "infra": CAT_COLOURS["cloud"]}
+    out = []
+    for a in yaml.safe_load(f.read_text()):
+        stages = "".join(
+            f'<li class="st" style="--i:{i}"><span class="st-n">{i + 1:02d}</span><b>{e(s["name"])}</b><p>{e(s["text"])}</p>'
+            f'<ul class="tl">{"".join(f"<li>{e(t)}</li>" for t in s.get("tools", []))}</ul></li>'
+            for i, s in enumerate(a["stages"]))
+        clouds = "".join(
+            f'<div class="cl">{CLOUD_ICON}<b>{e(name)}</b><span>{e(" · ".join(items))}</span></div>'
+            for name, items in a.get("clouds", {}).items())
+        rails = "".join(
+            f'<div class="rail {k}"><p>{icon(ic, 16)}{e(label)}</p><ul>{"".join(f"<li>{e(t)}</li>" for t in a[k])}</ul></div>'
+            for k, ic, label in (("security", "shield", "Security across every stage"), ("ai", "cpu", "AI across every stage"))
+            if a.get(k))
+        out.append(f"""<article class="arch reveal" id="arch-{e(a["id"])}" style="--c:{colours.get(a["id"], "#8b5cf6")}">
+      <header><p class="arch-k">{e(a["kicker"])}</p><h3>{e(a["title"])}</h3><p>{e(a["text"])}</p></header>
+      <ol class="flow">{stages}</ol>
+      {rails}
+      {f'<div class="clouds"><p>{e(a.get("clouds_label", "Per cloud"))}</p>{clouds}</div>' if clouds else ""}
+      <button class="arch-go" type="button" data-goto="{e(a["goto"])}">{e(a["goto_label"])} {icon("arrow-right", 16)}</button>
+    </article>""")
+    return f'<div class="arch-set">{"".join(out)}</div>'
+
+
 def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     now = dt.datetime.fromisoformat(data["fetched_at"].replace("Z", "+00:00"))
     cats = cfg["categories"]
@@ -553,7 +586,8 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     with_logo = [c for c in comps if c.get("logo")]
     companies = "".join(f'<li style="--i:{i}{";--bg:" + e(c["logo_bg"]) if c.get("logo_bg") else ""}"{" class=dark" if c.get("logo_bg") else ""}><img src="{e(c["logo"])}" alt="{e(c["name"])}" decoding="async"></li>'
                         for i, c in enumerate(with_logo))
-    chips = '<button class="chip on" data-filter="all">All</button>' + "".join(
+    chips = ('<button class="chip on" data-filter="overview">My approach</button>'
+             f'<button class="chip" data-filter="all">All <small>{len(shown)}</small></button>') + "".join(
         f'<button class="chip" data-filter="{e(k)}" style="--c:{CAT_COLOURS.get(k, "#64748b")}">{e(v)} <small>{count[k]}</small></button>'
         for k, v in cats.items() if count[k])
     cards = "".join(project_card(p, data["repos"][p["repo"]], cats, now, site, feature=(i == 0)) for i, p in enumerate(shown))
@@ -656,6 +690,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
   <div class="section-head reveal"><p class="kicker">02 · Projects</p><h2>Shipped &amp; Proven</h2>
   <p>Anyone can list skills; these are proof. Every project below has code, tests and a CI pipeline you can open. The status, languages and diagrams are pulled live from GitHub on every build.</p></div>
   <div class="chips" role="toolbar" aria-label="Filter projects">{chips}</div>
+  {approach()}
   <div class="grid">{cards}</div>
 </section>
 
