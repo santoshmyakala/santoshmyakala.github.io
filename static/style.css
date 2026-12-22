@@ -616,7 +616,7 @@ section { padding: 88px 0 8px; }
 .journey { margin: 0; padding: 22px 18px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
 .jsvg { display: block; width: 100%; height: auto; overflow: visible; font: 600 13px/1 Inter, system-ui, sans-serif; }
 .jsvg.tall { display: none; }
-@media (max-width: 760px) { .jsvg.wide { display: none; } .jsvg.tall { display: block; max-width: 400px; margin: 0 auto; } .journey { padding: 16px 8px 6px; } }
+@media (max-width: 760px) { .journey { padding: 10px 4px 4px; border-radius: 16px; } }
 .jsvg text { fill: var(--text); }
 .jsvg .ax { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
 .jsvg .axl { fill: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .04em; }

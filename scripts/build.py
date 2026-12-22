@@ -708,7 +708,7 @@ def journey() -> str:
     return f"""
 <section id="daytoday">
   <div class="section-head reveal"><p class="kicker">{e(j["kicker"])}</p><h2>{e(j["title"])}</h2><p>{e(j["text"])}</p></div>
-  <figure class="journey reveal" style="--n:{len(j["foundations"])}">{_journey_svg(j, True)}{_journey_svg(j, False)}
+  <figure class="journey reveal" style="--n:{len(j["foundations"])}">{_journey_svg(j, True)}
     <figcaption class="sr-only">Foundations: {e(", ".join(f["name"] for f in j["foundations"]))}.<ul>{lanes}</ul></figcaption></figure>
 </section>
 """
