@@ -53,6 +53,18 @@
   });
 
   // Reveal sections as they scroll into view.
+
+  // Day to day chart: the step-by-step runner starts when the chart scrolls into view; paused for reduced motion.
+  var jsvgs = document.querySelectorAll(".jsvg"), jfig = document.querySelector(".journey");
+  if (still) jsvgs.forEach(function (s) { if (s.pauseAnimations) { s.pauseAnimations(); s.setCurrentTime(0); } });
+  else if (jfig && "IntersectionObserver" in window) {
+    var jo = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      jsvgs.forEach(function (s) { if (s.setCurrentTime) s.setCurrentTime(0); });
+      jo.disconnect();
+    }, { threshold: 0.15 });
+    jo.observe(jfig);
+  }
   var reveals = document.querySelectorAll(".reveal");
   if (still || !("IntersectionObserver" in window)) {
     reveals.forEach(function (el) { el.classList.add("in"); });

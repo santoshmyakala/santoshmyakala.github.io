@@ -120,6 +120,7 @@ def test_day_to_day_chart_shows_every_foundation_and_lane():
     j = yaml.safe_load((ROOT / "content/journey.yml").read_text())
     html_ = build_mod.journey()
     for item in j["foundations"]:
-        assert html_.count(f">{build_mod.e(item)}</text>") == 2  # wide and phone layouts
+        assert html_.count(f">{build_mod.e(item['name'])}</text>") == 2
+        assert item["icon"] in build_mod.JICONS  # wide and phone layouts
     for lane in j["lanes"]:
         assert html_.count(f">{build_mod.e(lane['name'])}</text>") == 2

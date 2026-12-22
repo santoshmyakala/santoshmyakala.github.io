@@ -621,7 +621,7 @@ section { padding: 88px 0 8px; }
 .jsvg .ax { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
 .jsvg .axl { fill: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
 .jsvg .trunk { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
-.jsvg .jn circle { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+.jsvg .jn .jc { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
 .jsvg .hub circle { fill: var(--accent); }
 .jsvg .hub .hr { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
 .jsvg .hub path { fill: none; stroke: var(--accent-ink); stroke-width: 2.4; stroke-linecap: round; }
@@ -631,7 +631,7 @@ section { padding: 88px 0 8px; }
 .jsvg .jl .la { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .jsvg .jl .lt rect { fill: color-mix(in srgb, var(--c) 18%, var(--card)); stroke: color-mix(in srgb, var(--c) 55%, transparent); }
 .jsvg .jl .lt text { font-size: 12.5px; font-weight: 800; fill: color-mix(in srgb, var(--c) 70%, var(--text)); }
-.jsvg .ls circle { fill: var(--card); stroke: var(--c); stroke-width: 3; }
+.jsvg .ls .jc { fill: var(--card); stroke: var(--c); stroke-width: 3; }
 .jsvg .ls text { font-size: 11.5px; font-weight: 500; fill: var(--muted); }
 .jsvg .ls .sn { font-weight: 700; fill: var(--text); }
 .jsvg.tall .ls text { font-size: 11px; }
@@ -653,3 +653,12 @@ section { padding: 88px 0 8px; }
 @keyframes jpop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
 @keyframes jring { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.6); opacity: 0; } }
 @keyframes jflow { from { opacity: .9; stroke-dashoffset: 0; } to { opacity: .9; stroke-dashoffset: -18; } }
+.jsvg.wide { max-width: 860px; margin: 0 auto; font-size: 14px; }
+.jsvg .axx { fill: var(--text); font-size: 17px; font-weight: 800; letter-spacing: 0; }
+.jsvg.wide .axl:not(.axx) { font-size: 15px; fill: var(--text); font-weight: 800; }
+.jsvg .jn { color: var(--accent); }
+.jsvg .ls { color: var(--c); }
+.jsvg .jg { fill: var(--c, var(--accent)); pointer-events: none; }
+.jsvg .jr { fill: var(--c, var(--accent)); stroke: var(--card); stroke-width: 2; filter: drop-shadow(0 0 6px var(--c, var(--accent))); pointer-events: none; }
+.jsvg .hub .jg { fill: var(--accent); }
+.js .journey:not(.in) .jr { visibility: hidden; }

@@ -540,59 +540,137 @@ CLOUD_ICON = ('<svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true
 
 
 # ---------------------------------------------------------------------------- day to day
+# Small line icons for the Day to day chart (24x24, stroked): our own drawings, no vendor logos.
+JICONS = {
+    "terminal": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12 15h5"/>',
+    "code": '<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/>',
+    "branch": '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10M18 9c0 5-7 4-11 8"/>',
+    "container": '<path d="M3 8l9-4 9 4v8l-9 4-9-4z"/><path d="M3 8l9 4 9-4M12 12v8"/>',
+    "pipeline": '<circle cx="4.5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19.5" cy="12" r="2"/><path d="M6.5 12h3.5M14 12h3.5"/>',
+    "blocks": '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M17.5 14v7M14 17.5h7"/>',
+    "cloud": '<path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6.2 9 4.5 4.5 0 0 0 7 18z"/>',
+    "wheel": '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M12 4v5.6M12 14.4V20M4 12h5.6M14.4 12H20M6.3 6.3l4 4M13.7 13.7l4 4M17.7 6.3l-4 4M10.3 13.7l-4 4"/>',
+    "chart": '<path d="M3 20h18M5 16l4-5 4 3 6-8"/>',
+    "shield": '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    "template": '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+    "sync": '<path d="M20 12a8 8 0 0 1-14 5.3M4 12a8 8 0 0 1 14-5.3"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+    "cluster": '<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M11 7.2l-4.6 8.4M13 7.2l4.6 8.4M7.5 18h9"/>',
+    "cpu": '<rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>',
+    "clock": '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    "server": '<rect x="4" y="3" width="16" height="7" rx="1.5"/><rect x="4" y="14" width="16" height="7" rx="1.5"/><path d="M8 6.5h.01M8 17.5h.01"/>',
+    "flask": '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>',
+    "database": '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+    "zap": '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    "chat": '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    "lock": '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    "approve": '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 11l2 2 4-4"/>',
+    "bug": '<rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7V4M3 12h4M17 12h4M4 18l3-2M20 18l-3-2M4 7l3 2M20 7l-3 2"/>',
+    "activity": '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+    "robot": '<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M9 16.5h6"/><circle cx="12" cy="3" r="1"/>',
+}
+
+J_BEGIN, J_CYCLE, J_TRUNK, J_LANE0, J_LANE1 = 4.6, 9.0, 3.2, 3.4, 7.8  # seconds
+
+
+def _jicon(name: str, x: float, y: float, size: float) -> str:
+    k = size / 24
+    return (f'<g class="ji" transform="translate({x - size / 2:.1f} {y - size / 2:.1f}) scale({k:.3f})" fill="none" '
+            f'stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'
+            f'{JICONS.get(name, JICONS["code"])}</g>')
+
+
+def _jpulse(x: float, y: float, r: float, t: float) -> str:
+    """A glow ring that lights up when the runner reaches this step, once per cycle."""
+    a = max(t - .05, 0) / J_CYCLE
+    k = lambda v: f"{min(v, .999):.4f}"
+    times = f"0;{k(a)};{k(a + .015)};{k(a + .11)};1"
+    run = f'dur="{J_CYCLE}s" begin="{J_BEGIN}s" repeatCount="indefinite"'
+    return (f'<circle class="jg" cx="{x}" cy="{y}" r="{r}" opacity="0">'
+            f'<animate attributeName="opacity" values="0;0;.6;0;0" keyTimes="{times}" {run}/>'
+            f'<animate attributeName="r" values="{r};{r};{r};{r + 12};{r + 12}" keyTimes="{times}" {run}/></circle>')
+
+
+def _jrunner(d: str, t0: float, t1: float) -> str:
+    """A bright dot that travels the path between t0 and t1 seconds of each cycle."""
+    a, b = t0 / J_CYCLE, t1 / J_CYCLE
+    run = f'dur="{J_CYCLE}s" begin="{J_BEGIN}s" repeatCount="indefinite"'
+    return (f'<circle class="jr" r="6" opacity="0">'
+            f'<animateMotion path="{d}" keyPoints="0;0;1;1" keyTimes="0;{a:.4f};{b:.4f};1" calcMode="linear" {run}/>'
+            f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{a:.4f};{a + .005:.4f};{b:.4f};{b + .01:.4f};1" {run}/></circle>')
+
+
 def _journey_svg(j: dict, wide: bool) -> str:
     """One animated chart: foundations climb to a fork, then one lane per specialism."""
+    import math
     found, lanes = j["foundations"], j["lanes"]
     out = []
     if wide:
-        W, H = 1200, 640
-        pts = [(250 + i * 30, 600 - i * 30) for i in range(len(found))]
-        hub = (pts[-1][0] + 52, pts[-1][1] - 40)
-        ys = [70 + k * 115 for k in range(len(lanes))]
-        xs, x0, xend = (800, 950, 1100), 690, 1176
+        W, H, R, RS = 920, 1000, 14, 16
+        pts = [(100 + i * 22, 916 - i * 40) for i in range(len(found))]
+        hub = (pts[-1][0] + 54, pts[-1][1] - 56)
+        ys = [88 + k * 108 for k in range(len(lanes))]
+        xs, x0, xend = (585, 715, 840), 480, 898
         lane_d = [f"M{hub[0]},{hub[1]} C{hub[0] + 70},{hub[1]} {x0 - 70},{y} {x0},{y} H{xend}" for y in ys]
-        label = lambda x, y, t: f'<text x="{x - 14}" y="{y + 4}" text-anchor="end">{e(t)}</text>'
-        pill = lambda y: (x0 - 4, y - 40)
-        axes = (f'<path class="ax" d="M40,620 V24 M32,34 40,22 48,34 M40,620 H1188 M1176,612 1188,620 1176,628"/>'
-                f'<text class="axl" x="0" y="0" transform="translate(28 330) rotate(-90)" text-anchor="middle">Foundations, used every day</text>'
-                f'<text class="axl" x="1186" y="610" text-anchor="end">Where they lead today</text>')
+        pill = lambda y: (x0 + 4, y - 46)
+        axes = ('<path class="ax" d="M50,962 V30 M42,42 50,30 58,42 M50,962 H908 M896,954 908,962 896,970"/>'
+                '<text class="axl" transform="translate(34 800) rotate(-90)" text-anchor="middle">Learning path</text>'
+                '<text class="axl axx" x="900" y="944" text-anchor="end">The AI era</text>')
     else:
-        W = 380
-        ys = [56 + k * 118 for k in range(len(lanes))]
-        hub = (26, ys[-1] + 92)
-        pts = [(26, hub[1] + 44 + (len(found) - 1 - i) * 34) for i in range(len(found))]
-        H = pts[0][1] + 24
-        xs, x0, xend = (92, 202, 312), 60, 372
+        W, R, RS = 384, 13, 15
+        ys = [60 + k * 122 for k in range(len(lanes))]
+        hub = (46, ys[-1] + 96)
+        pts = [(46, hub[1] + 50 + (len(found) - 1 - i) * 40) for i in range(len(found))]
+        H = pts[0][1] + 60
+        xs, x0, xend = (110, 216, 320), 80, 376
         lane_d = [f"M{hub[0]},{hub[1]} V{y + 30} Q{hub[0]},{y} {hub[0] + 30},{y} H{xend}" for y in ys]
-        label = lambda x, y, t: f'<text x="{x + 16}" y="{y + 4}">{e(t)}</text>'
-        pill = lambda y: (44, y - 40)
-        axes = ""
+        pill = lambda y: (64, y - 46)
+        axes = (f'<path class="ax" d="M20,{H - 14} V14 M13,25 20,13 27,25 M20,{H - 14} H378 M367,{H - 21} 379,{H - 14} 367,{H - 7}"/>'
+                f'<text class="axl" transform="translate(13 {H - 150}) rotate(-90)" text-anchor="middle">Learning path</text>'
+                f'<text class="axl axx" x="376" y="{H - 24}" text-anchor="end">The AI era</text>')
+    label = lambda x, y, t: f'<text x="{x + R + 9}" y="{y + 5}">{e(t)}</text>'
+
     trunk = "M" + " L".join(f"{x},{y}" for x, y in pts) + f" L{hub[0]},{hub[1]}"
+    seg = [math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1)] + [math.dist(pts[-1], hub)]
+    total, acc, when = sum(seg), 0.0, []
+    for i in range(len(pts)):
+        when.append(J_TRUNK * acc / total)
+        if i < len(seg):
+            acc += seg[i]
     out.append(axes)
     out.append(f'<path class="trunk" pathLength="1" d="{trunk}"/>')
-    for i, ((x, y), t) in enumerate(zip(pts, found)):
-        out.append(f'<g class="jn" style="--i:{i}"><circle cx="{x}" cy="{y}" r="7"/>{label(x, y, t)}</g>')
+    for i, ((x, y), f) in enumerate(zip(pts, found)):
+        out.append(f'<g class="jn" style="--i:{i}">{_jpulse(x, y, R, when[i])}<circle class="jc" cx="{x}" cy="{y}" r="{R}"/>'
+                   f'{_jicon(f["icon"], x, y, R * 1.15)}{label(x, y, f["name"])}</g>')
+    out.append(_jrunner(trunk, 0, J_TRUNK))
     n = len(found)
     for k, (lane, y, d) in enumerate(zip(lanes, ys, lane_d)):
         px, py = pill(y)
         w = 24 + 7.6 * len(lane["name"])
+        if wide:
+            bend = math.dist(hub, (x0, y)) * 1.15
+        else:
+            bend = abs(hub[1] - y) + 20
+        span = bend + (xend - x0)
+        at = lambda x: J_LANE0 + (J_LANE1 - J_LANE0) * (bend + x - x0) / span
         steps = "".join(
-            f'<g class="ls" style="--s:{s_}"><circle cx="{x}" cy="{y}" r="8"/>'
-            f'<text x="{x}" y="{y + 26}" text-anchor="middle"><tspan class="sn">{e(a)}</tspan>'
+            f'<g class="ls" style="--s:{s_}">{_jpulse(x, y, RS, at(x))}<circle class="jc" cx="{x}" cy="{y}" r="{RS}"/>'
+            f'{_jicon(ic, x, y, RS * 1.15)}'
+            f'<text x="{x}" y="{y + RS + 17}" text-anchor="middle"><tspan class="sn">{e(a)}</tspan>'
             f'<tspan x="{x}" dy="15">{e(b)}</tspan></text></g>'
-            for s_, (x, (a, b)) in enumerate(zip(xs, lane["steps"])))
+            for s_, (x, (a, b, ic)) in enumerate(zip(xs, lane["steps"])))
         out.append(
             f'<g class="jl" style="--c:{e(lane["colour"])};--l:{k}">'
             f'<path class="lp" pathLength="1" d="{d}"/><path class="lf" d="{d}"/>'
             f'<path class="la" d="M{xend - 10},{y - 6} {xend},{y} {xend - 10},{y + 6}"/>'
             f'<g class="lt"><rect x="{px}" y="{py}" width="{w:.0f}" height="24" rx="12"/>'
-            f'<text x="{px + 12}" y="{py + 16}">{e(lane["name"])}</text></g>{steps}</g>')
+            f'<text x="{px + 12}" y="{py + 16}">{e(lane["name"])}</text></g>{steps}'
+            f'{_jrunner(d, J_LANE0, J_LANE1)}</g>')
     hx, hy = hub
-    hub_label = (f'<text class="hl" x="{hx - 26}" y="{hy - 26}" text-anchor="end">{e(j["hub"])}</text>' if wide
-                 else f'<text class="hl" x="{hx + 24}" y="{hy + 5}">{e(j["hub"])}</text>')
-    out.append(f'<g class="hub" style="--n:{n}"><circle class="hr" cx="{hx}" cy="{hy}" r="16"/>'
-               f'<circle cx="{hx}" cy="{hy}" r="16"/><path d="M{hx},{hy + 8} V{hy} M{hx},{hy} {hx - 6},{hy - 7} '
-               f'M{hx},{hy} {hx + 6},{hy - 7}"/>{hub_label}</g>')
+    hub_label = (f'<text class="hl" x="{hx - 28}" y="{hy + 5}" text-anchor="end">{e(j["hub"])}</text>' if wide
+                 else f'<text class="hl" x="{hx + 26}" y="{hy + 5}">{e(j["hub"])}</text>')
+    out.append(f'<g class="hub" style="--n:{n}">{_jpulse(hx, hy, 18, J_TRUNK)}<circle class="hr" cx="{hx}" cy="{hy}" r="18"/>'
+               f'<circle cx="{hx}" cy="{hy}" r="18"/><path d="M{hx},{hy + 9} V{hy} M{hx},{hy} {hx - 7},{hy - 8} '
+               f'M{hx},{hy} {hx + 7},{hy - 8}"/>{hub_label}</g>')
     kind = "wide" if wide else "tall"
     return (f'<svg class="jsvg {kind}" viewBox="0 0 {W} {H}" role="img" aria-label="{e(j["title"])}">'
             + "".join(out) + "</svg>")
@@ -603,13 +681,13 @@ def journey() -> str:
     if not path.exists():
         return ""
     j = yaml.safe_load(path.read_text())
-    lanes = "".join(f'<li><b>{e(l["name"])}</b>: ' + ", ".join(f"{e(a)} ({e(b)})" for a, b in l["steps"]) + "</li>"
+    lanes = "".join(f'<li><b>{e(l["name"])}</b>: ' + ", ".join(f"{e(st[0])} ({e(st[1])})" for st in l["steps"]) + "</li>"
                     for l in j["lanes"])
     return f"""
 <section id="daytoday">
   <div class="section-head reveal"><p class="kicker">{e(j["kicker"])}</p><h2>{e(j["title"])}</h2><p>{e(j["text"])}</p></div>
   <figure class="journey reveal" style="--n:{len(j["foundations"])}">{_journey_svg(j, True)}{_journey_svg(j, False)}
-    <figcaption class="sr-only">Foundations: {e(", ".join(j["foundations"]))}.<ul>{lanes}</ul></figcaption></figure>
+    <figcaption class="sr-only">Foundations: {e(", ".join(f["name"] for f in j["foundations"]))}.<ul>{lanes}</ul></figcaption></figure>
 </section>
 """
 
