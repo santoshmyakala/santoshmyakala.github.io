@@ -613,7 +613,7 @@ def _journey_svg(j: dict, wide: bool) -> str:
         lane_d = [f"M{hub[0]},{hub[1]} C{hub[0] + 70},{hub[1]} {x0 - 70},{y} {x0},{y} H{xend}" for y in ys]
         pill = lambda y: (x0 + 4, y - 46)
         axes = ('<path class="ax" d="M50,962 V30 M42,42 50,30 58,42 M50,962 H908 M896,954 908,962 896,970"/>'
-                '<text class="axl" transform="translate(34 800) rotate(-90)" text-anchor="middle">Learning path</text>'
+                '<text class="axl axx" transform="translate(34 800) rotate(-90)" text-anchor="middle">Learning path</text>'
                 '<text class="axl axx" x="900" y="944" text-anchor="end">The AI era</text>')
     else:
         W, R, RS = 384, 13, 15
@@ -625,7 +625,7 @@ def _journey_svg(j: dict, wide: bool) -> str:
         lane_d = [f"M{hub[0]},{hub[1]} V{y + 30} Q{hub[0]},{y} {hub[0] + 30},{y} H{xend}" for y in ys]
         pill = lambda y: (64, y - 46)
         axes = (f'<path class="ax" d="M20,{H - 14} V14 M13,25 20,13 27,25 M20,{H - 14} H378 M367,{H - 21} 379,{H - 14} 367,{H - 7}"/>'
-                f'<text class="axl" transform="translate(13 {H - 150}) rotate(-90)" text-anchor="middle">Learning path</text>'
+                f'<text class="axl axx" transform="translate(13 {H - 150}) rotate(-90)" text-anchor="middle">Learning path</text>'
                 f'<text class="axl axx" x="376" y="{H - 24}" text-anchor="end">The AI era</text>')
     label = lambda x, y, t: f'<text x="{x + R + 9}" y="{y + 5}">{e(t)}</text>'
 
