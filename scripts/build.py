@@ -630,14 +630,14 @@ def _journey_svg(j: dict, wide: bool) -> str:
                 '<text class="axl axx" transform="translate(34 800) rotate(-90)" text-anchor="middle">Learning path</text>'
                 '<text class="axl axx" x="900" y="944" text-anchor="end">The AI era</text>')
     else:
-        W, R, RS = 384, 13, 15
-        ys = [60 + k * 122 for k in range(len(lanes))]
-        hub = (46, ys[-1] + 96)
-        pts = [(46, hub[1] + 50 + (len(found) - 1 - i) * 40) for i in range(len(found))]
-        H = pts[0][1] + 60
+        W, R, RS = 384, 11, 13
+        ys = [58 + k * 108 for k in range(len(lanes))]
+        hub = (46, ys[-1] + 82)
+        pts = [(46, hub[1] + 44 + (len(found) - 1 - i) * 32) for i in range(len(found))]
+        H = pts[0][1] + 52
         xs, x0, xend = (110, 216, 320), 80, 376
         lane_d = [f"M{hub[0]},{hub[1]} V{y + 30} Q{hub[0]},{y} {hub[0] + 30},{y} H{xend}" for y in ys]
-        pill = lambda y: (64, y - 46)
+        pill = lambda y: (64, y - 42)
         axes = (f'<path class="ax" d="M20,{H - 14} V14 M13,25 20,13 27,25 M20,{H - 14} H378 M367,{H - 21} 379,{H - 14} 367,{H - 7}"/>'
                 f'<text class="axl axx" transform="translate(13 {H - 150}) rotate(-90)" text-anchor="middle">Learning path</text>'
                 f'<text class="axl axx" x="376" y="{H - 24}" text-anchor="end">The AI era</text>')
@@ -689,7 +689,7 @@ def _journey_svg(j: dict, wide: bool) -> str:
             f'{_jrunner(d, J_LANE0, J_LANE1)}</g>')
     hx, hy = hub
     hub_label = (f'<text class="hl" x="{hx - 28}" y="{hy + 5}" text-anchor="end">{e(j["hub"])}</text>' if wide
-                 else f'<text class="hl" x="{hx + 26}" y="{hy + 5}">{e(j["hub"])}</text>')
+                 else f'<text class="hl" x="{hx + 32}" y="{hy + 5}">{e(j["hub"])}</text>')
     out.append(f'<g class="hub" style="--n:{n}">{_jpulse(hx, hy, 18, J_TRUNK)}<circle class="hr" cx="{hx}" cy="{hy}" r="18"/>'
                f'<circle cx="{hx}" cy="{hy}" r="18"/><path d="M{hx},{hy + 9} V{hy} M{hx},{hy} {hx - 7},{hy - 8} '
                f'M{hx},{hy} {hx + 7},{hy - 8}"/>{hub_label}</g>')
