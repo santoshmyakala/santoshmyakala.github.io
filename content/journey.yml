@@ -1,0 +1,49 @@
+# "Day to day": the everyday DevOps foundations (bottom to top), then the lanes they lead into.
+# Only tools that profile.yml or the public repositories already show.
+kicker: 04 · Day to day
+title: From everyday DevOps to AI-era platforms
+text: >-
+  The foundations I work with every day, from the bottom up, and the five lanes they now lead into.
+hub: Where it leads
+foundations:
+  - Linux & networking
+  - Bash & Python
+  - Git · GitLab · GitHub
+  - Docker & DevContainers
+  - CI/CD pipelines
+  - Terraform & Ansible
+  - AWS & Azure
+  - Kubernetes & Helm
+  - Observability
+  - DevSecOps
+lanes:
+  - name: Platform engineering
+    colour: "#0ea5e9"
+    steps:
+      - [Golden paths, templates & CI/CD]
+      - [GitOps, Argo CD]
+      - [Multi-tenant clusters, Kyverno · OPA]
+  - name: AI infrastructure
+    colour: "#f59e0b"
+    steps:
+      - [GPU nodes, NVIDIA GPU Operator]
+      - [GPU scheduling, Kueue]
+      - [HPC batch, Slurm]
+  - name: MLOps
+    colour: "#10b981"
+    steps:
+      - [Experiment tracking, MLflow]
+      - [Data versioning, DVC]
+      - [Model serving, FastAPI]
+  - name: LLM platform & guardrails
+    colour: "#8b5cf6"
+    steps:
+      - [Self-hosted LLMs, vLLM · llama.cpp]
+      - [Agent guardrails, policy · audit]
+      - [Human approval, for risky actions]
+  - name: AIOps
+    colour: "#ec4899"
+    steps:
+      - [CI failure triage, "fail reason · retry?"]
+      - [Signals, OTel · Prometheus]
+      - [Runbook agents, human in the loop]

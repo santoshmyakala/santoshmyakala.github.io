@@ -538,6 +538,81 @@ CLOUD_ICON = ('<svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true
               'stroke-linejoin="round" d="M14 48h36a11 11 0 0 0 1-22 16 16 0 0 0-30-4 12 12 0 0 0-7 26z"/></svg>')
 
 
+
+# ---------------------------------------------------------------------------- day to day
+def _journey_svg(j: dict, wide: bool) -> str:
+    """One animated chart: foundations climb to a fork, then one lane per specialism."""
+    found, lanes = j["foundations"], j["lanes"]
+    out = []
+    if wide:
+        W, H = 1200, 640
+        pts = [(250 + i * 30, 600 - i * 30) for i in range(len(found))]
+        hub = (pts[-1][0] + 52, pts[-1][1] - 40)
+        ys = [70 + k * 115 for k in range(len(lanes))]
+        xs, x0, xend = (800, 950, 1100), 690, 1176
+        lane_d = [f"M{hub[0]},{hub[1]} C{hub[0] + 70},{hub[1]} {x0 - 70},{y} {x0},{y} H{xend}" for y in ys]
+        label = lambda x, y, t: f'<text x="{x - 14}" y="{y + 4}" text-anchor="end">{e(t)}</text>'
+        pill = lambda y: (x0 - 4, y - 40)
+        axes = (f'<path class="ax" d="M40,620 V24 M32,34 40,22 48,34 M40,620 H1188 M1176,612 1188,620 1176,628"/>'
+                f'<text class="axl" x="0" y="0" transform="translate(28 330) rotate(-90)" text-anchor="middle">Foundations, used every day</text>'
+                f'<text class="axl" x="1186" y="610" text-anchor="end">Where they lead today</text>')
+    else:
+        W = 380
+        ys = [56 + k * 118 for k in range(len(lanes))]
+        hub = (26, ys[-1] + 92)
+        pts = [(26, hub[1] + 44 + (len(found) - 1 - i) * 34) for i in range(len(found))]
+        H = pts[0][1] + 24
+        xs, x0, xend = (92, 202, 312), 60, 372
+        lane_d = [f"M{hub[0]},{hub[1]} V{y + 30} Q{hub[0]},{y} {hub[0] + 30},{y} H{xend}" for y in ys]
+        label = lambda x, y, t: f'<text x="{x + 16}" y="{y + 4}">{e(t)}</text>'
+        pill = lambda y: (44, y - 40)
+        axes = ""
+    trunk = "M" + " L".join(f"{x},{y}" for x, y in pts) + f" L{hub[0]},{hub[1]}"
+    out.append(axes)
+    out.append(f'<path class="trunk" pathLength="1" d="{trunk}"/>')
+    for i, ((x, y), t) in enumerate(zip(pts, found)):
+        out.append(f'<g class="jn" style="--i:{i}"><circle cx="{x}" cy="{y}" r="7"/>{label(x, y, t)}</g>')
+    n = len(found)
+    for k, (lane, y, d) in enumerate(zip(lanes, ys, lane_d)):
+        px, py = pill(y)
+        w = 24 + 7.6 * len(lane["name"])
+        steps = "".join(
+            f'<g class="ls" style="--s:{s_}"><circle cx="{x}" cy="{y}" r="8"/>'
+            f'<text x="{x}" y="{y + 26}" text-anchor="middle"><tspan class="sn">{e(a)}</tspan>'
+            f'<tspan x="{x}" dy="15">{e(b)}</tspan></text></g>'
+            for s_, (x, (a, b)) in enumerate(zip(xs, lane["steps"])))
+        out.append(
+            f'<g class="jl" style="--c:{e(lane["colour"])};--l:{k}">'
+            f'<path class="lp" pathLength="1" d="{d}"/><path class="lf" d="{d}"/>'
+            f'<path class="la" d="M{xend - 10},{y - 6} {xend},{y} {xend - 10},{y + 6}"/>'
+            f'<g class="lt"><rect x="{px}" y="{py}" width="{w:.0f}" height="24" rx="12"/>'
+            f'<text x="{px + 12}" y="{py + 16}">{e(lane["name"])}</text></g>{steps}</g>')
+    hx, hy = hub
+    hub_label = (f'<text class="hl" x="{hx - 26}" y="{hy - 26}" text-anchor="end">{e(j["hub"])}</text>' if wide
+                 else f'<text class="hl" x="{hx + 24}" y="{hy + 5}">{e(j["hub"])}</text>')
+    out.append(f'<g class="hub" style="--n:{n}"><circle class="hr" cx="{hx}" cy="{hy}" r="16"/>'
+               f'<circle cx="{hx}" cy="{hy}" r="16"/><path d="M{hx},{hy + 8} V{hy} M{hx},{hy} {hx - 6},{hy - 7} '
+               f'M{hx},{hy} {hx + 6},{hy - 7}"/>{hub_label}</g>')
+    kind = "wide" if wide else "tall"
+    return (f'<svg class="jsvg {kind}" viewBox="0 0 {W} {H}" role="img" aria-label="{e(j["title"])}">'
+            + "".join(out) + "</svg>")
+
+
+def journey() -> str:
+    path = ROOT / "content/journey.yml"
+    if not path.exists():
+        return ""
+    j = yaml.safe_load(path.read_text())
+    lanes = "".join(f'<li><b>{e(l["name"])}</b>: ' + ", ".join(f"{e(a)} ({e(b)})" for a, b in l["steps"]) + "</li>"
+                    for l in j["lanes"])
+    return f"""
+<section id="daytoday">
+  <div class="section-head reveal"><p class="kicker">{e(j["kicker"])}</p><h2>{e(j["title"])}</h2><p>{e(j["text"])}</p></div>
+  <figure class="journey reveal" style="--n:{len(j["foundations"])}">{_journey_svg(j, True)}{_journey_svg(j, False)}
+    <figcaption class="sr-only">Foundations: {e(", ".join(j["foundations"]))}.<ul>{lanes}</ul></figcaption></figure>
+</section>
+"""
+
 def approach() -> str:
     """The default 'My approach' view: CI/CD, platform and infrastructure reference architectures."""
     f = ROOT / "content/approach.yml"
@@ -700,23 +775,24 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
   <ol class="process">{process}</ol>
 </section>
 
+{journey()}
 <section id="languages">
-  <div class="section-head reveal"><p class="kicker">04 · Code</p><h2>What the code is written in</h2><p>Bytes of code across my {data["user"]["public_repos"]} public repositories, from the GitHub API.</p></div>
+  <div class="section-head reveal"><p class="kicker">05 · Code</p><h2>What the code is written in</h2><p>Bytes of code across my {data["user"]["public_repos"]} public repositories, from the GitHub API.</p></div>
   <div class="reveal">{lang_bar(data["languages"])}</div>
 </section>
 
 <section id="experience">
-  <div class="section-head reveal"><p class="kicker">05 · Experience</p><h2>Where I've built platforms</h2><p>Full history on <a href="{e(li)}">LinkedIn</a>.</p></div>
+  <div class="section-head reveal"><p class="kicker">06 · Experience</p><h2>Where I've built platforms</h2><p>Full history on <a href="{e(li)}">LinkedIn</a>.</p></div>
   <ol class="timeline">{exp}</ol>
 </section>
 
 <section id="skills">
-  <div class="section-head reveal"><p class="kicker">06 · Skills</p><h2>The toolbox</h2></div>
+  <div class="section-head reveal"><p class="kicker">07 · Skills</p><h2>The toolbox</h2></div>
   <div class="skills">{skills}</div>
 </section>
 
 <section id="about" class="about">
-  <div class="reveal"><p class="kicker">07 · About</p><h2>About me</h2><p class="pill"><span class="dot"></span>Open to {e(profile["open_to"])}</p>{about}</div>
+  <div class="reveal"><p class="kicker">08 · About</p><h2>About me</h2><p class="pill"><span class="dot"></span>Open to {e(profile["open_to"])}</p>{about}</div>
   <div class="cards2">
     <div class="reveal"><h3>Certifications</h3><ul>{certs}</ul></div>
     <div class="reveal"><h3>Education</h3><ul>{edu}</ul></div>
@@ -724,7 +800,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
 </section>
 
 <section id="locations">
-  <div class="section-head reveal"><p class="kicker">08 · Locations</p><h2>Where I've delivered</h2></div>
+  <div class="section-head reveal"><p class="kicker">09 · Locations</p><h2>Where I've delivered</h2></div>
   {places(profile)}
 </section>
 

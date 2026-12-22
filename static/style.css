@@ -610,3 +610,46 @@ section { padding: 88px 0 8px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js .term-body > p, .js .term-body li { opacity: 1; }
 }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---- Day to day: foundations climbing into the lanes they lead to ---- */
+.journey { margin: 0; padding: 22px 18px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); }
+.jsvg { display: block; width: 100%; height: auto; overflow: visible; font: 600 13px/1 Inter, system-ui, sans-serif; }
+.jsvg.tall { display: none; }
+@media (max-width: 760px) { .jsvg.wide { display: none; } .jsvg.tall { display: block; max-width: 440px; margin: 0 auto; } .journey { padding: 16px 8px 6px; } }
+.jsvg text { fill: var(--text); }
+.jsvg .ax { fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+.jsvg .axl { fill: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .04em; }
+.jsvg .trunk { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: .55; }
+.jsvg .jn circle { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+.jsvg .hub circle { fill: var(--accent); }
+.jsvg .hub .hr { fill: none; stroke: var(--accent); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
+.jsvg .hub path { fill: none; stroke: var(--accent-ink); stroke-width: 2.4; stroke-linecap: round; }
+.jsvg .hl { font-size: 15px; font-weight: 800; }
+.jsvg .jl .lp { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; }
+.jsvg .jl .lf { fill: none; stroke: var(--card); stroke-width: 1.6; stroke-dasharray: 3 15; opacity: 0; }
+.jsvg .jl .la { fill: none; stroke: var(--c); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.jsvg .jl .lt rect { fill: color-mix(in srgb, var(--c) 18%, var(--card)); stroke: color-mix(in srgb, var(--c) 55%, transparent); }
+.jsvg .jl .lt text { font-size: 12.5px; font-weight: 800; fill: color-mix(in srgb, var(--c) 70%, var(--text)); }
+.jsvg .ls circle { fill: var(--card); stroke: var(--c); stroke-width: 3; }
+.jsvg .ls text { font-size: 11.5px; font-weight: 500; fill: var(--muted); }
+.jsvg .ls .sn { font-weight: 700; fill: var(--text); }
+.jsvg.tall .ls text { font-size: 11px; }
+.jsvg :is(.jn, .hub, .ls, .la, .lt) { transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .journey .trunk, .js .journey .jl .lp { stroke-dasharray: 1; }
+  .js .journey:not(.in) :is(.jn, .hub, .ls, .la, .lt) { opacity: 0; }
+  .js .journey:not(.in) :is(.trunk, .lp) { stroke-dashoffset: 1; }
+  .js .journey.in .trunk { animation: jdraw 2.2s ease-out both; }
+  .js .journey.in .jn { animation: jpop .5s calc(.15s + var(--i) * .2s) both; }
+  .js .journey.in .hub { animation: jpop .6s calc(.3s + var(--n) * .2s) both; }
+  .js .journey.in .hub .hr { animation: jring 2.4s 3s ease-out infinite; }
+  .js .journey.in .jl .lp { animation: jdraw 1.3s calc(2.6s + var(--l) * .22s) ease-out both; }
+  .js .journey.in .jl .la, .js .journey.in .jl .lt { animation: jpop .5s calc(3.2s + var(--l) * .22s) both; }
+  .js .journey.in .ls { animation: jpop .45s calc(3.3s + var(--l) * .22s + var(--s) * .25s) both; }
+  .js .journey.in .jl .lf { animation: jflow 1.4s calc(4.6s + var(--l) * .2s) linear infinite; }
+}
+@keyframes jdraw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes jpop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@keyframes jring { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(2.6); opacity: 0; } }
+@keyframes jflow { from { opacity: .9; stroke-dashoffset: 0; } to { opacity: .9; stroke-dashoffset: -18; } }

@@ -112,3 +112,14 @@ def test_world_map_shows_every_location_from_the_profile():
             assert b.e(c["name"]) in html
     # one arc per team country, drawn on whichever map shows it
     assert html.count('class="arc"') == len(profile["locations"]["teams"])
+
+
+def test_day_to_day_chart_shows_every_foundation_and_lane():
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build as build_mod
+    j = yaml.safe_load((ROOT / "content/journey.yml").read_text())
+    html_ = build_mod.journey()
+    for item in j["foundations"]:
+        assert html_.count(f">{build_mod.e(item)}</text>") == 2  # wide and phone layouts
+    for lane in j["lanes"]:
+        assert html_.count(f">{build_mod.e(lane['name'])}</text>") == 2
