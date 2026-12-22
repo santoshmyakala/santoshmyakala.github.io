@@ -1,41 +1,43 @@
 # "Day to day": the everyday DevOps foundations (bottom to top), then the lanes they lead into.
 # Only tools that profile.yml or the public repositories already show.
-# Icons are the site's own line drawings (JICONS in scripts/build.py), not vendor logos.
+# icon: the site's own line drawing (JICONS in scripts/build.py).
+# logos / 4th step field: real tool logos from content/brand-icons.json (Simple Icons, CC0).
+# AWS and Azure keep the plain cloud icon: their logos are not in Simple Icons.
 kicker: 04 · Day to day
 title: From everyday DevOps to AI-era platforms
 text: >-
   The foundations I work with every day, from the bottom up, and the five lanes they now lead into.
 hub: Where it leads
 foundations:
-  - {name: Linux & networking, icon: terminal}
-  - {name: Bash & Python, icon: code}
-  - {name: Git · GitLab · GitHub, icon: branch}
-  - {name: Docker & DevContainers, icon: container}
-  - {name: CI/CD pipelines, icon: pipeline}
-  - {name: Terraform & Ansible, icon: blocks}
+  - {name: Linux & networking, icon: terminal, logos: [linux]}
+  - {name: Bash & Python, icon: code, logos: [gnubash, python]}
+  - {name: Git · GitLab · GitHub, icon: branch, logos: [git, gitlab, github]}
+  - {name: Docker & DevContainers, icon: container, logos: [docker]}
+  - {name: CI/CD pipelines, icon: pipeline, logos: [githubactions, jenkins]}
+  - {name: Terraform & Ansible, icon: blocks, logos: [terraform, ansible]}
   - {name: AWS & Azure, icon: cloud}
-  - {name: Kubernetes & Helm, icon: wheel}
-  - {name: Observability, icon: chart}
-  - {name: DevSecOps, icon: shield}
+  - {name: Kubernetes & Helm, icon: wheel, logos: [kubernetes, helm]}
+  - {name: Observability, icon: chart, logos: [prometheus, grafana, opentelemetry]}
+  - {name: DevSecOps, icon: shield, logos: [trivy]}
 lanes:
   - name: Platform engineering
     colour: "#0ea5e9"
     steps:
       - [Golden paths, templates & CI/CD, template]
-      - [GitOps, Argo CD, sync]
+      - [GitOps, Argo CD, sync, argo]
       - [Multi-tenant clusters, Kyverno · OPA, cluster]
   - name: AI infrastructure
     colour: "#f59e0b"
     steps:
-      - [GPU nodes, NVIDIA GPU Operator, cpu]
+      - [GPU nodes, NVIDIA GPU Operator, cpu, nvidia]
       - [GPU scheduling, Kueue, clock]
       - [HPC batch, Slurm, server]
   - name: MLOps
     colour: "#10b981"
     steps:
-      - [Experiment tracking, MLflow, flask]
-      - [Data versioning, DVC, database]
-      - [Model serving, FastAPI, zap]
+      - [Experiment tracking, MLflow, flask, mlflow]
+      - [Data versioning, DVC, database, dvc]
+      - [Model serving, FastAPI, zap, fastapi]
   - name: LLM platform & guardrails
     colour: "#8b5cf6"
     steps:
@@ -46,5 +48,5 @@ lanes:
     colour: "#ec4899"
     steps:
       - [CI failure triage, "fail reason · retry?", bug]
-      - [Signals, OTel · Prometheus, activity]
+      - [Signals, OTel · Prometheus, activity, prometheus]
       - [Runbook agents, human in the loop, robot]

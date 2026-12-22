@@ -599,6 +599,20 @@ def _jrunner(d: str, t0: float, t1: float) -> str:
             f'<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;{a:.4f};{a + .005:.4f};{b:.4f};{b + .01:.4f};1" {run}/></circle>')
 
 
+def _brands() -> dict:
+    path = ROOT / "content/brand-icons.json"
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def _jbrand(b: dict, x: float, y: float, size: float) -> str:
+    """A real tool logo (Simple Icons, 24x24 filled path) centred on x, y; very dark marks follow the theme."""
+    h = b["hex"]
+    lum = (0.2126 * int(h[0:2], 16) + 0.7152 * int(h[2:4], 16) + 0.0722 * int(h[4:6], 16)) / 255
+    fill = ' class="jb mono"' if lum < 0.22 else f' class="jb" fill="#{h}"'
+    return (f'<g{fill} transform="translate({x - size / 2:.1f} {y - size / 2:.1f}) scale({size / 24:.3f})">'
+            f'<title>{e(b["title"])}</title><path d="{b["path"]}"/></g>')
+
+
 def _journey_svg(j: dict, wide: bool) -> str:
     """One animated chart: foundations climb to a fork, then one lane per specialism."""
     import math
@@ -627,7 +641,15 @@ def _journey_svg(j: dict, wide: bool) -> str:
         axes = (f'<path class="ax" d="M20,{H - 14} V14 M13,25 20,13 27,25 M20,{H - 14} H378 M367,{H - 21} 379,{H - 14} 367,{H - 7}"/>'
                 f'<text class="axl axx" transform="translate(13 {H - 150}) rotate(-90)" text-anchor="middle">Learning path</text>'
                 f'<text class="axl axx" x="376" y="{H - 24}" text-anchor="end">The AI era</text>')
-    label = lambda x, y, t: f'<text x="{x + R + 9}" y="{y + 5}">{e(t)}</text>'
+    brands = _brands()
+
+    def label(x, y, f):
+        lx, logos = x + R + 9, ""
+        for slug in f.get("logos", []):
+            if slug in brands:
+                logos += _jbrand(brands[slug], lx + 8, y, 16)
+                lx += 21
+        return f'{logos}<text x="{lx + (2 if logos else 0)}" y="{y + 5}">{e(f["name"])}</text>'
 
     trunk = "M" + " L".join(f"{x},{y}" for x, y in pts) + f" L{hub[0]},{hub[1]}"
     seg = [math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1)] + [math.dist(pts[-1], hub)]
@@ -640,7 +662,7 @@ def _journey_svg(j: dict, wide: bool) -> str:
     out.append(f'<path class="trunk" pathLength="1" d="{trunk}"/>')
     for i, ((x, y), f) in enumerate(zip(pts, found)):
         out.append(f'<g class="jn" style="--i:{i}">{_jpulse(x, y, R, when[i])}<circle class="jc" cx="{x}" cy="{y}" r="{R}"/>'
-                   f'{_jicon(f["icon"], x, y, R * 1.15)}{label(x, y, f["name"])}</g>')
+                   f'{_jicon(f["icon"], x, y, R * 1.15)}{label(x, y, f)}</g>')
     out.append(_jrunner(trunk, 0, J_TRUNK))
     n = len(found)
     for k, (lane, y, d) in enumerate(zip(lanes, ys, lane_d)):
@@ -654,10 +676,10 @@ def _journey_svg(j: dict, wide: bool) -> str:
         at = lambda x: J_LANE0 + (J_LANE1 - J_LANE0) * (bend + x - x0) / span
         steps = "".join(
             f'<g class="ls" style="--s:{s_}">{_jpulse(x, y, RS, at(x))}<circle class="jc" cx="{x}" cy="{y}" r="{RS}"/>'
-            f'{_jicon(ic, x, y, RS * 1.15)}'
+            f'{_jbrand(brands[st[3]], x, y, RS * 1.1) if len(st) > 3 and st[3] in brands else _jicon(st[2], x, y, RS * 1.15)}'
             f'<text x="{x}" y="{y + RS + 17}" text-anchor="middle"><tspan class="sn">{e(a)}</tspan>'
             f'<tspan x="{x}" dy="15">{e(b)}</tspan></text></g>'
-            for s_, (x, (a, b, ic)) in enumerate(zip(xs, lane["steps"])))
+            for s_, (x, st) in enumerate(zip(xs, lane["steps"])) for a, b in [st[:2]])
         out.append(
             f'<g class="jl" style="--c:{e(lane["colour"])};--l:{k}">'
             f'<path class="lp" pathLength="1" d="{d}"/><path class="lf" d="{d}"/>'

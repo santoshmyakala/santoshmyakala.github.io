@@ -124,3 +124,11 @@ def test_day_to_day_chart_shows_every_foundation_and_lane():
         assert item["icon"] in build_mod.JICONS  # wide and phone layouts
     for lane in j["lanes"]:
         assert html_.count(f">{build_mod.e(lane['name'])}</text>") == 2
+
+
+def test_day_to_day_logos_all_exist():
+    brands = json.loads((ROOT / "content/brand-icons.json").read_text())
+    j = yaml.safe_load((ROOT / "content/journey.yml").read_text())
+    named = [s for f in j["foundations"] for s in f.get("logos", [])]
+    named += [st[3] for lane in j["lanes"] for st in lane["steps"] if len(st) > 3]
+    assert named and all(s in brands for s in named)

@@ -661,3 +661,4 @@ section { padding: 88px 0 8px; }
 .jsvg .jr { fill: var(--c, var(--accent)); stroke: var(--card); stroke-width: 2; filter: drop-shadow(0 0 6px var(--c, var(--accent))); pointer-events: none; }
 .jsvg .hub .jg { fill: var(--accent); }
 .js .journey:not(.in) .jr { visibility: hidden; }
+.jsvg .jb.mono { fill: var(--text); }
