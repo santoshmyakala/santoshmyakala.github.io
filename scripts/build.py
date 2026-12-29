@@ -718,13 +718,22 @@ def approach() -> str:
     f = ROOT / "content/approach.yml"
     if not f.exists():
         return ""
-    colours = {"cicd": CAT_COLOURS["devsecops"], "platform": CAT_COLOURS["platform"], "infra": CAT_COLOURS["cloud"]}
+    colours = {"cicd": CAT_COLOURS["devsecops"], "platform": CAT_COLOURS["platform"], "infra": CAT_COLOURS["cloud"],
+               "delivery": CAT_COLOURS["ai"]}
     out = []
     for a in yaml.safe_load(f.read_text()):
+        diagram = ""
+        if a.get("diagram"):
+            base = e(a["diagram"])
+            light = ROOT / "static" / f'{a["diagram"]}-light.svg'
+            size = svg_size(light.read_text()) if light.exists() else ""
+            diagram = (f'<div class="arch-diagram"><picture data-light="{base}-light.svg" data-dark="{base}-dark.svg">'
+                       f'<source media="(prefers-color-scheme: dark)" srcset="{base}-dark.svg">'
+                       f'<img src="{base}-light.svg" alt="{e(a.get("diagram_alt", a["title"]))}"{size} loading="lazy"></picture></div>')
         stages = "".join(
             f'<li class="st" style="--i:{i}"><span class="st-n">{i + 1:02d}</span><b>{e(s["name"])}</b><p>{e(s["text"])}</p>'
             f'<ul class="tl">{"".join(f"<li>{e(t)}</li>" for t in s.get("tools", []))}</ul></li>'
-            for i, s in enumerate(a["stages"]))
+            for i, s in enumerate(a.get("stages", [])))
         clouds = "".join(
             f'<div class="cl">{CLOUD_ICON}<b>{e(name)}</b><span>{e(" · ".join(items))}</span></div>'
             for name, items in a.get("clouds", {}).items())
@@ -734,7 +743,8 @@ def approach() -> str:
             if a.get(k))
         out.append(f"""<article class="arch reveal" id="arch-{e(a["id"])}" style="--c:{colours.get(a["id"], "#8b5cf6")}">
       <header><p class="arch-k">{e(a["kicker"])}</p><h3>{e(a["title"])}</h3><p>{e(a["text"])}</p></header>
-      <ol class="flow">{stages}</ol>
+      {diagram}
+      {f'<ol class="flow">{stages}</ol>' if stages else ""}
       {rails}
       {f'<div class="clouds"><p>{e(a.get("clouds_label", "Per cloud"))}</p>{clouds}</div>' if clouds else ""}
       <button class="arch-go" type="button" data-goto="{e(a["goto"])}">{e(a["goto_label"])} {icon("arrow-right", 16)}</button>

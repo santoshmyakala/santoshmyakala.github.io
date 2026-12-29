@@ -237,6 +237,8 @@ section { padding: 88px 0 8px; }
 .arch header { max-width: 760px; }
 .arch-k { margin: 0 0 4px; font: 700 .75rem "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
 .arch h3 { margin: 0 0 6px; font-size: 1.45rem; } .arch header p:last-child { margin: 0; color: var(--muted); }
+.arch-diagram { margin: 24px 0 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--bg2); }
+.arch-diagram img { display: block; width: 100%; height: auto; }
 .flow { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px; counter-reset: st; }
 .st { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 14px; border-radius: 16px; background: var(--card);
   border: 1px solid var(--line); border-top: 3px solid var(--c); transition: transform .25s, box-shadow .25s; }

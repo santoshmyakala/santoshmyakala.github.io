@@ -70,3 +70,17 @@
     AWS: [Organizations, Transit Gateway, Network Firewall, IAM Identity Center]
     Azure: [Management groups, Hub VNet, Azure Firewall, Azure Policy]
     Google Cloud: [Folders & projects, Shared VPC, Cloud Firewall, Organization Policy]
+
+- id: delivery
+  kicker: Delivery platform
+  title: How I typically build delivery platforms
+  text: >-
+    A generalised view of the delivery platforms I have designed, not a specific employer's system:
+    from a developer's merge request through CI, security scans and GitOps to Kubernetes on AWS,
+    with observability and AI-assisted triage feeding recommendations back to developers.
+  diagram: approach/platform
+  diagram_alt: "Delivery platform: developer pushes to GitLab; CI builds in a DevContainer, runs unit, integration and HIL/SIL tests and security scans, publishes to Artifactory and bumps a GitOps repo; Argo CD deploys Helm releases to Kubernetes on AWS EKS provisioned with Terraform; Prometheus, OpenTelemetry, Datadog, Loki, Grafana and Power BI CI reports feed AI-assisted triage that sends recommendations back to developers."
+  security: [Merge request reviews and protected branches, "SAST, SCA and licence scans before publish", Versioned artefacts in Artifactory, Desired state in Git with Argo CD, Infrastructure as code with Terraform modules]
+  ai: [AI-assisted triage of CI failures and alerts, Recommendations sent back to developers, Power BI CI reports and KPIs as input]
+  goto: platform
+  goto_label: See the platform projects
