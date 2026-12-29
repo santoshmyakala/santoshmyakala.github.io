@@ -41,7 +41,7 @@ def test_every_project_is_rendered_with_its_proof_and_link(tmp_path):
         assert f"https://github.com/santoshmyakala/{p['repo']}" in page
         assert p["title"].replace("'", "&#x27;") in page
     assert page.count('<article class="card ') == 19
-    assert "18/18" in page
+    assert "19/19" in page
 
 
 def test_diagrams_are_copied_next_to_the_page(tmp_path):
