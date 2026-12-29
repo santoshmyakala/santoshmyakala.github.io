@@ -56,6 +56,17 @@ projects:
     ci: ci.yml
     diagram: docs/diagrams/architecture
 
+  - repo: agent-observability-stack
+    category: ai
+    title: One Trace, Five Windows
+    emoji: "🔭"
+    hook: "See every step an AI agent takes, in five different monitoring tools at once."
+    summary: A Spring Boot tool-calling agent instrumented once with OpenTelemetry GenAI spans; an OpenTelemetry Collector fans each trace out to Langfuse, Opik, MLflow Tracing, Laminar and Jaeger, and a Python twin shows the same trace with OpenLLMetry auto-instrumentation.
+    proof: Same traceId in all five backends · adding a backend is a collector change, not a code change · CI runs Maven tests, collector and compose validation and image builds
+    tags: [Java 21, Spring Boot, OpenTelemetry, Langfuse, Opik, OpenLLMetry, MLflow, Laminar]
+    ci: ci.yml
+    diagram: docs/architecture
+
   - repo: k8s-guardrails-webhook
     category: platform
     title: The Bouncer at the Kubernetes Door
