@@ -18,6 +18,8 @@ location: Stockholm, Sweden
 tagline: >-
   I design and build the platforms engineers ship on: AWS and Azure foundations, Kubernetes with
   GitOps, secure CI/CD at scale, and increasingly GPU and AI infrastructure.
+  On the AI side: self-hosted LLMs, MLOps and LLMOps pipelines, RAG with cited answers, and AI
+  agents secured in the pipeline with guardrails and human approval.
 open_to: DevSecOps, DevOps, AI platform, infrastructure, MLOps and cloud architecture roles
 # The animated CI · CD · CT rings in the page background. Set to true to show them again.
 background_pipeline: false
