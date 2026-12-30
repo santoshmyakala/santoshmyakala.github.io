@@ -830,7 +830,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
 <script>try{{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}}catch(_){{}}document.documentElement.classList.add("js")</script>
 </head>
 <body>
-{pipeline_bg()}{motifs_bg()}
+{pipeline_bg() if profile.get("background_pipeline", True) else ""}{motifs_bg()}
 <a class="skip" href="#projects">Skip to projects</a>
 <div class="progress" aria-hidden="true"></div>
 <header class="nav">

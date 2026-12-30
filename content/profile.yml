@@ -7,6 +7,8 @@ tagline: >-
   I design and build the platforms engineers ship on: AWS and Azure foundations, Kubernetes with
   GitOps, secure CI/CD at scale, and increasingly GPU and AI infrastructure.
 open_to: DevSecOps, DevOps, AI platform, infrastructure, MLOps and cloud architecture roles
+# The animated CI · CD · CT rings in the page background. Set to true to show them again.
+background_pipeline: false
 
 links:
   github: https://github.com/santoshmyakala
