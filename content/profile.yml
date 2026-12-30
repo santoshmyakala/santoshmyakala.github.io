@@ -5,13 +5,11 @@ headline: Cloud & Platform Architect · DevOps · AI infrastructure
 # Typed one after another under the name in the hero (the headline above stays in the footer and page title).
 roles:
   - Cloud & Platform Architect
-  - DevOps
+  - DevOps | DevSecOps
   - AI infrastructure
   - AI/ML Platform Architect
-  - AIOps
-  - LLMOps
+  - AIOps | MLOps | LLMOps | AISecOps
   - RAG architecture
-  - AI SecOps
   - AI agent security in CI/CD
   - AI Platform Engineer
 location: Stockholm, Sweden

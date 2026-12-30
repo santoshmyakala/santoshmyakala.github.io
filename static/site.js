@@ -96,7 +96,7 @@
   // Type the roles from the headline, one after another.
   var roles = document.querySelector(".roles");
   if (roles && !still && roles.dataset.roles) {
-    var list = roles.dataset.roles.split("|"), i = 0, n = 0, del = false;
+    var list = roles.dataset.roles.split(" ;; "), i = 0, n = 0, del = false;
     roles.classList.add("typing");
     (function tick() {
       var word = list[i];

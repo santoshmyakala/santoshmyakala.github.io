@@ -850,7 +850,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     <div class="hero-text">
       <div class="hero-id">{f'<div class="avatar">{avatar}</div>' if photo else ''}</div>
       <h1>{e(first)} <span class="grad">{e(last)}</span></h1>
-      <p class="headline"><span class="roles" data-roles="{e("|".join(roles))}">{e(profile["headline"])}</span></p>
+      <p class="headline"><span class="roles" data-roles="{e(" ;; ".join(roles))}">{e(profile["headline"])}</span></p>
       <p class="tagline">{e(profile["tagline"])}</p>
       <div class="cta"><a class="btn primary" href="#projects">See the projects {icon("arrow-right", 18)}</a><a class="btn ghost" href="{e(li)}">{brand("linkedin", 16)} Connect on LinkedIn</a></div>
       <p class="loc">{icon("pin", 16)} {e(profile["location"])}</p>

@@ -665,3 +665,4 @@ section { padding: 88px 0 8px; }
 .js .journey:not(.in) .jr { visibility: hidden; }
 .jsvg .jb.mono { fill: var(--text); }
 .journey { max-width: 780px; margin-inline: auto; }
+@media (max-width: 400px) { .headline { font-size: 1rem; } .roles { white-space: nowrap; } }
