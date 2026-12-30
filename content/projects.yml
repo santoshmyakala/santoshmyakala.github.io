@@ -67,6 +67,17 @@ projects:
     ci: ci.yml
     diagram: docs/architecture
 
+  - repo: rag-patterns-lab
+    category: ai
+    title: Ten Ways to Ask Your Documents
+    emoji: "📚"
+    hook: "Ten RAG designs answer the same questions, so you can see which one fits which problem."
+    summary: A monorepo of ten RAG architectures (Naive, Advanced, Hybrid, HyDE, Corrective, Self-RAG, Adaptive, Graph, Agentic and Multimodal) on one shared corpus and core library, each in its own folder with its pipeline, architecture diagram and tests, scored by one evaluation for accuracy, source recall, abstaining and cost.
+    proof: Only Graph and Agentic RAG solve the multi-hop questions · only Multimodal reads the charts · Corrective and Self-RAG abstain instead of guessing · 28 tests and the full evaluation run offline in CI
+    tags: [Python, RAG, BM25, Knowledge graph, Tool calling, Vision, OpenTelemetry]
+    ci: ci.yml
+    diagram: docs/overview
+
   - repo: k8s-guardrails-webhook
     category: platform
     title: The Bouncer at the Kubernetes Door

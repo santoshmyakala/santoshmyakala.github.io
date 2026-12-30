@@ -40,8 +40,8 @@ def test_every_project_is_rendered_with_its_proof_and_link(tmp_path):
     for p in yaml.safe_load((ROOT / "content/projects.yml").read_text())["projects"]:
         assert f"https://github.com/santoshmyakala/{p['repo']}" in page
         assert p["title"].replace("'", "&#x27;") in page
-    assert page.count('<article class="card ') == 19
-    assert "19/19" in page
+    assert page.count('<article class="card ') == 20
+    assert "20/20" in page
 
 
 def test_diagrams_are_copied_next_to_the_page(tmp_path):
@@ -53,12 +53,12 @@ def test_diagrams_are_copied_next_to_the_page(tmp_path):
 
 def test_failing_ci_is_shown_honestly(tmp_path):
     page = build(tmp_path, fixture(tmp_path, lambda r: "failure" if r == "wine-quality-mlops" else "success"))
-    assert "18/19" in page and "CI failure" in page
+    assert "19/20" in page and "CI failure" in page
 
 
 def test_missing_ci_run_does_not_break_the_build(tmp_path):
     page = build(tmp_path, fixture(tmp_path, lambda r: None if r == "ci-failure-triage" else "success"))
-    assert "CI —" in page and "18/19" in page
+    assert "CI —" in page and "19/20" in page
 
 
 def test_profile_text_is_escaped_and_links_are_https(tmp_path):
