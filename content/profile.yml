@@ -2,6 +2,18 @@
 # source of truth: edit it here whenever the LinkedIn profile changes, and the site rebuilds on push.
 name: Santoshkumar Myakala
 headline: Cloud & Platform Architect · DevOps · AI infrastructure
+# Typed one after another under the name in the hero (the headline above stays in the footer and page title).
+roles:
+  - Cloud & Platform Architect
+  - DevOps
+  - AI infrastructure
+  - AI/ML Platform Architect
+  - AIOps
+  - LLMOps
+  - RAG architecture
+  - AI SecOps
+  - AI agent security in CI/CD
+  - AI Platform Engineer
 location: Stockholm, Sweden
 tagline: >-
   I design and build the platforms engineers ship on: AWS and Azure foundations, Kubernetes with

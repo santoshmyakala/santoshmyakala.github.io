@@ -797,7 +797,7 @@ def render(profile: dict, cfg: dict, data: dict, site: Path) -> str:
     built = now.strftime("%d %b %Y, %H:%M UTC")
     desc = f'{profile["name"]} — {profile["headline"]}. {profile["tagline"]}'
     first, _, last = profile["name"].rpartition(" ")
-    roles = [r.strip() for r in profile["headline"].split("·")]
+    roles = profile.get("roles") or [r.strip() for r in profile["headline"].split("·")]
     initials = "".join(w[0] for w in profile["name"].split()[:2])
     photo = profile.get("photo")
     avatar = (f'<img src="{e(photo)}" alt="{e(profile["name"])}" width="320" height="320" fetchpriority="high">' if photo
